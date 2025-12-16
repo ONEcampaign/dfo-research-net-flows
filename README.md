@@ -11,7 +11,6 @@ This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
 uv sync
 ```
 
-
 ## Usage
 
 Scripts are located in the `scripts/` directory.
@@ -42,7 +41,6 @@ uv run ruff format scripts/
 uv run mypy scripts/
 ```
 
-
 ## Pre-commit Hooks
 
 Pre-commit hooks are configured to run automatically. To manually run:
@@ -51,8 +49,6 @@ Pre-commit hooks are configured to run automatically. To manually run:
 pre-commit run --all-files
 ```
 
-
 ## License
 
 This project is licensed under the mit License - see the LICENSE file for details.
-

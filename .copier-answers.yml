@@ -1,0 +1,11 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.2.0
+_src_path: gh:ONEcampaign/bblocks-projects
+author_email: jorge.rivera@one.org
+author_name: Jorge Rivera
+license: mit
+project_description: Assessing net flows for developing countries
+project_name: Net Flows
+project_slug: net_flows
+project_type: research
+python_version: '3.13'

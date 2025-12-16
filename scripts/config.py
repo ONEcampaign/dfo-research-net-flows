@@ -2,6 +2,10 @@
 
 from pathlib import Path
 
+START_YEAR: int = 2015
+END_YEAR: int = 2024
+PROJECTION_YEARS: int = 3
+
 
 class Paths:
     """Class to store the paths to the data and output folders."""

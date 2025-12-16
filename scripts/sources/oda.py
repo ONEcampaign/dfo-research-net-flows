@@ -1,0 +1,88 @@
+import pandas as pd
+from oda_data import CRSData, provider_groupings, set_data_path
+from oda_data.clean_data.common import dac_deflate
+
+from scripts.config import END_YEAR, START_YEAR, Paths
+
+set_data_path(Paths.raw_data)
+
+OFFICIAL_PROVIDERS = provider_groupings()["all_official"]
+
+CRS_COLUMNS: list[str] = [
+    "year",
+    "donor_code",
+    "donor_name",
+    "de_recipientcode",
+    "recipient_code",
+    "recipient_name",
+    "recipient_region",
+    "usd_disbursement",
+]
+
+
+def _oda_filter() -> tuple:
+    return "flow_code", "in", [11, 13, 19, 60]
+
+
+def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataFrame:
+    if base_year:
+        return (
+            dac_deflate(data=data, base_year=base_year)
+            .assign(prices="constant")
+            .assign(value=lambda d: d.value.round(2))
+        )
+    return data.assign(prices="current")
+
+
+def get_historical_oda(
+    start_year: int = START_YEAR,
+    end_year: int = END_YEAR,
+    base_year: int | None = None,
+    oda_only: bool = True,
+) -> pd.DataFrame:
+    """
+    Retrieve oda inflows from OECD ODA data, from all official providers (recipient perspective)
+
+    Args:
+        - start_year (int): The starting year for data retrieval.
+        - end_year (int): The ending year for data retrieval.
+        - base_year (int | None): The base year for constant prices. If None, current prices are used.
+    Returns:
+        pd.DataFrame: DataFrame containing grants inflows data.
+    """
+
+    filters = []
+
+    if oda_only:
+        filters.append(_oda_filter())
+
+    crs = CRSData(
+        years=range(start_year, end_year + 1), providers=list(OFFICIAL_PROVIDERS)
+    )
+
+    data = (
+        crs.read(
+            using_bulk_download=True,
+            additional_filters=None or filters,
+            columns=CRS_COLUMNS,
+        )
+        .rename(columns={"usd_disbursement": "value"})
+        .assign(value=lambda d: d.value * 1e6)
+        .dropna(subset=["value"])
+        .loc[lambda d: d["value"] != 0]
+    )
+
+    data = (
+        data.groupby(
+            [c for c in data.columns if c != "value"], observed=True, dropna=False
+        )["value"]
+        .sum()
+        .round(2)
+        .reset_index()
+    )
+
+    return data.pipe(_adjust_prices, base_year=base_year)
+
+
+if __name__ == "__main__":
+    df = get_historical_oda()

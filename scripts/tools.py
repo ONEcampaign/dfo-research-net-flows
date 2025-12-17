@@ -48,6 +48,24 @@ def add_iso3_code(
     return data
 
 
+def add_dac_code(
+    data: pd.DataFrame,
+    id_column: str = "entity_name",
+    id_type: str | None = None,
+    custom_mapping: dict | None = None,
+) -> pd.DataFrame:
+    """Add ISO3 code column to a DataFrame based on place identifiers."""
+    data["donor_code"] = resolve_places(
+        data[id_column],
+        from_type=id_type,
+        to_type="dac_code",
+        not_found="ignore",
+        custom_mapping=custom_mapping,
+    ).astype("Int32")
+
+    return data
+
+
 def filter_africa(
     data: pd.DataFrame, id_column: str = "iso3_code", id_type: str = "iso3_code"
 ) -> pd.DataFrame:

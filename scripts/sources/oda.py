@@ -1,8 +1,10 @@
+import numpy as np
 import pandas as pd
 from oda_data import CRSData, provider_groupings, set_data_path
 from oda_data.clean_data.common import dac_deflate
 
 from scripts.config import END_YEAR, START_YEAR, Paths
+from scripts.tools import add_dac_code
 
 set_data_path(Paths.raw_data)
 
@@ -84,5 +86,52 @@ def get_historical_oda(
     return data.pipe(_adjust_prices, base_year=base_year)
 
 
+def get_dac_projections() -> pd.DataFrame:
+    """"""
+    data = pd.read_excel(
+        Paths.raw_data / "oda_projections_2025.xlsx",
+        sheet_name="TABLE",
+        skiprows=3,
+        skipfooter=1,
+    )
+
+    columns = [
+        "donor_name",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "2027",
+        "basis_for_projection",
+    ]
+
+    data.columns = pd.Index(columns)
+
+    data = data.melt(
+        id_vars=["donor_name", "basis_for_projection"],
+        var_name="year",
+        value_name="value",
+    )
+    data["indicator"] = np.where(
+        data.donor_name.str.contains("lower"),
+        "lower_bound",
+        np.where(
+            data.donor_name.str.contains("high"), "upper_bound", "central_projection"
+        ),
+    )
+
+    data["donor_name"] = data["donor_name"].str.split("(").str[0].str.strip()
+
+    data = add_dac_code(
+        data,
+        id_column="donor_name",
+        id_type=None,
+        custom_mapping={"EU Institutions": 918, "Total, DAC countries": 20001},
+    )
+
+    return data
+
+
 if __name__ == "__main__":
-    df = get_historical_oda()
+    df = get_dac_projections()

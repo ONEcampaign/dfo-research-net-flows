@@ -1,0 +1,51 @@
+import pandas as pd
+
+from scripts import config
+
+
+def clean_tossd(df: pd.DataFrame) -> pd.DataFrame:
+    column_mapping = {
+        "Reporting year": "year",
+        "Provider country/institution - code": "donor__code",
+        "Provider country/institution - name": "donor_name",
+        "Provider agency": "agency",
+        "Provider project number": "provider_project_number",
+        "TOSSD ID Number": "tossd_id",
+        "TOSSD recipient - code": "recipient_code",
+        "TOSSD recipient - name": "recipient_name",
+        "Region": "region",
+        "Purpose code": "purpose_code",
+        "Purpose name": "purpose_name",
+        "Financial instrument - code": "financial_instrument_code",
+        "Financial instrument - name": "financial_instrument_name",
+        "Financing arrangement - code": "financing_arrangement_code",
+        "Financing arrangement - name": "financing_arrangement_name",
+        "Framework of collaboration - code": "collaboration_framework_code",
+        "Framework of collaboration - name": "collaboration_framework_name",
+        "TOSSD pillar": "tossd_pillar",
+        "TOSSD sub-pillar": "tossd_sub_pillar",
+        "Amount disbursed (USD thousand)": "gross_disbursement",
+        "Reflows to the provider (USD thousand)": "reflows",
+        "Amount mobilised  (USD thousand)": "amount_mobilised",
+        "Leveraging mechanism": "leveraging_mechanism",
+        "Origin of the funds mobilised": "origin_of_mobilised_funds",
+        "Source name": "source_name",
+    }
+
+    df = df.filter(list(column_mapping)).rename(columns=column_mapping)
+
+    df["gross_disbursement"] = df["gross_disbursement"] * 1_000
+    df["reflows"] = df["reflows"] * 1_000
+    df["amount_mobilised"] = df["amount_mobilised"] * 1_000
+
+    return df
+
+
+def get_tossd(start_year: int = 2019, end_year: int = 2023) -> pd.DataFrame:
+    return pd.read_parquet(config.Paths.raw_data / "tossd.parquet").loc[
+        lambda d: d.year.between(start_year, end_year)
+    ]
+
+
+if __name__ == "__main__":
+    data = get_tossd()

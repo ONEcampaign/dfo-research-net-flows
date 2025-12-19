@@ -1,5 +1,10 @@
+from typing import Literal
+
+import numpy as np
 import pandas as pd
 from bblocks.places import resolve_places
+
+from scripts import config
 
 
 def convert_to_period(
@@ -38,11 +43,18 @@ def add_income_levels(
 
 
 def add_iso3_code(
-    data: pd.DataFrame, id_column: str = "entity_name", id_type: str | None = None
+    data: pd.DataFrame,
+    id_column: str = "entity_name",
+    id_type: str | None = None,
+    additional_mapping: dict | None = None,
 ) -> pd.DataFrame:
     """Add ISO3 code column to a DataFrame based on place identifiers."""
     data["iso3_code"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="iso3_code", not_found="ignore"
+        data[id_column],
+        from_type=id_type,
+        to_type="iso3_code",
+        not_found="ignore",
+        custom_mapping=additional_mapping,
     )
 
     return data
@@ -105,3 +117,78 @@ def extend_latest_data_by_x_years(data: pd.DataFrame, years: int = 1) -> pd.Data
         extended_data = data
 
     return extended_data
+
+
+def _try_int_from_float(f: float | np.floating) -> int | None:
+    """Return int if f is a finite whole number, else None."""
+    if np.isfinite(f) and float(f).is_integer():
+        return int(f)
+    return None
+
+
+def _parse_numeric_string(s: str) -> int | str:
+    """Parse string as int if possible (directly or via float), else return string."""
+    try:
+        return int(s)
+    except (ValueError, TypeError):
+        pass
+
+    try:
+        if (result := _try_int_from_float(float(s))) is not None:
+            return result
+    except (ValueError, TypeError):
+        pass
+
+    return s
+
+
+def _coerce_int_else_str(x: object) -> object:
+    """Try to coerce to int; if not possible, keep as a normalized string."""
+    if pd.isna(x):  # type: ignore[call-overload]
+        return pd.NA
+
+    # Preserve ints (but not booleans)
+    if isinstance(x, int | np.integer) and not isinstance(x, bool):
+        return int(x)
+
+    # Handle floats like 123.0 -> 123
+    if isinstance(x, float | np.floating):
+        result = _try_int_from_float(x)
+        return str(x) if result is None else result
+
+    s = str(x).strip()
+    if s == "" or s.lower() in {"nan", "none", "null"}:
+        return pd.NA
+
+    return _parse_numeric_string(s)
+
+
+def align_counterpart_names(
+    data: pd.DataFrame, source: Literal["wb", "dac", "tossd"], use_codes: bool = True
+) -> pd.DataFrame:
+    col = f"{source}_{'code' if use_codes else 'name'}"
+
+    concord = (
+        pd.read_csv(
+            config.Paths.scripts / "sources" / "counterpart_concordance.csv",
+            dtype="string",
+        )
+        .filter(["standard_name", col])
+        .dropna(subset=[col])
+        .drop_duplicates()
+    )
+
+    # Coerce mapping keys
+    concord["_key"] = concord[col].map(_coerce_int_else_str)
+    mapping = (
+        concord.dropna(subset=["_key"])
+        .drop_duplicates(subset=["_key"])
+        .set_index("_key")["standard_name"]
+        .to_dict()
+    )
+
+    # Coerce the column being mapped the same way, then map
+    keys = data["counterpart_code"].map(_coerce_int_else_str)
+    data["counterpart_name"] = keys.map(mapping).fillna("MISSING_NAME")
+
+    return data

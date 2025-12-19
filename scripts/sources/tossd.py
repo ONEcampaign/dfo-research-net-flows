@@ -1,12 +1,16 @@
 import pandas as pd
+from oda_data import set_data_path
+from oda_data.clean_data.common import dac_deflate
 
 from scripts import config
+
+set_data_path(config.Paths.raw_data)
 
 
 def clean_tossd(df: pd.DataFrame) -> pd.DataFrame:
     column_mapping = {
         "Reporting year": "year",
-        "Provider country/institution - code": "donor__code",
+        "Provider country/institution - code": "donor_code",
         "Provider country/institution - name": "donor_name",
         "Provider agency": "agency",
         "Provider project number": "provider_project_number",
@@ -41,11 +45,27 @@ def clean_tossd(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def get_tossd(start_year: int = 2019, end_year: int = 2023) -> pd.DataFrame:
-    return pd.read_parquet(config.Paths.raw_data / "tossd.parquet").loc[
-        lambda d: d.year.between(start_year, end_year)
-    ]
+def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataFrame:
+    if base_year:
+        return (
+            dac_deflate(data=data, base_year=base_year)
+            .assign(prices="constant")
+            .assign(value=lambda d: d.value.round(2))
+        )
+    return data.assign(prices="current")
+
+
+def get_tossd(
+    start_year: int = 2019, end_year: int = 2023, base_year: int | None = None
+) -> pd.DataFrame:
+    return (
+        pd.read_parquet(config.Paths.source_data / "tossd.parquet")
+        .loc[lambda d: d.year.between(start_year, end_year)]
+        .loc[lambda d: d["source_name"] == "TOSSD"]
+        .rename(columns={"gross_disbursement": "value"})
+        .pipe(_adjust_prices, base_year=base_year)
+    )
 
 
 if __name__ == "__main__":
-    data = get_tossd()
+    data = get_tossd(base_year=2022)

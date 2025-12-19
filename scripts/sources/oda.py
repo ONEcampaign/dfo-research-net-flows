@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from oda_data import CRSData, provider_groupings, set_data_path
+from oda_data import CRSData, clear_cache, provider_groupings, set_data_path
 from oda_data.clean_data.common import dac_deflate
 
 from scripts.config import END_YEAR, START_YEAR, Paths
@@ -18,6 +18,7 @@ CRS_COLUMNS: list[str] = [
     "recipient_code",
     "recipient_name",
     "recipient_region",
+    "flow_name",
     "usd_disbursement",
 ]
 
@@ -36,11 +37,12 @@ def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataF
     return data.assign(prices="current")
 
 
-def get_historical_oda(
+def get_historical_dac(
     start_year: int = START_YEAR,
     end_year: int = END_YEAR,
     base_year: int | None = None,
     oda_only: bool = True,
+    official_only: bool = True,
 ) -> pd.DataFrame:
     """
     Retrieve oda inflows from OECD ODA data, from all official providers (recipient perspective)
@@ -49,6 +51,8 @@ def get_historical_oda(
         - start_year (int): The starting year for data retrieval.
         - end_year (int): The ending year for data retrieval.
         - base_year (int | None): The base year for constant prices. If None, current prices are used.
+        - oda_only (bool): If True, filters data to include only ODA flows.
+        - official_only (bool): If True, includes only official providers.
     Returns:
         pd.DataFrame: DataFrame containing grants inflows data.
     """
@@ -58,9 +62,9 @@ def get_historical_oda(
     if oda_only:
         filters.append(_oda_filter())
 
-    crs = CRSData(
-        years=range(start_year, end_year + 1), providers=list(OFFICIAL_PROVIDERS)
-    )
+    providers = list(OFFICIAL_PROVIDERS) if official_only else None
+
+    crs = CRSData(years=range(start_year, end_year + 1), providers=providers)
 
     data = (
         crs.read(
@@ -134,4 +138,5 @@ def get_dac_projections() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    clear_cache()
     df = get_dac_projections()

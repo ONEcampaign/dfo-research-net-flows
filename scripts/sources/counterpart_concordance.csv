@@ -1,0 +1,263 @@
+standard_name,wb_code,wb_name,dac_code,dac_name,tossd_code,tossd_name,notes
+African Dev. Bank,913,African Dev. Bank,913,African Development Bank,913,African Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group'
+Asian Dev. Bank,915,Asian Dev. Bank,915,Asian Development Bank,915,Asian Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group'
+Asian Infrastructure Investment Bank,899,Asian Infrastructure Investment Bank,1024,Asian Infrastructure Investment Bank,1024,Asian Infrastructure Investment Bank,Exact/near-exact match after normalization
+Australia,801,Australia,801,Australia,801,Australia,Exact/near-exact match after normalization
+Austria,1,Austria,1,Austria,1,Austria,Exact/near-exact match after normalization
+Azerbaijan,520,Azerbaijan,611,Azerbaijan,611,Azerbaijan,Exact/near-exact match after normalization
+Bulgaria,72,Bulgaria,72,Bulgaria,72,Bulgaria,Exact/near-exact match after normalization
+Canada,301,Canada,301,Canada,301,Canada,Exact/near-exact match after normalization
+Caribbean Dev. Bank,906,Caribbean Dev. Bank,906,Caribbean Development Bank,906,Caribbean Development Bank,Exact/near-exact match after normalization
+Central American Bank for Econ. Integration (BCIE),910,Central American Bank for Econ. Integration (BCIE),910,Central American Bank for Economic Integration,910,Central American Bank for Economic Integration,Exact/near-exact match after normalization
+Corporacion Andina de Fomento,920,Corporacion Andina de Fomento,1015,Development Bank of Latin America,1015,Development Bank of Latin America,Name normalized/synonym-mapped | WB 'Corporacion Andina de Fomento' mapped to 'Development Bank of Latin America'
+Czechia,68,Czechia,68,Czechia,68,Czechia,Exact/near-exact match after normalization
+Denmark,3,Denmark,3,Denmark,3,Denmark,Exact/near-exact match after normalization
+European Union,975,European Union,918,EU Institutions,918,EU Institutions,Name normalized/synonym-mapped | WB 'European Union' mapped to 'EU Institutions'
+Finland,18,Finland,18,Finland,18,Finland,Exact/near-exact match after normalization
+France,4,France,4,France,4,France,Exact/near-exact match after normalization
+Greece,40,Greece,40,Greece,40,Greece,Exact/near-exact match after normalization
+Hungary,75,Hungary,75,Hungary,75,Hungary,Exact/near-exact match after normalization
+Inter-American Dev. Bank,909,Inter-American Dev. Bank,909,Inter-American Development Bank,909;1019,Inter-American Development Bank Group; Inter-American Development Bank Group,Name normalized/synonym-mapped | Aligned IDB naming to TOSSD '...Group'
+International Fund for Agricultural Dev.,988,International Fund for Agricultural Dev.,988,IFAD,988,IFAD,Name normalized/synonym-mapped
+Islamic Dev. Bank,976,Islamic Dev. Bank,976,Islamic Development Bank,976,Islamic Development Bank,Exact/near-exact match after normalization
+Italy,6,Italy,6,Italy,6,Italy,Exact/near-exact match after normalization
+Japan,701,Japan,701,Japan,701,Japan,Exact/near-exact match after normalization
+Kazakhstan,521,Kazakhstan,613,Kazakhstan,613,Kazakhstan,Exact/near-exact match after normalization
+"Korea, Republic of",742,"Korea, Republic of",742,Korea,742,Korea,Exact/near-exact match after normalization
+Kuwait,552,Kuwait,552,Kuwait,552,Kuwait,Exact/near-exact match after normalization
+Luxembourg,22,Luxembourg,22,Luxembourg,22,Luxembourg,Exact/near-exact match after normalization
+Malta,45,Malta,45,Malta,45,Malta,Exact/near-exact match after normalization
+New Development Bank (NDB),887,New Development Bank (NDB),1044,New Development Bank,1044,New Development Bank,Exact/near-exact match after normalization
+Nordic Development Fund,950,Nordic Development Fund,104,Nordic Development Fund,104,Nordic Development Fund,Exact/near-exact match after normalization
+Norway,8,Norway,8,Norway,8,Norway,Exact/near-exact match after normalization
+OPEC Fund for International Dev.,951,OPEC Fund for International Dev.,951,OPEC Fund for International Development,951,OPEC Fund for International Development,Exact/near-exact match after normalization
+Poland,76,Poland,76,Poland,76,Poland,Exact/near-exact match after normalization
+Portugal,9,Portugal,9,Portugal,9,Portugal,Exact/near-exact match after normalization
+Qatar,561,Qatar,561,Qatar,561,Qatar,Exact/near-exact match after normalization
+Romania,77,Romania,77,Romania,77,Romania,Exact/near-exact match after normalization
+Saudi Arabia,566,Saudi Arabia,566,Saudi Arabia,566,Saudi Arabia,Exact/near-exact match after normalization
+Slovenia,61,Slovenia,61,Slovenia,61,Slovenia,Exact/near-exact match after normalization
+Spain,50,Spain,50,Spain,50,Spain,Exact/near-exact match after normalization
+Sweden,10,Sweden,10,Sweden,10,Sweden,Exact/near-exact match after normalization
+Switzerland,11,Switzerland,11,Switzerland,11,Switzerland,Exact/near-exact match after normalization
+Thailand,764,Thailand,764,Thailand,764,Thailand,Exact/near-exact match after normalization
+Turkiye,55,Turkiye,55,Türkiye,55,Türkiye,Exact/near-exact match after normalization
+United Arab Emirates,576,United Arab Emirates,576,United Arab Emirates,576,United Arab Emirates,Exact/near-exact match after normalization
+United Kingdom,12,United Kingdom,12,United Kingdom,12,United Kingdom,Exact/near-exact match after normalization
+United States,302,United States,302,United States,302,United States,Exact/near-exact match after normalization
+World Trade Organization,19,World Trade Organization,1404,World Trade Organisation,1404,World Trade Organisation,Exact/near-exact match after normalization
+Adaptation Fund,,,1012,Adaptation Fund,1012,Adaptation Fund,Exact/near-exact match after normalization
+Arab Bank for Economic Dev. in Africa (BADEA),953,Arab Bank for Economic Dev. in Africa (BADEA),953,Arab Bank for Economic Development in Africa,,,Exact/near-exact match after normalization
+Belgium,2,Belgium,2,Belgium,,,Exact/near-exact match after normalization
+Brazil,431,Brazil,,,431,Brazil,Exact/near-exact match after normalization
+COVID-19 Response and Recovery Multi-Partner Trust Fund,,,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,Exact/near-exact match after normalization
+Chile,434,Chile,,,434,Chile,Exact/near-exact match after normalization
+Council of Europe Development Bank,,,1013,Council of Europe Development Bank,1013,Council of Europe Development Bank,Exact/near-exact match after normalization
+Croatia,,,62,Croatia,62,Croatia,Exact/near-exact match after normalization
+Estonia,,,82,Estonia,82,Estonia,Exact/near-exact match after normalization
+Eurasian Fund for Stabilization and Development,,,1041,Eurasian Fund for Stabilization and Development,1041,Eurasian Fund for Stabilization and Development,Exact/near-exact match after normalization
+European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Development,,,Exact/near-exact match after normalization
+Food and Agriculture Organisation,,,932,Food and Agriculture Organisation,932,Food and Agriculture Organisation,Exact/near-exact match after normalization
+Global Alliance for Vaccines and Immunization,,,1311,Global Alliance for Vaccines and Immunization,1311,Global Alliance for Vaccines and Immunization,Exact/near-exact match after normalization
+Global Environment Facility,,,811,Global Environment Facility,811,Global Environment Facility,Exact/near-exact match after normalization
+Global Green Growth Institute,,,1313,Global Green Growth Institute,1313,Global Green Growth Institute,Exact/near-exact match after normalization
+Green Climate Fund,,,1016,Green Climate Fund,1016,Green Climate Fund,Exact/near-exact match after normalization
+IMF Resilience and Sustainability Trust,,,1058,IMF Resilience and Sustainability Trust,1058,IMF Resilience and Sustainability Trust,Exact/near-exact match after normalization
+Iceland,,,20,Iceland,20,Iceland,Exact/near-exact match after normalization
+International Centre for Genetic Engineering and Biotechnology,,,1052,International Centre for Genetic Engineering and Biotechnology,1052,International Centre for Genetic Engineering and Biotechnology,Exact/near-exact match after normalization
+International Commission on Missing Persons,,,1049,International Commission on Missing Persons,1049,International Commission on Missing Persons,Exact/near-exact match after normalization
+International Labour Organisation,,,940,International Labour Organisation,940,International Labour Organisation,Exact/near-exact match after normalization
+Ireland,21,Ireland,21,Ireland,,,Exact/near-exact match after normalization
+Israel,546,Israel,546,Israel,,,Exact/near-exact match after normalization
+Joint Sustainable Development Goals Fund,,,1048,Joint Sustainable Development Goals Fund,1048,Joint Sustainable Development Goals Fund,Exact/near-exact match after normalization
+Latvia,,,83,Latvia,83,Latvia,Exact/near-exact match after normalization
+Liechtenstein,,,70,Liechtenstein,70,Liechtenstein,Exact/near-exact match after normalization
+Lithuania,,,84,Lithuania,84,Lithuania,Exact/near-exact match after normalization
+Mexico,358,Mexico,,,358,Mexico,Exact/near-exact match after normalization
+Netherlands,7,Netherlands,7,Netherlands,,,Exact/near-exact match after normalization
+New Zealand,,,820,New Zealand,820,New Zealand,Exact/near-exact match after normalization
+North American Development Bank,,,1045,North American Development Bank,1045,North American Development Bank,Exact/near-exact match after normalization
+Peru,454,Peru,,,454,Peru,Exact/near-exact match after normalization
+Russian Federation,87,Russian Federation,87,Russia,,,Exact/near-exact match after normalization
+Slovak Republic,69,Slovak Republic,69,Slovak Republic,,,Exact/near-exact match after normalization
+UN Capital Development Fund,,,1039,UN Capital Development Fund,1039,UN Capital Development Fund,Exact/near-exact match after normalization
+UN Economic and Social Commission for Western Asia,,,1403,UN Economic and Social Commission for Western Asia,1403,UN Economic and Social Commission for Western Asia,Exact/near-exact match after normalization
+UN Institute for Disarmament Research,,,1038,UN Institute for Disarmament Research,1038,UN Institute for Disarmament Research,Exact/near-exact match after normalization
+UN Women,,,1046,UN Women,1046,UN Women,Exact/near-exact match after normalization
+UNAIDS,,,971,UNAIDS,971,UNAIDS,Exact/near-exact match after normalization
+UNDP,,,959,UNDP,959,UNDP,Exact/near-exact match after normalization
+UNEP,,,807,UNEP,807,UNEP,Exact/near-exact match after normalization
+UNFPA,,,974,UNFPA,974,UNFPA,Exact/near-exact match after normalization
+UNHCR,,,967,UNHCR,967,UNHCR,Exact/near-exact match after normalization
+UNICEF,,,963,UNICEF,963,UNICEF,Exact/near-exact match after normalization
+United Nations Conference on Trade and Development,,,962,United Nations Conference on Trade and Development,962,United Nations Conference on Trade and Development,Exact/near-exact match after normalization
+United Nations Industrial Development Organization,,,1406,United Nations Industrial Development Organization,1406,United Nations Industrial Development Organization,Exact/near-exact match after normalization
+WFP,,,966,WFP,966,WFP,Exact/near-exact match after normalization
+WHO-Strategic Preparedness and Response Plan,,,1050,WHO-Strategic Preparedness and Response Plan,1050,WHO-Strategic Preparedness and Response Plan,Exact/near-exact match after normalization
+WTO - International Trade Centre,,,1401,WTO - International Trade Centre,1401,WTO - International Trade Centre,Exact/near-exact match after normalization
+World Bank-IBRD,901,World Bank-IBRD,901,International Bank for Reconstruction and Development,,,Exact/near-exact match after normalization
+World Bank-IDA,905,World Bank-IDA,905,International Development Association,,,Exact/near-exact match after normalization
+World Health Organisation,,,928,World Health Organisation,928,World Health Organisation,Exact/near-exact match after normalization
+World Organisation for Animal Health,,,1054,World Organisation for Animal Health,1054,World Organisation for Animal Health,Exact/near-exact match after normalization
+World Tourism Organisation,,,1023,World Tourism Organisation,1023,World Tourism Organisation,Exact/near-exact match after normalization
+Africa Finance Corporation,896,Africa Finance Corporation,,,,,Only in WB
+African Development Fund,,,914,African Development Fund,,,Only in DAC
+African Export-Import Bank,815,African Export-Import Bank,,,,,Only in WB
+Algeria,130,Algeria,,,,,Only in WB
+Angola,225,Angola,,,,,Only in WB
+Arab African International Bank,922,Arab African International Bank,,,,,Only in WB
+Arab Fund for Economic & Social Development,921,Arab Fund for Economic & Social Development,921,Arab Fund (AFESD),,,Only in DAC
+Arab Monetary Fund,973,Arab Monetary Fund,,,,,Only in WB
+Arcadia,,,1637,Arcadia,,,Only in DAC
+Arcus Foundation,,,1625,Arcus Foundation,,,Only in DAC
+Argentina,,,,,425,Argentina,Only in TOSSD
+Asian Forest Cooperation Organisation,,,,,1053,Asian Forest Cooperation Organisation,Only in TOSSD
+Bahamas,328,Bahamas,,,,,Only in WB
+Bahrain,530,Bahrain,,,,,Only in WB
+Barbados,329,Barbados,,,,,Only in WB
+Belarus,86,Belarus,,,,,Only in WB
+Bermuda,331,Bermuda,,,,,Only in WB
+Bezos Earth Fund,,,1646,Bezos Earth Fund,,,Only in DAC
+Black Sea Trade & Development Bank,,,981,Black Sea Trade & Development Bank,,,Only in DAC
+Bloomberg Family Foundation,,,1640,Bloomberg Family Foundation,,,Only in DAC
+Bolivarian Alliance for the Americas (ALBA),890,Bolivarian Alliance for the Americas (ALBA),,,,,Only in WB
+Bondholders,BND,Bondholders,,,,,Only in WB
+Burundi,228,Burundi,,,,,Only in WB
+CGIAR,,,1055,CGIAR,,,Only in DAC
+Cameroon,229,Cameroon,,,,,Only in WB
+Caribbean Community (CARICOM),816,Caribbean Community (CARICOM),,,,,Only in WB
+Carnegie Corporation of New York,,,1620,Carnegie Corporation of New York,,,Only in DAC
+Cayman Islands,386,Cayman Islands,,,,,Only in WB
+Center of Excellence in Finance,,,1025,Center of Excellence in Finance,,,Only in DAC
+Central Bank of West African States (BCEAO),971,Central Bank of West African States (BCEAO),,,,,Only in WB
+Central Emergency Response Fund,,,1020,Central Emergency Response Fund,,,Only in DAC
+Charity Projects Ltd (Comic Relief),,,1614,Charity Projects Ltd (Comic Relief),,,Only in DAC
+Children's Investment Fund Foundation,,,1615,Children's Investment Fund Foundation,,,Only in DAC
+China,730,China,,,,,Only in WB
+Chinese Taipei,,,732,Chinese Taipei,,,Only in DAC
+Citi Foundation,,,1632,Citi Foundation,,,Only in DAC
+Climate Investment Funds,,,1011,Climate Investment Funds,,,Only in DAC
+Colombia,437,Colombia,,,,,Only in WB
+"Congo, Rep.",234,"Congo, Rep.",,,,,Only in WB
+Conrad N. Hilton Foundation,,,1617,Conrad N. Hilton Foundation,,,Only in DAC
+Costa Rica,,,,,336,Costa Rica,Only in TOSSD
+"Cote D`Ivoire, Republic Of",247,"Cote D`Ivoire, Republic Of",,,,,Only in WB
+Council of Europe,926,Council of Europe,,,,,Only in WB
+Cyprus,,,30,Cyprus,,,Only in DAC
+David and Lucile Packard Foundation,,,1618,David and Lucile Packard Foundation,,,Only in DAC
+Dev. Bank of the Central African States (BDEAC),993,Dev. Bank of the Central African States (BDEAC),,,,,Only in WB
+Dominican Republic,,,,,340,Dominican Republic,Only in TOSSD
+Dutch Postcode Lottery,,,1602,Dutch Postcode Lottery,,,Only in DAC
+ECO Trade and Dev. Bank,893,ECO Trade and Dev. Bank,,,,,Only in WB
+EUROFIMA,927,EUROFIMA,,,,,Only in WB
+Eastern & Southern African Trade & Dev. Bank (TDB),817,Eastern & Southern African Trade & Dev. Bank (TDB),,,,,Only in WB
+Economic Community of West African States (ECOWAS),997,Economic Community of West African States (ECOWAS),,,,,Only in WB
+Ecuador,,,,,440,Ecuador,Only in TOSSD
+Egypt,142,Egypt,,,,,Only in WB
+Eurasian Development Bank,977,Eurasian Development Bank,,,,,Only in WB
+European Development Fund (EDF),918,European Development Fund (EDF),,,,,Only in WB
+European Economic Community (EEC),917,European Economic Community (EEC),,,,,Only in WB
+European Investment Bank,919,European Investment Bank,,,,,Only in WB
+European Relief Fund,958,European Relief Fund,,,,,Only in WB
+European Social Fund (ESF),961,European Social Fund (ESF),,,,,Only in WB
+Fondation Botnar,,,1644,Fondation Botnar,,,Only in DAC
+Fondo Latinoamericano de Reservas (FLAR),892,Fondo Latinoamericano de Reservas (FLAR),,,,,Only in WB
+Ford Foundation,,,1627,Ford Foundation,,,Only in DAC
+Gates Foundation,,,1601,Gates Foundation,,,Only in DAC
+Gatsby Charitable Foundation,,,1616,Gatsby Charitable Foundation,,,Only in DAC
+German Postcode Lottery,,,1647,German Postcode Lottery,,,Only in DAC
+Germany,5,"Germany, Fed. Rep. of",5,Germany,5,Germany,Only in DAC
+Global Fund,,,1312,Global Fund,,,Only in DAC
+Global Partnership for Education,,,,,997,Global Partnership for Education,Only in TOSSD
+Good Ventures Foundation,,,1650,Good Ventures Foundation,,,Only in DAC
+Gordon and Betty Moore Foundation,,,1626,Gordon and Betty Moore Foundation,,,Only in DAC
+Guatemala,,,,,347,Guatemala,Only in TOSSD
+Guyana,446,Guyana,,,,,Only in WB
+H&M Foundation,,,1612,H&M Foundation,,,Only in DAC
+Honduras,351,Honduras,,,,,Only in WB
+Hong Kong,735,Hong Kong,,,,,Only in WB
+Howard G. Buffett Foundation,,,1642,Howard G. Buffett Foundation,,,Only in DAC
+IDB Invest,,,1019,IDB Invest,,,Only in DAC
+IKEA Foundation,,,1608,IKEA Foundation,,,Only in DAC
+IMF (Concessional Trust Funds),,,958,IMF (Concessional Trust Funds),,,Only in DAC
+India,646,India,,,,,Only in WB
+Indonesia,,,,,738,Indonesia,Only in TOSSD
+International Atomic Energy Agency,,,944,International Atomic Energy Agency,,,Only in DAC
+International Bank for Economic Cooperation (IBEC),877,International Bank for Economic Cooperation (IBEC),,,,,Only in WB
+International Finance Corporation,903,International Finance Corporation,,,,,Only in WB
+International Investment Bank,,,1037,International Investment Bank,,,Only in DAC
+Interpol,,,,,1043,Interpol,Only in TOSSD
+Iraq,543,Iraq,,,,,Only in WB
+Islamic Solidarity Fund for Dev. (ISFD),979,Islamic Solidarity Fund for Dev. (ISFD),,,,,Only in WB
+Jacobs Foundation,,,1636,Jacobs Foundation,,,Only in DAC
+John D. and Catherine T. MacArthur Foundation,,,1619,John D. and Catherine T. MacArthur Foundation,,,Only in DAC
+LEGO Foundation,,,1633,LEGO Foundation,,,Only in DAC
+La Caixa Banking Foundation,,,1639,La Caixa Banking Foundation,,,Only in DAC
+Laudes Foundation,,,1613,Laudes Foundation,,,Only in DAC
+Leona M. and Harry B. Helmsley Charitable Trust,,,1648,Leona M. and Harry B. Helmsley Charitable Trust,,,Only in DAC
+Libya,133,Libya,,,,,Only in WB
+MAVA Foundation,,,1610,MAVA Foundation,,,Only in DAC
+Malaysia,751,Malaysia,,,,,Only in WB
+Margaret A. Cargill Foundation,,,1638,Margaret A. Cargill Foundation,,,Only in DAC
+Mastercard Foundation,,,1606,Mastercard Foundation,,,Only in DAC
+Mauritius,257,Mauritius,,,,,Only in WB
+McKnight Foundation,,,1631,McKnight Foundation,,,Only in DAC
+MetLife Foundation,,,1605,MetLife Foundation,,,Only in DAC
+Michael & Susan Dell Foundation,,,1621,Michael & Susan Dell Foundation,,,Only in DAC
+Monaco,,,26,Monaco,,,Only in DAC
+Montenegro,65,Montenegro,,,,,Only in WB
+Montreal Protocol,,,812,Montreal Protocol,,,Only in DAC
+Morocco,136,Morocco,,,,,Only in WB
+Multiple Lenders,994,Multiple Lenders,,,,,Only in WB
+Neth. Antilles,361,Neth. Antilles,,,,,Only in WB
+Nigeria,,,,,261,Nigeria,Only in TOSSD
+Nordic Environment Finance Corporation (NEFCO),978,Nordic Environment Finance Corporation (NEFCO),,,,,Only in WB
+Nordic Investment Bank,969,Nordic Investment Bank,,,,,Only in WB
+Norwegian Postcode Lottery,,,1634,Norwegian Postcode Lottery,,,Only in DAC
+OSCE,,,978,OSCE,,,Only in DAC
+Oak Foundation,,,1611,Oak Foundation,,,Only in DAC
+"Omidyar Network Fund, Inc.",,,1622,"Omidyar Network Fund, Inc.",,,Only in DAC
+Open Society Foundations,,,1643,Open Society Foundations,,,Only in DAC
+Org. of Arab Petroleum Exporting Countries (OAPEC),952,Org. of Arab Petroleum Exporting Countries (OAPEC),,,,,Only in WB
+Organisation of American States,,,,,1056,Organisation of American States,Only in TOSSD
+Pakistan,665,Pakistan,,,,,Only in WB
+Palestinian Authority,,,,,551,Palestinian Authority,Only in TOSSD
+Panama,366,Panama,,,,,Only in WB
+People's Postcode Lottery,,,1604,People's Postcode Lottery,,,Only in DAC
+Plata Basin Financial Dev. Fund,898,Plata Basin Financial Dev. Fund,,,,,Only in WB
+Private Infrastructure Development Group,,,1014,Private Infrastructure Development Group,,,Only in DAC
+Rockefeller Foundation,,,1623,Rockefeller Foundation,,,Only in DAC
+SESRIC,,,,,1026,SESRIC,Only in TOSSD
+Serbia,60,Serbia,,,,,Only in WB
+Singapore,761,Singapore,,,,,Only in WB
+South Africa,216,South Africa,,,,,Only in WB
+South Asian Development Fund (SADF),991,South Asian Development Fund (SADF),,,,,Only in WB
+Sri Lanka,640,Sri Lanka,,,,,Only in WB
+Susan T. Buffett Foundation,,,1641,Susan T. Buffett Foundation,,,Only in DAC
+Swedish Postcode Lottery,,,1603,Swedish Postcode Lottery,,,Only in DAC
+Timor-Leste,,,765,Timor-Leste,,,Only in DAC
+Togo,283,Togo,,,,,Only in WB
+Trinidad & Tobago,375,Trinidad & Tobago,,,,,Only in WB
+Tunisia,,,,,139,Tunisia,Only in TOSSD
+UBS Optimus Foundation,,,1629,UBS Optimus Foundation,,,Only in DAC
+UN Development Coordination Office,,,1057,UN Development Coordination Office,,,Only in DAC
+UN Office of Counter-Terrorism,,,,,1042,UN Office of Counter-Terrorism,Only in TOSSD
+UN Office on Drugs and Crime,,,,,1040,UN Office on Drugs and Crime,Only in TOSSD
+UN Peacebuilding Fund,,,923,UN Peacebuilding Fund,,,Only in DAC
+UN inter-agency pooled funds,,,,,1022,UN inter-agency pooled funds,Only in TOSSD
+UN-General Assembly (UNGA),808,UN-General Assembly (UNGA),,,,,Only in WB
+UN-Population Fund (UNFPA),974,UN-Population Fund (UNFPA),,,,,Only in WB
+UNECE,,,948,UNECE,,,Only in DAC
+UNRWA,,,964,UNRWA,,,Only in DAC
+Uganda,285,Uganda,,,,,Only in WB
+United Nations Office for Disarmament Affairs,,,,,1051,United Nations Office for Disarmament Affairs,Only in TOSSD
+Uruguay,,,,,460,Uruguay,Only in TOSSD
+Van Leer Foundation,,,1609,Van Leer Foundation,,,Only in DAC
+"Venezuela, Republic Bolivarian",463,"Venezuela, Republic Bolivarian",,,,,Only in WB
+Viet Name,769,Viet Name,,,,,Only in WB
+Wellcome Trust,,,1628,Wellcome Trust,,,Only in DAC
+West African Development Bank - BOAD,957,West African Development Bank - BOAD,,,,,Only in WB
+William and Flora Hewlett Foundation,,,1624,William and Flora Hewlett Foundation,,,Only in DAC
+World Bank-MIGA,902,World Bank-MIGA,,,,,Only in WB
+World Diabetes Foundation,,,1630,World Diabetes Foundation,,,Only in DAC
+African Dev. Bank,,African Dev. Bank,,African Development Bank,914,African Development Bank Group,Only in TOSSD

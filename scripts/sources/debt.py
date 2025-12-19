@@ -36,6 +36,18 @@ COMPONENT_OUTFLOWS: dict = {
     "other_private_int": "DT.INT.PROP.CD",
 }
 
+INDICATOR_TYPES: dict = {
+    "banks": "non-concessional",
+    "bonds": "non-concessional",
+    "other_private": "non-concessional",
+    "bilateral_concessional": "concessional",
+    "bilateral_non_concessional": "non-concessional",
+    "multilateral_concessional": "concessional",
+    "multilateral_non_concessional": "non-concessional",
+}
+
+ids = InternationalDebtStatistics()
+
 
 def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataFrame:
     if base_year:
@@ -69,8 +81,7 @@ def get_ids_indicator(
     """
 
     data = (
-        InternationalDebtStatistics()
-        .get_data(
+        ids.get_data(
             indicator_code=indicator,
             start_year=start_year,
             end_year=end_year,
@@ -338,7 +349,3 @@ def get_debt_outflows(
     ).assign(indicator_type="outflow")
 
     return data
-
-
-if __name__ == "__main__":
-    df = get_debt_outflows()

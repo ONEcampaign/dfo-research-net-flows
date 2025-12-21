@@ -12,13 +12,13 @@ from scripts.sources.oda import get_historical_dac
 from scripts.sources.tossd import get_tossd
 from scripts.tools import align_entity_names
 
-grant_flows = [
+DAC_GRANTS = [
     "ODA Grants",
     "Equity Investment",
     "Private Sector Instruments (PSI)",
 ]
 
-tossd_grants = [
+TOSSD_GRANTS = [
     "Standard grant",
     "Guarantees/insurance",
     "Direct provider spending",
@@ -90,7 +90,7 @@ def _filter_dac_grants(df: pd.DataFrame) -> pd.DataFrame:
         Filtered DataFrame with only grant components.
     """
 
-    return df.loc[df["flow_name"].isin(grant_flows)]
+    return df.loc[df["flow_name"].isin(DAC_GRANTS)]
 
 
 def _filter_tossd_grants(df: pd.DataFrame) -> pd.DataFrame:
@@ -104,7 +104,7 @@ def _filter_tossd_grants(df: pd.DataFrame) -> pd.DataFrame:
         Filtered DataFrame with only grant components.
     """
 
-    return df.loc[df["financial_instrument_name"].isin(tossd_grants)]
+    return df.loc[df["financial_instrument_name"].isin(TOSSD_GRANTS)]
 
 
 def _filter_dac_non_grants(df: pd.DataFrame, exclude_pdf: bool = True) -> pd.DataFrame:
@@ -118,10 +118,7 @@ def _filter_dac_non_grants(df: pd.DataFrame, exclude_pdf: bool = True) -> pd.Dat
         Filtered DataFrame excluding grant components.
     """
 
-    if exclude_pdf:
-        grants = [*grant_flows, "Private Development Finance"]
-    else:
-        grants = grant_flows
+    grants = [*DAC_GRANTS, "Private Development Finance"] if exclude_pdf else DAC_GRANTS
 
     return df.loc[lambda d: ~d["flow_name"].isin(grants)].loc[
         lambda d: d.donor_code.isin(DAC_ONLY)
@@ -139,21 +136,9 @@ def _filter_tossd_non_grants(df: pd.DataFrame) -> pd.DataFrame:
         Filtered DataFrame excluding grant components.
     """
 
-    return df.loc[lambda d: ~d["financial_instrument_name"].isin(tossd_grants)].loc[
+    return df.loc[lambda d: ~d["financial_instrument_name"].isin(TOSSD_GRANTS)].loc[
         lambda d: d.donor_code.isin(TOSSD_NOT_IDS)
     ]
-
-
-def _log_latest_value(data: pd.DataFrame, dataset: str) -> None:
-    """
-    Log the total value for latest from the provided DataFrame.
-
-    Args:
-        data: DataFrame containing a 'year' column and a 'value' column.
-    """
-    max_year = data["year"].max()
-    total = data.loc[data["year"] == max_year, "value"].div(1e6).sum()
-    print(f"Total value for {max_year} for {dataset}: {total:,.2f} million")
 
 
 def get_inflows_by_source_and_type(
@@ -175,17 +160,21 @@ def get_inflows_by_source_and_type(
         start_year=start_year, end_year=end_year, base_year=base_year, oda_only=False
     )
 
+    # noinspection PyTypeChecker
     dac_grants = (
         _filter_dac_grants(dac_inflows)
         .pipe(get_aggregate_dac_inflows)
         .pipe(align_entity_names, source="dac")
     )
+
+    # noinspection PyTypeChecker
     dac_non_grants = (
         _filter_dac_non_grants(dac_inflows)
         .pipe(get_aggregate_dac_inflows)
         .pipe(align_entity_names, source="dac")
     )
 
+    # noinspection PyTypeChecker
     ids_inflows = (
         get_debt_inflows(start_year=start_year, end_year=end_year, base_year=base_year)
         .pipe(get_aggregate_debt_inflows)
@@ -196,12 +185,13 @@ def get_inflows_by_source_and_type(
     tossd_inflows = get_tossd(
         start_year=start_year, end_year=end_year, base_year=base_year
     )
-
+    # noinspection PyTypeChecker
     tossd_grants = (
         _filter_tossd_grants(tossd_inflows)
         .pipe(get_aggregate_tossd_inflows)
         .pipe(align_entity_names, source="tossd")
     )
+    # noinspection PyTypeChecker
     tossd_non_grants = (
         _filter_tossd_non_grants(tossd_inflows)
         .pipe(get_aggregate_tossd_inflows)

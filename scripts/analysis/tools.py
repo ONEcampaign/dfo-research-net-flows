@@ -16,7 +16,6 @@ DEBT_TO_INDICATOR: dict = {
     "banks": "Private - Banks",
     "other_private": "Private - Other",
 }
-
 DAC_TO_INDICATOR: dict = {
     "ODA Grants": "Concessional",
     "Equity Investment": "Concessional",
@@ -26,7 +25,6 @@ DAC_TO_INDICATOR: dict = {
     "Private Sector Instruments (PSI)": "Concessional",
     "Private Development Finance": "Concessional",
 }
-
 DAC_TO_TYPE: dict = {
     "ODA Grants": "Grant",
     "Equity Investment": "Other",
@@ -36,7 +34,6 @@ DAC_TO_TYPE: dict = {
     "Private Sector Instruments (PSI)": "Other",
     "Private Development Finance": "Grant",
 }
-
 TOSSD_TO_INDICATOR: dict = {
     "Standard grant": "Concessional",
     "Standard loan": "Other",
@@ -49,7 +46,6 @@ TOSSD_TO_INDICATOR: dict = {
     "Shares in collective investment vehicles": "Other",
     "Reimbursable grant": "Concessional",
 }
-
 TOSSD_TO_TYPE: dict = {
     "Standard grant": "Grant",
     "Standard loan": "Debt",
@@ -62,15 +58,12 @@ TOSSD_TO_TYPE: dict = {
     "Shares in collective investment vehicles": "Other",
     "Reimbursable grant": "Grant",
 }
-
 TOSSD_ADDITIONAL_CATEGORIES: dict = {
     "bilateral": dict.fromkeys(
         [139, 261, 336, 340, 347, 425, 431, 434, 440, 454, 460, 551, 738]
     ),
     "multilateral": dict.fromkeys([1022, 1026, 1040, 1042, 1043, 1051, 1056]),
 }
-
-
 IDX: list[str] = [
     "year",
     "counterpart_code",
@@ -215,53 +208,3 @@ def get_aggregate_tossd_inflows(data: pd.DataFrame | None = None) -> pd.DataFram
     )
 
     return tossd_inflows
-
-
-def _membership(items_by_source: dict[str, list]) -> dict[frozenset[str], set]:
-    """Return {frozenset({'wb','dac'}): {...}, frozenset({'wb'}): {...}, ...}."""
-    pairs = ((src, item) for src, items in items_by_source.items() for item in items)
-    df = pd.DataFrame(pairs, columns=["source", "item"]).dropna()
-
-    # for each item, collect the set of sources it appears in
-    members: dict[str, frozenset[str]] = (
-        df.groupby(  # type: ignore[assignment]
-            "item", sort=False
-        )["source"]
-        .agg(frozenset)
-        .to_dict()
-    )
-
-    # invert: group items by that membership key
-    out: dict[frozenset[str], set] = {}
-    for item, key in members.items():
-        out.setdefault(key, set()).add(item)
-
-    return out
-
-
-def coverage():
-    wb = get_aggregate_debt_inflows()
-    dac = get_aggregate_dac_inflows()
-    tossd = get_aggregate_tossd_inflows()
-
-    entities = _membership(
-        {
-            "wb": wb["entity_code"].unique().tolist(),
-            "dac": dac["entity_code"].unique().tolist(),
-            "tossd": tossd["entity_code"].unique().tolist(),
-        }
-    )
-
-    counterparts = _membership(
-        {
-            "wb": wb["counterpart_name"].unique().tolist(),
-            "dac": dac["counterpart_name"].unique().tolist(),
-            "tossd": tossd["counterpart_name"].unique().tolist(),
-        }
-    )
-
-    return {"entities": entities, "counterparts": counterparts}
-
-
-if __name__ == "__main__":
-    cov = coverage()

@@ -2,7 +2,7 @@ import pandas as pd
 
 from scripts import config
 from scripts.analysis import DAC_ONLY, TOSSD_NOT_IDS
-from scripts.analysis.metadata import (
+from scripts.analysis.tools import (
     get_aggregate_dac_inflows,
     get_aggregate_debt_inflows,
     get_aggregate_tossd_inflows,

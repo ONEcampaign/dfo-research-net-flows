@@ -1,12 +1,14 @@
+from functools import lru_cache
 from typing import Literal
 
 import numpy as np
 import pandas as pd
+from bblocks.data_importers import get_dsa
 from bblocks.places import resolve_places
 
 from scripts import config
 from scripts.config import Paths
-from scripts.sources.metadata import get_dsa_mapping, get_income_levels
+from scripts.sources.metadata import get_income_levels
 
 
 def _try_int_from_float(f: float | np.floating) -> int | None:
@@ -169,6 +171,17 @@ def add_income_level(
 
     data["income_level"] = data[id_column].map(entities).fillna("NC")
     return data
+
+
+@lru_cache
+def get_dsa_mapping() -> dict:
+    dsa = (
+        get_dsa()
+        .pipe(add_iso3_code, id_column="country_name", id_type=None)
+        .set_index("iso3_code")["risk_of_debt_distress"]
+        .to_dict()
+    )
+    return dsa
 
 
 def add_dsa_risk(data: pd.DataFrame, id_column: str = "entity_code") -> pd.DataFrame:

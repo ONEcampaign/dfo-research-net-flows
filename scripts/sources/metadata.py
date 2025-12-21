@@ -1,11 +1,10 @@
 from functools import lru_cache
 
 import pandas as pd
-from bblocks.data_importers import WorldBank, get_dsa
+from bblocks.data_importers import WorldBank
 
 from scripts.config import Paths
 from scripts.logger import logger
-from scripts.tools import add_iso3_code
 
 
 def download_owid_poverty() -> None:
@@ -57,17 +56,6 @@ def get_income_levels(id_column: str = "entity_code") -> dict:
     )
 
     return entities
-
-
-@lru_cache
-def get_dsa_mapping() -> dict:
-    dsa = (
-        get_dsa()
-        .pipe(add_iso3_code, id_column="country_name", id_type=None)
-        .set_index("iso3_code")["risk_of_debt_distress"]
-        .to_dict()
-    )
-    return dsa
 
 
 if __name__ == "__main__":

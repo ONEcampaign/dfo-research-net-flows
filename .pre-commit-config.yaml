@@ -10,7 +10,7 @@ repos:
   # Ruff: fast linter + formatter
   # ---------------------------------------------------------------------------
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.4
+    rev: v0.14.10
     hooks:
       - id: ruff
         args: [--fix]
@@ -20,7 +20,7 @@ repos:
   # Core hygiene, JSON/YAML/TOML, security
   # ---------------------------------------------------------------------------
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       # Whitespace & endings
       - id: trailing-whitespace
@@ -70,16 +70,16 @@ repos:
   # Type checking (uses settings from pyproject.toml)
   # ---------------------------------------------------------------------------
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.8.0
+    rev: v1.19.1
     hooks:
       - id: mypy
-        additional_dependencies: []
+        additional_dependencies: [pandas-stubs]
 
   # ---------------------------------------------------------------------------
   # Spelling (docs + code comments)
   # ---------------------------------------------------------------------------
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.2.6
+    rev: v2.4.1
     hooks:
       - id: codespell
         args: [--write-changes]
@@ -94,7 +94,7 @@ repos:
   # GitHub Actions linting
   # ---------------------------------------------------------------------------
   - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.1
+    rev: v1.7.9
     hooks:
       - id: actionlint
 
@@ -102,7 +102,7 @@ repos:
   # Markdown formatting (GFM + front matter)
   # ---------------------------------------------------------------------------
   - repo: https://github.com/executablebooks/mdformat
-    rev: 0.7.19
+    rev: 0.7.21
     hooks:
       - id: mdformat
         additional_dependencies:

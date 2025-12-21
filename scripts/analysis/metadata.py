@@ -223,8 +223,12 @@ def _membership(items_by_source: dict[str, list]) -> dict[frozenset[str], set]:
     df = pd.DataFrame(pairs, columns=["source", "item"]).dropna()
 
     # for each item, collect the set of sources it appears in
-    members = (
-        df.groupby("item", sort=False)["source"].agg(lambda s: frozenset(s)).to_dict()
+    members: dict[str, frozenset[str]] = (
+        df.groupby(  # type: ignore[assignment]
+            "item", sort=False
+        )["source"]
+        .agg(frozenset)
+        .to_dict()
     )
 
     # invert: group items by that membership key

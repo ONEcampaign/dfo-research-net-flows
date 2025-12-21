@@ -108,8 +108,10 @@ def assign_indicator_type_dac(data: pd.DataFrame) -> pd.DataFrame:
         | dict.fromkeys(groupings["private_donors"], "Private ")
     )
 
-    prefix = data["donor_code"].map(prefix_map)  # Series with NaN for "Other"
-    flow_type = data["flow_name"].map(DAC_TO_INDICATOR)  # compute once
+    data = data.copy()
+
+    prefix = data.copy()["donor_code"].map(prefix_map)  # Series with NaN for "Other"
+    flow_type = data.copy()["flow_name"].map(DAC_TO_INDICATOR)  # compute once
 
     data["indicator_type"] = np.where(
         prefix.notna(),
@@ -117,12 +119,13 @@ def assign_indicator_type_dac(data: pd.DataFrame) -> pd.DataFrame:
         "Other",
     )
 
-    data["indicator"] = data["flow_name"].map(DAC_TO_TYPE)
+    data["indicator"] = data.copy()["flow_name"].map(DAC_TO_TYPE)
 
     return data
 
 
 def assign_indicator_type_tossd(data: pd.DataFrame) -> pd.DataFrame:
+    data = data.copy()
     groupings = provider_groupings()
 
     prefix_map = (
@@ -151,10 +154,11 @@ def assign_indicator_type_tossd(data: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
-def get_aggregate_debt_inflows():
+def get_aggregate_debt_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:
+    if data is None:
+        data = get_debt_inflows()
     wb_inflows = (
-        get_debt_inflows()
-        .pipe(assign_indicator_type_debt)
+        data.pipe(assign_indicator_type_debt)
         .pipe(align_counterpart_names, source="wb", use_codes=True)
         .groupby(IDX, dropna=False, observed=True)[["value"]]
         .sum()
@@ -165,10 +169,11 @@ def get_aggregate_debt_inflows():
     return wb_inflows
 
 
-def get_aggregate_dac_inflows():
+def get_aggregate_dac_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:
+    if data is None:
+        data = get_historical_dac(oda_only=False, official_only=False)
     dac_inflows = (
-        get_historical_dac(oda_only=False, official_only=False)
-        .pipe(assign_indicator_type_dac)
+        data.pipe(assign_indicator_type_dac)
         .rename(
             columns={
                 "de_recipientcode": "entity_code",
@@ -187,10 +192,12 @@ def get_aggregate_dac_inflows():
     return dac_inflows
 
 
-def get_aggregate_tossd_inflows():
+def get_aggregate_tossd_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:
+    if data is None:
+        data = get_tossd()
+
     tossd_inflows = (
-        get_tossd()
-        .pipe(assign_indicator_type_tossd)
+        data.pipe(assign_indicator_type_tossd)
         .pipe(add_iso3_code, id_column="recipient_name", id_type=None)
         .assign(entity_code=lambda d: d["iso3_code"].fillna("REGIONAL"))
         .rename(

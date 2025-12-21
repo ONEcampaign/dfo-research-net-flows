@@ -55,7 +55,6 @@ AGENTS.md
 
 # Project-specific
 
-raw_data/*
-!raw_data/README.md
+raw_data/.cache/*
 output/*
 !output/README.md

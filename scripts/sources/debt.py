@@ -193,7 +193,11 @@ def get_concessional_non_concessional(
     return data
 
 
-def get_debt_inflows(base_year: int | None = None) -> pd.DataFrame:
+def get_debt_inflows(
+    start_year: int = config.START_YEAR,
+    end_year: int = config.END_YEAR,
+    base_year: int | None = None,
+) -> pd.DataFrame:
     """
     Retrieve debt inflows data to bilateral, multilateral,
     bonds, banks, and other private entities.
@@ -202,8 +206,8 @@ def get_debt_inflows(base_year: int | None = None) -> pd.DataFrame:
     """
     # get bilateral data, split by concessional and non-concessional
     bilateral = get_concessional_non_concessional(
-        start_year=config.START_YEAR,
-        end_year=config.END_YEAR,
+        start_year=start_year,
+        end_year=end_year,
         total_indicator=COMPONENT_DISBURSEMENTS["bilateral"][0],
         concessional_indicator=COMPONENT_DISBURSEMENTS["bilateral"][1],
         indicator_prefix="bilateral",

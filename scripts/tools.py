@@ -49,6 +49,7 @@ def add_iso3_code(
     additional_mapping: dict | None = None,
 ) -> pd.DataFrame:
     """Add ISO3 code column to a DataFrame based on place identifiers."""
+    data = data.copy()
     data["iso3_code"] = resolve_places(
         data[id_column],
         from_type=id_type,
@@ -190,5 +191,43 @@ def align_counterpart_names(
     # Coerce the column being mapped the same way, then map
     keys = data["counterpart_code"].map(_coerce_int_else_str)
     data["counterpart_name"] = keys.map(mapping).fillna("MISSING_NAME")
+
+    return data
+
+
+def get_entities(source: Literal["wb", "dac", "tossd"]) -> list[str]:
+    """Get unique entities from a specified data source."""
+    recipients = pd.read_csv(
+        config.Paths.scripts / "sources" / "recipient_concordance.csv"
+    )
+
+    return recipients[source].unique().tolist()
+
+
+def align_entity_names(
+    data: pd.DataFrame, source: Literal["wb", "dac", "tossd"]
+) -> pd.DataFrame:
+    concord = (
+        pd.read_csv(
+            config.Paths.scripts / "sources" / "recipient_concordance.csv",
+            dtype="string",
+        )
+        .filter(["entity_name", source])
+        .dropna(subset=[source])
+        .drop_duplicates()
+    )
+
+    # Coerce mapping keys
+    concord["_key"] = concord[source].map(_coerce_int_else_str)
+    mapping = (
+        concord.dropna(subset=["_key"])
+        .drop_duplicates(subset=["_key"])
+        .set_index("_key")["entity_name"]
+        .to_dict()
+    )
+
+    # Coerce the column being mapped the same way, then map
+    keys = data["entity_code"].map(_coerce_int_else_str)
+    data["entity_name"] = keys.map(mapping).fillna("MISSING_NAME")
 
     return data

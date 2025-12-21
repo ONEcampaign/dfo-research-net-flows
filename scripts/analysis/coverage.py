@@ -2,7 +2,7 @@ import pandas as pd
 
 from scripts.analysis.tools import (
     get_aggregate_dac_inflows,
-    get_aggregate_debt_inflows,
+    get_aggregate_debt_flows,
     get_aggregate_tossd_inflows,
 )
 
@@ -30,7 +30,7 @@ def _membership(items_by_source: dict[str, list]) -> dict[frozenset[str], set]:
 
 
 def coverage():
-    wb = get_aggregate_debt_inflows()
+    wb = get_aggregate_debt_flows()
     dac = get_aggregate_dac_inflows()
     tossd = get_aggregate_tossd_inflows()
 

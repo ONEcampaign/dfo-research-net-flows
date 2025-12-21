@@ -3,7 +3,7 @@ import pandas as pd
 from bblocks.places import resolve_places
 from oda_data import provider_groupings
 
-from scripts.sources.debt import get_debt_inflows
+from scripts.sources.debt import get_debt_inflows, get_debt_outflows
 from scripts.sources.oda import get_historical_dac
 from scripts.sources.tossd import get_tossd
 from scripts.tools import add_iso3_code, align_counterpart_names
@@ -148,10 +148,13 @@ def assign_indicator_type_tossd(data: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
-def get_aggregate_debt_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:
+def get_aggregate_debt_flows(
+    data: pd.DataFrame | None = None, inflows: bool = True
+) -> pd.DataFrame:
     if data is None:
-        data = get_debt_inflows()
-    wb_inflows = (
+        data = get_debt_inflows() if inflows else get_debt_outflows()
+
+    wb_flows = (
         data.pipe(assign_indicator_type_debt)
         .pipe(align_counterpart_names, source="wb", use_codes=True)
         .groupby(IDX, dropna=False, observed=True)[["value"]]
@@ -160,7 +163,7 @@ def get_aggregate_debt_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame
         .assign(source="World Bank IDS")
     )
 
-    return wb_inflows
+    return wb_flows
 
 
 def get_aggregate_dac_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:

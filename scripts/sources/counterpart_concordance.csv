@@ -53,7 +53,7 @@ Brazil,431,Brazil,,,431,Brazil,Exact/near-exact match after normalization
 COVID-19 Response and Recovery Multi-Partner Trust Fund,,,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,Exact/near-exact match after normalization
 Chile,434,Chile,,,434,Chile,Exact/near-exact match after normalization
 Council of Europe Development Bank,,,1013,Council of Europe Development Bank,1013,Council of Europe Development Bank,Exact/near-exact match after normalization
-Croatia,,,62,Croatia,62,Croatia,Exact/near-exact match after normalization
+Croatia,62,Croatia,62,Croatia,62,Croatia,WB code added from outflows data
 Estonia,,,82,Estonia,82,Estonia,Exact/near-exact match after normalization
 Eurasian Fund for Stabilization and Development,,,1041,Eurasian Fund for Stabilization and Development,1041,Eurasian Fund for Stabilization and Development,Exact/near-exact match after normalization
 European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Development,,,Exact/near-exact match after normalization
@@ -87,7 +87,7 @@ UN Women,,,1046,UN Women,1046,UN Women,Exact/near-exact match after normalizatio
 UNAIDS,,,971,UNAIDS,971,UNAIDS,Exact/near-exact match after normalization
 UNDP,,,959,UNDP,959,UNDP,Exact/near-exact match after normalization
 UNEP,,,807,UNEP,807,UNEP,Exact/near-exact match after normalization
-UNFPA,,,974,UNFPA,974,UNFPA,Exact/near-exact match after normalization
+UNFPA,974,UN-Population Fund (UNFPA),974,UNFPA,974,UNFPA,Merged WB and DAC/TOSSD entries
 UNHCR,,,967,UNHCR,967,UNHCR,Exact/near-exact match after normalization
 UNICEF,,,963,UNICEF,963,UNICEF,Exact/near-exact match after normalization
 United Nations Conference on Trade and Development,,,962,United Nations Conference on Trade and Development,962,United Nations Conference on Trade and Development,Exact/near-exact match after normalization
@@ -110,7 +110,7 @@ Arab Fund for Economic & Social Development,921,Arab Fund for Economic & Social 
 Arab Monetary Fund,973,Arab Monetary Fund,,,,,Only in WB
 Arcadia,,,1637,Arcadia,,,Only in DAC
 Arcus Foundation,,,1625,Arcus Foundation,,,Only in DAC
-Argentina,,,,,425,Argentina,Only in TOSSD
+Argentina,425,Argentina,,,425,Argentina,WB code added from outflows data
 Asian Forest Cooperation Organisation,,,,,1053,Asian Forest Cooperation Organisation,Only in TOSSD
 Bahamas,328,Bahamas,,,,,Only in WB
 Bahrain,530,Bahrain,,,,,Only in WB
@@ -143,7 +143,7 @@ Conrad N. Hilton Foundation,,,1617,Conrad N. Hilton Foundation,,,Only in DAC
 Costa Rica,,,,,336,Costa Rica,Only in TOSSD
 "Cote D`Ivoire, Republic Of",247,"Cote D`Ivoire, Republic Of",,,,,Only in WB
 Council of Europe,926,Council of Europe,,,,,Only in WB
-Cyprus,,,30,Cyprus,,,Only in DAC
+Cyprus,30,Cyprus,30,Cyprus,,,WB code added from outflows data
 David and Lucile Packard Foundation,,,1618,David and Lucile Packard Foundation,,,Only in DAC
 Dev. Bank of the Central African States (BDEAC),993,Dev. Bank of the Central African States (BDEAC),,,,,Only in WB
 Dominican Republic,,,,,340,Dominican Republic,Only in TOSSD
@@ -152,7 +152,7 @@ ECO Trade and Dev. Bank,893,ECO Trade and Dev. Bank,,,,,Only in WB
 EUROFIMA,927,EUROFIMA,,,,,Only in WB
 Eastern & Southern African Trade & Dev. Bank (TDB),817,Eastern & Southern African Trade & Dev. Bank (TDB),,,,,Only in WB
 Economic Community of West African States (ECOWAS),997,Economic Community of West African States (ECOWAS),,,,,Only in WB
-Ecuador,,,,,440,Ecuador,Only in TOSSD
+Ecuador,440,Ecuador,,,440,Ecuador,WB code added from outflows data
 Egypt,142,Egypt,,,,,Only in WB
 Eurasian Development Bank,977,Eurasian Development Bank,,,,,Only in WB
 European Development Fund (EDF),918,European Development Fund (EDF),,,,,Only in WB
@@ -171,7 +171,7 @@ Global Fund,,,1312,Global Fund,,,Only in DAC
 Global Partnership for Education,,,,,997,Global Partnership for Education,Only in TOSSD
 Good Ventures Foundation,,,1650,Good Ventures Foundation,,,Only in DAC
 Gordon and Betty Moore Foundation,,,1626,Gordon and Betty Moore Foundation,,,Only in DAC
-Guatemala,,,,,347,Guatemala,Only in TOSSD
+Guatemala,347,Guatemala,,,347,Guatemala,WB code added from outflows data
 Guyana,446,Guyana,,,,,Only in WB
 H&M Foundation,,,1612,H&M Foundation,,,Only in DAC
 Honduras,351,Honduras,,,,,Only in WB
@@ -181,7 +181,7 @@ IDB Invest,,,1019,IDB Invest,,,Only in DAC
 IKEA Foundation,,,1608,IKEA Foundation,,,Only in DAC
 IMF (Concessional Trust Funds),,,958,IMF (Concessional Trust Funds),,,Only in DAC
 India,646,India,,,,,Only in WB
-Indonesia,,,,,738,Indonesia,Only in TOSSD
+Indonesia,738,Indonesia,,,738,Indonesia,WB code added from outflows data
 International Atomic Energy Agency,,,944,International Atomic Energy Agency,,,Only in DAC
 International Bank for Economic Cooperation (IBEC),877,International Bank for Economic Cooperation (IBEC),,,,,Only in WB
 International Finance Corporation,903,International Finance Corporation,,,,,Only in WB
@@ -210,7 +210,7 @@ Montreal Protocol,,,812,Montreal Protocol,,,Only in DAC
 Morocco,136,Morocco,,,,,Only in WB
 Multiple Lenders,994,Multiple Lenders,,,,,Only in WB
 Neth. Antilles,361,Neth. Antilles,,,,,Only in WB
-Nigeria,,,,,261,Nigeria,Only in TOSSD
+Nigeria,261,Nigeria,,,261,Nigeria,WB code added from outflows data
 Nordic Environment Finance Corporation (NEFCO),978,Nordic Environment Finance Corporation (NEFCO),,,,,Only in WB
 Nordic Investment Bank,969,Nordic Investment Bank,,,,,Only in WB
 Norwegian Postcode Lottery,,,1634,Norwegian Postcode Lottery,,,Only in DAC
@@ -246,12 +246,11 @@ UN Office on Drugs and Crime,,,,,1040,UN Office on Drugs and Crime,Only in TOSSD
 UN Peacebuilding Fund,,,923,UN Peacebuilding Fund,,,Only in DAC
 UN inter-agency pooled funds,,,,,1022,UN inter-agency pooled funds,Only in TOSSD
 UN-General Assembly (UNGA),808,UN-General Assembly (UNGA),,,,,Only in WB
-UN-Population Fund (UNFPA),974,UN-Population Fund (UNFPA),,,,,Only in WB
 UNECE,,,948,UNECE,,,Only in DAC
 UNRWA,,,964,UNRWA,,,Only in DAC
 Uganda,285,Uganda,,,,,Only in WB
 United Nations Office for Disarmament Affairs,,,,,1051,United Nations Office for Disarmament Affairs,Only in TOSSD
-Uruguay,,,,,460,Uruguay,Only in TOSSD
+Uruguay,460,Uruguay,,,460,Uruguay,WB code added from outflows data
 Van Leer Foundation,,,1609,Van Leer Foundation,,,Only in DAC
 "Venezuela, Republic Bolivarian",463,"Venezuela, Republic Bolivarian",,,,,Only in WB
 Viet Name,769,Viet Name,,,,,Only in WB
@@ -261,3 +260,23 @@ William and Flora Hewlett Foundation,,,1624,William and Flora Hewlett Foundation
 World Bank-MIGA,902,World Bank-MIGA,,,,,Only in WB
 World Diabetes Foundation,,,1630,World Diabetes Foundation,,,Only in DAC
 African Dev. Bank,,African Dev. Bank,,African Development Bank,914,African Development Bank Group,Only in TOSSD
+Armenia,91,Armenia,,,,,Added from WB outflows data
+Belize,352,Belize,,,,,Added from WB outflows data
+Bolivia,428,Bolivia,,,,,Added from WB outflows data
+Bosnia-Herzegovina,64,Bosnia-Herzegovina,,,,,Added from WB outflows data
+Brunei,725,Brunei,,,,,Added from WB outflows data
+Entente Council,948,Entente Council,,,,,Added from WB outflows data
+Grenada,381,Grenada,,,,,Added from WB outflows data
+"Iran, Islamic Republic Of",540,"Iran, Islamic Republic Of",,,,,Added from WB outflows data
+"Korea, D.P.R. of",740,"Korea, D.P.R. of",,,,,Added from WB outflows data
+Lebanon,555,Lebanon,,,,,Added from WB outflows data
+International Coffee Organization (ICO),895,International Coffee Organization (ICO),,,,,Added from WB outflows data
+Oman,558,Oman,,,,,Added from WB outflows data
+Paraguay,451,Paraguay,,,,,Added from WB outflows data
+"St. Kitts And Nevis",382,"St. Kitts And Nevis",,,,,Added from WB outflows data
+"St. Lucia",383,"St. Lucia",,,,,Added from WB outflows data
+"St. Vincent & The Grenadines",384,"St. Vincent & The Grenadines",,,,,Added from WB outflows data
+Turkmenistan,525,Turkmenistan,,,,,Added from WB outflows data
+Ukraine,85,Ukraine,,,,,Added from WB outflows data
+Uzbekistan,523,Uzbekistan,,,,,Added from WB outflows data
+West African Monetary Union (UMOA),970,West African Monetary Union (UMOA),,,,,Added from WB outflows data

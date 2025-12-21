@@ -4,7 +4,7 @@ from scripts import config
 from scripts.analysis import DAC_ONLY, TOSSD_NOT_IDS
 from scripts.analysis.tools import (
     get_aggregate_dac_inflows,
-    get_aggregate_debt_inflows,
+    get_aggregate_debt_flows,
     get_aggregate_tossd_inflows,
 )
 from scripts.sources.debt import get_debt_inflows
@@ -157,7 +157,7 @@ def get_inflows_by_source_and_type(
     base_year: int | None = None,
 ) -> pd.DataFrame:
     """
-    Get debt inflows grouped by source and type over a specified period.
+    Get debt inflows by source and type over a specified period.
 
     Args:
         start_year: The starting year of the period.
@@ -187,7 +187,7 @@ def get_inflows_by_source_and_type(
     # noinspection PyTypeChecker
     ids_inflows = (
         get_debt_inflows(start_year=start_year, end_year=end_year, base_year=base_year)
-        .pipe(get_aggregate_debt_inflows)
+        .pipe(get_aggregate_debt_flows)
         .pipe(align_entity_names, source="wb")
     )
 
@@ -213,8 +213,14 @@ def get_inflows_by_source_and_type(
         ignore_index=True,
     )
 
+    data["counterpart_code"] = data["counterpart_code"].astype("string[pyarrow]")
+
     return data
 
 
 if __name__ == "__main__":
     all_inflows = get_inflows_by_source_and_type()
+
+    all_inflows.to_parquet(
+        config.Paths.output / "inflows_by_source_and_type.parquet", index=False
+    )

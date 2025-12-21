@@ -1,3 +1,4 @@
+import contextlib
 from functools import lru_cache
 from typing import Literal
 
@@ -113,6 +114,59 @@ def align_counterpart_names(
     data["counterpart_name"] = keys.map(mapping).fillna("MISSING_NAME")
 
     return data
+
+
+@lru_cache
+def _load_counterpart_concordance() -> pd.DataFrame:
+    """Load and cache the counterpart concordance CSV."""
+    return pd.read_csv(
+        config.Paths.scripts / "sources" / "counterpart_concordance.csv",
+        dtype="string",
+    )
+
+
+def get_dac_only_codes() -> list[int]:
+    """Get counterpart codes that exist only in DAC (have dac_code but no wb_code)."""
+    concord = _load_counterpart_concordance()
+    dac_only = concord[concord["wb_code"].isna() & concord["dac_code"].notna()]
+    return [
+        int(x)
+        for x in dac_only["dac_code"].map(_coerce_int_else_str)
+        if isinstance(x, int)
+    ]
+
+
+def get_tossd_only_codes() -> list[int]:
+    """Get counterpart codes that exist only in TOSSD (have tossd_code but no wb_code and no dac_code)."""
+    concord = _load_counterpart_concordance()
+    tossd_only = concord[
+        concord["wb_code"].isna()
+        & concord["dac_code"].isna()
+        & concord["tossd_code"].notna()
+    ]
+    return [
+        int(x)
+        for x in tossd_only["tossd_code"].map(_coerce_int_else_str)
+        if isinstance(x, int)
+    ]
+
+
+def get_tossd_not_ids_codes() -> list[int]:
+    """Get TOSSD codes that are not in WB IDS.
+
+    Returns tossd_code values from concordance where wb_code is not set.
+    """
+    concord = _load_counterpart_concordance()
+    tossd_not_ids = concord[concord["wb_code"].isna() & concord["tossd_code"].notna()]
+
+    # Handle compound codes like "909;1019" by splitting
+    codes: set[int] = set()
+    for val in tossd_not_ids["tossd_code"]:
+        for code in str(val).split(";"):
+            with contextlib.suppress(ValueError, TypeError):
+                codes.add(int(float(code.strip())))
+
+    return sorted(codes)
 
 
 def get_entities(source: Literal["wb", "dac", "tossd"]) -> list[str]:

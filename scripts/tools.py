@@ -5,119 +5,8 @@ import pandas as pd
 from bblocks.places import resolve_places
 
 from scripts import config
-
-
-def convert_to_period(
-    data: pd.DataFrame, period_start: int, period_end: int
-) -> pd.DataFrame:
-    """Convert yearly data to period average data."""
-    data = data.loc[lambda d: d.year.between(period_start, period_end)]
-    data["period"] = f"{period_start}-{period_end}"
-
-    period_data = (
-        data.groupby(
-            [c for c in data.columns if c not in ["year", "value"]],
-            observed=True,
-            dropna=False,
-        )["value"]
-        .sum()
-        .reset_index()
-    )
-
-    period_data["value"] = (
-        period_data["value"] / (period_end - period_start + 1)
-    ).round(2)
-
-    return period_data
-
-
-def add_income_levels(
-    data: pd.DataFrame, id_column: str = "entity_name", id_type: str | None = None
-) -> pd.DataFrame:
-    """Add income level column to a DataFrame based on place identifiers."""
-    data["income_level"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="income_level", not_found="ignore"
-    )
-
-    return data
-
-
-def add_iso3_code(
-    data: pd.DataFrame,
-    id_column: str = "entity_name",
-    id_type: str | None = None,
-    additional_mapping: dict | None = None,
-) -> pd.DataFrame:
-    """Add ISO3 code column to a DataFrame based on place identifiers."""
-    data = data.copy()
-    data["iso3_code"] = resolve_places(
-        data[id_column],
-        from_type=id_type,
-        to_type="iso3_code",
-        not_found="ignore",
-        custom_mapping=additional_mapping,
-    )
-
-    return data
-
-
-def add_dac_code(
-    data: pd.DataFrame,
-    id_column: str = "entity_name",
-    id_type: str | None = None,
-    custom_mapping: dict | None = None,
-) -> pd.DataFrame:
-    """Add ISO3 code column to a DataFrame based on place identifiers."""
-    data["donor_code"] = resolve_places(
-        data[id_column],
-        from_type=id_type,
-        to_type="dac_code",
-        not_found="ignore",
-        custom_mapping=custom_mapping,
-    ).astype("Int32")
-
-    return data
-
-
-def filter_africa(
-    data: pd.DataFrame, id_column: str = "iso3_code", id_type: str = "iso3_code"
-) -> pd.DataFrame:
-    """Filter a DataFrame to include only African countries based on ISO3 codes."""
-    data["region"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="region", not_found="ignore"
-    )
-
-    return data.loc[lambda d: d.region.str.lower().str.contains("africa")].drop(
-        columns=["region"]
-    )
-
-
-def extend_latest_data_by_x_years(data: pd.DataFrame, years: int = 1) -> pd.DataFrame:
-    """Extend the DataFrame by duplicating the latest year data for a specified number of years.
-
-    Args:
-        data (pd.DataFrame): The input DataFrame containing a 'year' column.
-        years (int): The number of years to extend the data.
-
-    Returns:
-        pd.DataFrame: The extended DataFrame.
-    """
-    latest_year = data["year"].max()
-
-    # Create new rows for the next 'years' years
-    new_rows = []
-    for i in range(1, years + 1):
-        new_year = latest_year + i
-        new_data = data[data["year"] == latest_year].copy()
-        new_data["year"] = new_year
-        new_rows.append(new_data)
-
-    if new_rows:
-        extended_data = pd.concat([data, *new_rows], ignore_index=True)
-    else:
-        extended_data = data
-
-    return extended_data
+from scripts.config import Paths
+from scripts.sources.metadata import get_dsa_mapping, get_income_levels
 
 
 def _try_int_from_float(f: float | np.floating) -> int | None:
@@ -164,6 +53,35 @@ def _coerce_int_else_str(x: object) -> object:
     return _parse_numeric_string(s)
 
 
+def align_entity_names(
+    data: pd.DataFrame, source: Literal["wb", "dac", "tossd"]
+) -> pd.DataFrame:
+    concord = (
+        pd.read_csv(
+            config.Paths.scripts / "sources" / "recipient_concordance.csv",
+            dtype="string",
+        )
+        .filter(["entity_name", source])
+        .dropna(subset=[source])
+        .drop_duplicates()
+    )
+
+    # Coerce mapping keys
+    concord["_key"] = concord[source].map(_coerce_int_else_str)
+    mapping = (
+        concord.dropna(subset=["_key"])
+        .drop_duplicates(subset=["_key"])
+        .set_index("_key")["entity_name"]
+        .to_dict()
+    )
+
+    # Coerce the column being mapped the same way, then map
+    keys = data["entity_code"].map(_coerce_int_else_str)
+    data["entity_name"] = keys.map(mapping).fillna("MISSING_NAME")
+
+    return data
+
+
 def align_counterpart_names(
     data: pd.DataFrame, source: Literal["wb", "dac", "tossd"], use_codes: bool = True
 ) -> pd.DataFrame:
@@ -204,30 +122,77 @@ def get_entities(source: Literal["wb", "dac", "tossd"]) -> list[str]:
     return recipients[source].unique().tolist()
 
 
-def align_entity_names(
-    data: pd.DataFrame, source: Literal["wb", "dac", "tossd"]
+def add_iso3_code(
+    data: pd.DataFrame,
+    id_column: str = "entity_name",
+    id_type: str | None = None,
+    additional_mapping: dict | None = None,
 ) -> pd.DataFrame:
-    concord = (
-        pd.read_csv(
-            config.Paths.scripts / "sources" / "recipient_concordance.csv",
-            dtype="string",
-        )
-        .filter(["entity_name", source])
-        .dropna(subset=[source])
-        .drop_duplicates()
+    """Add ISO3 code column to a DataFrame based on place identifiers."""
+    data = data.copy()
+    data["iso3_code"] = resolve_places(
+        data[id_column],
+        from_type=id_type,
+        to_type="iso3_code",
+        not_found="ignore",
+        custom_mapping=additional_mapping,
     )
 
-    # Coerce mapping keys
-    concord["_key"] = concord[source].map(_coerce_int_else_str)
-    mapping = (
-        concord.dropna(subset=["_key"])
-        .drop_duplicates(subset=["_key"])
-        .set_index("_key")["entity_name"]
-        .to_dict()
-    )
+    return data
 
-    # Coerce the column being mapped the same way, then map
-    keys = data["entity_code"].map(_coerce_int_else_str)
-    data["entity_name"] = keys.map(mapping).fillna("MISSING_NAME")
+
+def add_dac_code(
+    data: pd.DataFrame,
+    id_column: str = "entity_name",
+    id_type: str | None = None,
+    custom_mapping: dict | None = None,
+) -> pd.DataFrame:
+    """Add ISO3 code column to a DataFrame based on place identifiers."""
+    data["donor_code"] = resolve_places(
+        data[id_column],
+        from_type=id_type,
+        to_type="dac_code",
+        not_found="ignore",
+        custom_mapping=custom_mapping,
+    ).astype("Int32")
+
+    return data
+
+
+def add_income_level(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add income level column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+    entities = get_income_levels(id_column=id_column)
+
+    data["income_level"] = data[id_column].map(entities).fillna("NC")
+    return data
+
+
+def add_dsa_risk(data: pd.DataFrame, id_column: str = "entity_code") -> pd.DataFrame:
+    """Add DSA risk of debt distress column to a DataFrame based on ISO3 codes."""
+
+    data = data.copy()
+    dsa_mapping = get_dsa_mapping()
+
+    data["debt_distress_risk"] = data[id_column].map(dsa_mapping).fillna("Not Assessed")
+
+    return data
+
+
+def add_poverty_headcount(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add poverty headcount ratio column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+    poverty_data = pd.read_parquet(Paths.source_data / "owid_poverty.parquet")
+    poverty_mapping = poverty_data.set_index("entity_code")[
+        "poverty_headcount_ratio"
+    ].to_dict()
+
+    data["poverty_headcount_ratio"] = data[id_column].map(poverty_mapping)
 
     return data

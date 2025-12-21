@@ -27,6 +27,16 @@ TOSSD_GRANTS = [
 ]
 
 
+def _get_entities(data: pd.DataFrame) -> pd.DataFrame:
+    """Get unique entities from inflows data."""
+    return (
+        data.filter(["entity_code", "entity_name"])
+        .drop_duplicates()
+        .sort_values("entity_name")
+        .reset_index(drop=True)
+    )
+
+
 def get_inflow_type_yoy_ranking(
     inflow_type: str = "bonds", base_year: int | None = None
 ) -> pd.DataFrame:
@@ -207,10 +217,4 @@ def get_inflows_by_source_and_type(
 
 
 if __name__ == "__main__":
-    t = get_inflows_by_source_and_type()
-    recipients = (
-        t.filter(["entity_code", "entity_name", "source"])
-        .drop_duplicates()
-        .pivot(index=["entity_name"], columns="source", values="entity_code")
-        .reset_index()
-    )
+    all_inflows = get_inflows_by_source_and_type()

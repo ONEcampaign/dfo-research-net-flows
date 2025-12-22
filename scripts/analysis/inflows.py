@@ -170,38 +170,34 @@ def get_inflows_by_source_and_type(
         start_year=start_year, end_year=end_year, base_year=base_year, oda_only=False
     )
 
-    # noinspection PyTypeChecker
     dac_grants = (
         _filter_dac_grants(dac_inflows)
         .pipe(get_aggregate_dac_inflows)
         .pipe(align_entity_names, source="dac")
     )
 
-    # noinspection PyTypeChecker
     dac_non_grants = (
         _filter_dac_non_grants(dac_inflows)
         .pipe(get_aggregate_dac_inflows)
         .pipe(align_entity_names, source="dac")
     )
 
-    # noinspection PyTypeChecker
     ids_inflows = (
         get_debt_inflows(start_year=start_year, end_year=end_year, base_year=base_year)
         .pipe(get_aggregate_debt_flows)
         .pipe(align_entity_names, source="wb")
     )
 
-    # Additional grant data from TOSSD
     tossd_inflows = get_tossd(
         start_year=start_year, end_year=end_year, base_year=base_year
     )
-    # noinspection PyTypeChecker
+
     tossd_grants = (
         _filter_tossd_grants(tossd_inflows)
         .pipe(get_aggregate_tossd_inflows)
         .pipe(align_entity_names, source="tossd")
     )
-    # noinspection PyTypeChecker
+
     tossd_non_grants = (
         _filter_tossd_non_grants(tossd_inflows)
         .pipe(get_aggregate_tossd_inflows)

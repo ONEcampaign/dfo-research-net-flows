@@ -9,7 +9,15 @@ from bblocks.places import resolve_places
 
 from scripts import config
 from scripts.config import Paths
-from scripts.sources.metadata import get_income_levels
+from scripts.sources.metadata import (
+    get_access_to_electricity,
+    get_gov_health_pc,
+    get_human_capital_index,
+    get_income_levels,
+    get_life_expectancy,
+    get_net_trade_goods_services,
+    get_population,
+)
 
 
 def _try_int_from_float(f: float | np.floating) -> int | None:
@@ -227,6 +235,79 @@ def add_income_level(
     return data
 
 
+def add_gov_health_pc(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add government health spending per capita column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+    entities = get_gov_health_pc()
+
+    data["gov_health_pc"] = data[id_column].map(entities)
+    return data
+
+
+def add_population(data: pd.DataFrame, id_column: str = "entity_code") -> pd.DataFrame:
+    """Add population column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+
+    entities = get_population()
+
+    data["population"] = data[id_column].map(entities)
+    return data
+
+
+def add_human_capital_index(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add human capital index column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+
+    entities = get_human_capital_index()
+
+    data["human_capital_index"] = data[id_column].map(entities)
+    return data
+
+
+def add_access_to_electricity(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add access to electricity (% of population) column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+
+    entities = get_access_to_electricity()
+
+    data["access_to_electricity"] = data[id_column].map(entities)
+    return data
+
+
+def add_life_expectancy(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add life expectancy at birth column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+    entities = get_life_expectancy()
+
+    data["life_expectancy"] = data[id_column].map(entities)
+    return data
+
+
+def add_net_trade_goods_services(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add net trade in goods and services (% of GDP) column to a DataFrame based on place identifiers."""
+
+    data = data.copy()
+    entities = get_net_trade_goods_services()
+
+    data["net_trade_goods_services"] = data[id_column].map(entities)
+    return data
+
+
 @lru_cache
 def get_dsa_mapping() -> dict:
     dsa = (
@@ -261,5 +342,48 @@ def add_poverty_headcount(
     ].to_dict()
 
     data["poverty_headcount_ratio"] = data[id_column].map(poverty_mapping)
+
+    return data
+
+
+def add_region(
+    data: pd.DataFrame, id_column: str = "entity_code", id_type: str = "iso3_code"
+) -> pd.DataFrame:
+    """Filter a DataFrame to include only African countries based on ISO3 codes."""
+    data["region"] = resolve_places(
+        data[id_column], from_type=id_type, to_type="region", not_found="ignore"
+    )
+
+    return data
+
+
+def add_sub_region(
+    data: pd.DataFrame, id_column: str = "entity_code", id_type: str = "iso3_code"
+) -> pd.DataFrame:
+    """Filter a DataFrame to include only African countries based on ISO3 codes."""
+    data["sub_region"] = resolve_places(
+        data[id_column], from_type=id_type, to_type="subregion", not_found="ignore"
+    )
+
+    return data
+
+
+def add_entity_metadata(
+    data: pd.DataFrame, id_column: str = "entity_code"
+) -> pd.DataFrame:
+    """Add various entity metadata columns to a DataFrame based on place identifiers."""
+    data = (
+        data.pipe(add_population, id_column=id_column)
+        .pipe(add_region, id_column=id_column)
+        .pipe(add_sub_region, id_column=id_column)
+        .pipe(add_poverty_headcount, id_column=id_column)
+        .pipe(add_income_level, id_column=id_column)
+        .pipe(add_dsa_risk, id_column=id_column)
+        .pipe(add_gov_health_pc, id_column=id_column)
+        .pipe(add_human_capital_index, id_column=id_column)
+        .pipe(add_access_to_electricity, id_column=id_column)
+        .pipe(add_life_expectancy, id_column=id_column)
+        .pipe(add_net_trade_goods_services, id_column=id_column)
+    )
 
     return data

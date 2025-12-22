@@ -58,5 +58,83 @@ def get_income_levels(id_column: str = "entity_code") -> dict:
     return entities
 
 
+@lru_cache
+def get_gov_health_pc() -> dict:
+    """
+    SH.XPD.GHED.PC.CD
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="SH.XPD.GHED.PC.CD", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
+@lru_cache
+def get_population() -> dict:
+    """
+    SP.POP.TOTL
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="SP.POP.TOTL", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
+@lru_cache
+def get_human_capital_index() -> dict:
+    """
+    HD.HCI.OVRL
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="HD.HCI.OVRL", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
+@lru_cache
+def get_access_to_electricity() -> dict:
+    """
+    EG.ELC.ACCS.ZS
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="EG.ELC.ACCS.ZS", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
+@lru_cache
+def get_life_expectancy() -> dict:
+    """
+    SP.DYN.LE00.IN
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="SP.DYN.LE00.IN", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
+@lru_cache
+def get_net_trade_goods_services() -> dict:
+    """
+    BN.GSR.GNFS.CD
+    """
+    wb = WorldBank()
+    return (
+        wb.get_data(indicator_code="BN.GSR.GNFS.CD", mrnev=1)
+        .set_index("entity_code")["value"]
+        .to_dict()
+    )
+
+
 if __name__ == "__main__":
     download_owid_poverty()

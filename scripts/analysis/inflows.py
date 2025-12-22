@@ -1,30 +1,19 @@
 import pandas as pd
 
 from scripts import config
-from scripts.analysis import DAC_ONLY, TOSSD_NOT_IDS
+from scripts.analysis import DAC_GRANTS, DAC_ONLY, TOSSD_GRANTS, TOSSD_NOT_IDS
 from scripts.analysis.tools import (
-    get_aggregate_dac_inflows,
+    get_aggregate_dac_flows,
     get_aggregate_debt_flows,
     get_aggregate_tossd_inflows,
 )
+from scripts.logger import logger
 from scripts.sources.debt import get_debt_inflows
-from scripts.sources.oda import get_historical_dac
+from scripts.sources.oda import get_historical_inflows_dac
 from scripts.sources.tossd import get_tossd
-from scripts.tools import align_entity_names
+from scripts.tools import add_entity_metadata, align_entity_names
 
-DAC_GRANTS = [
-    "ODA Grants",
-    "Equity Investment",
-    "Private Sector Instruments (PSI)",
-]
-
-TOSSD_GRANTS = [
-    "Standard grant",
-    "Guarantees/insurance",
-    "Direct provider spending",
-    "Shares in collective investment vehicles",
-    "Reimbursable grant",
-]
+INFLOWS_FILE = config.Paths.output / "inflows_by_source_and_type.parquet"
 
 
 def _get_entities(data: pd.DataFrame) -> pd.DataFrame:
@@ -166,19 +155,19 @@ def get_inflows_by_source_and_type(
     """
 
     # OECD Data
-    dac_inflows = get_historical_dac(
+    dac_inflows = get_historical_inflows_dac(
         start_year=start_year, end_year=end_year, base_year=base_year, oda_only=False
     )
 
     dac_grants = (
         _filter_dac_grants(dac_inflows)
-        .pipe(get_aggregate_dac_inflows)
+        .pipe(get_aggregate_dac_flows)
         .pipe(align_entity_names, source="dac")
     )
 
     dac_non_grants = (
         _filter_dac_non_grants(dac_inflows)
-        .pipe(get_aggregate_dac_inflows)
+        .pipe(get_aggregate_dac_flows)
         .pipe(align_entity_names, source="dac")
     )
 
@@ -214,9 +203,27 @@ def get_inflows_by_source_and_type(
     return data
 
 
-if __name__ == "__main__":
-    all_inflows = get_inflows_by_source_and_type()
-
-    all_inflows.to_parquet(
-        config.Paths.output / "inflows_by_source_and_type.parquet", index=False
+def rebuild_inflows(
+    start_year: int = config.START_YEAR,
+    end_year: int = config.END_YEAR,
+    base_year: int | None = config.END_YEAR,
+    add_metadata: bool = False,
+) -> None:
+    """Rebuild the debt inflows by source and type dataset."""
+    logger.info("Rebuilding debt inflows by source and type...")
+    flows = get_inflows_by_source_and_type(
+        start_year=start_year, end_year=end_year, base_year=base_year
     )
+    if add_metadata:
+        flows = flows.pipe(add_entity_metadata)
+
+    flows.to_parquet(INFLOWS_FILE, index=False)
+
+
+def read_inflows() -> pd.DataFrame:
+    return pd.read_parquet(INFLOWS_FILE)
+
+
+if __name__ == "__main__":
+    rebuild_inflows()
+    all_inflows = read_inflows()

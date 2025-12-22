@@ -4,7 +4,7 @@ from bblocks.places import resolve_places
 from oda_data import provider_groupings
 
 from scripts.sources.debt import get_debt_inflows, get_debt_outflows
-from scripts.sources.oda import get_historical_dac
+from scripts.sources.oda import get_historical_inflows_dac
 from scripts.sources.tossd import get_tossd
 from scripts.tools import add_iso3_code, align_counterpart_names
 
@@ -166,9 +166,9 @@ def get_aggregate_debt_flows(
     return wb_flows
 
 
-def get_aggregate_dac_inflows(data: pd.DataFrame | None = None) -> pd.DataFrame:
+def get_aggregate_dac_flows(data: pd.DataFrame | None = None) -> pd.DataFrame:
     if data is None:
-        data = get_historical_dac(oda_only=False, official_only=False)
+        data = get_historical_inflows_dac(oda_only=False, official_only=False)
     dac_inflows = (
         data.pipe(assign_indicator_type_dac)
         .rename(

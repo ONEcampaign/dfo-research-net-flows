@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-START_YEAR: int = 2015
+START_YEAR: int = 2000
 END_YEAR: int = 2024
 PROJECTION_YEARS: int = 3
-BASE_YEAR: int | None = 2024
+BASE_YEAR: int | None = None
 
 
 class Paths:

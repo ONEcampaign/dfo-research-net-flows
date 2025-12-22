@@ -206,7 +206,7 @@ def get_inflows_by_source_and_type(
 def rebuild_inflows(
     start_year: int = config.START_YEAR,
     end_year: int = config.END_YEAR,
-    base_year: int | None = config.END_YEAR,
+    base_year: int | None = config.BASE_YEAR,
     add_metadata: bool = False,
 ) -> None:
     """Rebuild the debt inflows by source and type dataset."""

@@ -13,8 +13,7 @@ IDX = [
     # "counterpart_code",
     # "counterpart_name",
     "prices",
-    # "indicator",
-    # "indicator_type",
+    "indicator",
 ]
 
 NET_FLOWS_FILE = config.Paths.output / "net_flows_agg.parquet"

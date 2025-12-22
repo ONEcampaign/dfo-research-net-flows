@@ -17,7 +17,7 @@ DEBT_TO_INDICATOR: dict = {
     "banks": "Private - Banks",
     "other_private": "Private - Other",
 }
-DAC_TO_INDICATOR: dict = {
+DAC_TO_TYPE: dict = {
     "ODA Grants": "Concessional",
     "Equity Investment": "Concessional",
     "ODA Loans": "Concessional",
@@ -26,7 +26,7 @@ DAC_TO_INDICATOR: dict = {
     "Private Sector Instruments (PSI)": "Concessional",
     "Private Development Finance": "Concessional",
 }
-DAC_TO_TYPE: dict = {
+DAC_TO_INDICATOR: dict = {
     "ODA Grants": "Grant",
     "Equity Investment": "Other",
     "ODA Loans": "Debt",
@@ -75,6 +75,21 @@ IDX: list[str] = [
     "indicator",
     "indicator_type",
 ]
+
+CONCESSIONAL_INDICATOR_MAP: dict = {
+    "Concessional": "Concessional",
+    "Bilateral Concessional": "Concessional",
+    "Bilateral Non-Concessional": "Non-Concessional",
+    "Multilateral Concessional": "Concessional",
+    "Multilateral Non-Concessional": "Non-Concessional",
+    "Private - Banks": "Non-Concessional",
+    "Private - Bonds": "Non-Concessional",
+    "Private - Other": "Non-Concessional",
+    "Non-Concessional": "Non-Concessional",
+    "Grant": "Concessional",
+    "Other": "Non-Concessional",
+    "Debt": "Non-Concessional",
+}
 
 
 def get_country_list(

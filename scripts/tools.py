@@ -177,6 +177,66 @@ def get_tossd_not_ids_codes() -> list[int]:
     return sorted(codes)
 
 
+@lru_cache
+def _get_counterpart_type_mapping() -> dict[int | str, str]:
+    """Get a mapping from counterpart code to counterpart type.
+
+    Builds a comprehensive mapping from all source codes (wb, dac, tossd)
+    to their counterpart type.
+
+    Returns:
+        A dictionary mapping counterpart codes to their type
+        (Bilateral, Multilateral, Private, or Multiple).
+    """
+    concord = _load_counterpart_concordance()
+    mapping: dict[int | str, str] = {}
+
+    for col in ["wb_code", "dac_code", "tossd_code"]:
+        subset = (
+            concord.filter([col, "counterpart_type"])
+            .dropna(subset=[col, "counterpart_type"])
+            .drop_duplicates()
+        )
+        subset["_key"] = subset[col].map(_coerce_int_else_str)
+
+        for _, row in subset.dropna(subset=["_key"]).iterrows():
+            key = row["_key"]
+            # Handle compound codes like "909;1019"
+            if isinstance(key, str) and ";" in key:
+                for part in key.split(";"):
+                    parsed_key: int | str = part.strip()
+                    with contextlib.suppress(ValueError):
+                        parsed_key = int(parsed_key)
+                    if parsed_key not in mapping:
+                        mapping[parsed_key] = row["counterpart_type"]
+            elif key not in mapping:
+                mapping[key] = row["counterpart_type"]
+
+    return mapping
+
+
+def add_counterpart_type(
+    data: pd.DataFrame,
+    code_column: str = "counterpart_code",
+) -> pd.DataFrame:
+    """Add counterpart_type column to a DataFrame based on counterpart codes.
+
+    Args:
+        data: DataFrame with counterpart codes.
+        code_column: The column name containing counterpart codes.
+
+    Returns:
+        DataFrame with added 'counterpart_type' column.
+    """
+    data = data.copy()
+    mapping = _get_counterpart_type_mapping()
+
+    keys = data[code_column].map(_coerce_int_else_str)
+    data["counterpart_type"] = keys.map(mapping)
+
+    return data
+
+
 def get_entities(source: Literal["wb", "dac", "tossd"]) -> list[str]:
     """Get unique entities from a specified data source."""
     recipients = pd.read_csv(

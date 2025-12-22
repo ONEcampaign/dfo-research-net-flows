@@ -10,8 +10,8 @@ IDX = [
     "year",
     "entity_code",
     "entity_name",
-    # "counterpart_code",
-    # "counterpart_name",
+    "counterpart_code",
+    "counterpart_name",
     "prices",
     "indicator",
 ]
@@ -65,4 +65,3 @@ def read_net_flows() -> pd.DataFrame:
 
 if __name__ == "__main__":
     rebuild_net_flows()
-    net_flows = read_net_flows()

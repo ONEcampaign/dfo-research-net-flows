@@ -12,9 +12,12 @@ requires-python = ">=3.13"
 dependencies = [
     "bblocks-data-importers @ git+https://github.com/ONEcampaign/bblocks_data_importers",
     "bblocks-places>=0.0.4",
+    "kaleido>=1.2.0",
+    "notebook>=7.5.1",
     "oda-data>=2.4.1",
     "oda-reader>=1.4.1",
     "pandas>=2.3.3",
+    "plotly>=6.5.0",
     "pydeflate>=2.3.3",
 ]
 
@@ -62,8 +65,11 @@ select = [
 
 ignore = [
     "E501",    # Line length (formatter handles)
+    "PLR0912", # Too many branches (research scripts have complex logic)
     "PLR0913", # Too many arguments
+    "PLR0915", # Too many statements
     "PLR2004", # Magic values
+    "RUF022",  # __all__ not sorted (categorical grouping is more readable)
 ]
 
 # Allow autofix for all enabled rules

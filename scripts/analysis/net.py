@@ -64,4 +64,4 @@ def read_net_flows() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    rebuild_net_flows()
+    net_flows = read_net_flows()

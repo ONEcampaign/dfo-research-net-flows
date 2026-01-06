@@ -276,7 +276,6 @@ def period_growth_rate(
 
 
 if __name__ == "__main__":
-
     flows_by_source = period_growth_rate(
         periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
         by_counterpart_type=True,

@@ -2,7 +2,7 @@ import pandas as pd
 
 from scripts.analysis.net import read_net_flows
 from scripts.analysis.tools import CONCESSIONAL_INDICATOR_MAP
-from scripts.config import OUTLIERS, Paths
+from scripts.config import OUTLIERS
 from scripts.tools import (
     _correct_ethiopia_classification,
     _correct_multiple_classification,
@@ -188,12 +188,12 @@ def period_growth_rate(
         group_cols.append("region")
     if by_income_level:
         group_cols.append("income_level")
+    if by_counterpart:
+        group_cols.append("counterpart_name")
     if by_counterpart_type:
         group_cols.append("counterpart_type")
     if by_concessionality:
         group_cols.append("concessionality")
-    if counterpart is not None:
-        group_cols.append("counterpart_name")
 
     # Calculate totals for each period
     period_totals = []
@@ -284,7 +284,7 @@ if __name__ == "__main__":
         exclude_hic=True,
         exclude_outliers=True,
     )
-    
+
     china_flows_by_region = period_growth_rate(
         periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",

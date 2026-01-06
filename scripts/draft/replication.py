@@ -188,7 +188,7 @@ def period_growth_rate(
         group_cols.append("region")
     if by_income_level:
         group_cols.append("income_level")
-    if by_counterpart:
+    if counterpart:
         group_cols.append("counterpart_name")
     if by_counterpart_type:
         group_cols.append("counterpart_type")

@@ -118,12 +118,14 @@ def _apply_multilateral_counterfactual(data: pd.DataFrame) -> pd.DataFrame:
 
 def period_growth_rate(
     periods: list[tuple[int, int]] | None = None,
+    counterpart: str | list[str] | None = None,
     exclude_hic: bool = True,
     exclude_outliers: bool = True,
     africa_only: bool = False,
     income_levels: list[str] | None = None,
+    by_region: bool = False,
     by_income_level: bool = False,
-    by_counterpart_type: bool = True,
+    by_counterpart_type: bool = False,
     by_concessionality: bool = False,
     annualize: bool = False,
     counterfactual_multilateral: bool = False,
@@ -139,6 +141,9 @@ def period_growth_rate(
         africa_only: Only include African countries.
         income_levels: Filter to specific income levels (e.g., ["LIC"], ["LIC", "LMC"]).
                        If None, includes all (LIC, LMC, UMC).
+        counterpart: Filter to one or more counterpart types (e.g., "World Bank - IDA" or
+            ["China", "UNICEF"]). If None, includes all counterparts.
+        by_region: Break down results by region (Africa, Asia, Europe, America, Oceania).
         by_income_level: Break down results by income level (LIC, LMC, UMC).
         by_counterpart_type: Break down by counterpart type (Bilateral, Multilateral, Private).
         by_concessionality: Break down by concessionality (Concessional, Non-Concessional).
@@ -163,6 +168,10 @@ def period_growth_rate(
     if income_levels is not None:
         net_flows = net_flows[net_flows["income_level"].isin(income_levels)]
 
+    if counterpart is not None:
+        counterparts = [counterpart] if isinstance(counterpart, str) else counterpart
+        net_flows = net_flows[net_flows["counterpart_name"].isin(counterparts)]
+
     # Apply counterfactual: replace multilateral 2015+ with 2010-2014 average
     if counterfactual_multilateral:
         net_flows = _apply_multilateral_counterfactual(net_flows)
@@ -175,12 +184,16 @@ def period_growth_rate(
 
     # Define groupby columns
     group_cols: list[str] = []
+    if by_region:
+        group_cols.append("region")
     if by_income_level:
         group_cols.append("income_level")
     if by_counterpart_type:
         group_cols.append("counterpart_type")
     if by_concessionality:
         group_cols.append("concessionality")
+    if counterpart is not None:
+        group_cols.append("counterpart_name")
 
     # Calculate totals for each period
     period_totals = []
@@ -263,11 +276,20 @@ def period_growth_rate(
 
 
 if __name__ == "__main__":
-    df = period_growth_rate(
+
+    flows_by_source = period_growth_rate(
         periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
         by_counterpart_type=True,
         annualize=True,
         exclude_hic=True,
         exclude_outliers=True,
     )
-    df.to_csv(Paths.output / "net_flows_by_counterpart_type.csv", index=False)
+    
+    china_flows_by_region = period_growth_rate(
+        periods=[(2015, 2019), (2020, 2024)],
+        counterpart="China",
+        by_region=True,
+        annualize=True,
+        exclude_hic=True,
+        exclude_outliers=True,
+    )

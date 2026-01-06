@@ -14,9 +14,7 @@ def _membership(items_by_source: dict[str, list]) -> dict[frozenset[str], set]:
 
     # for each item, collect the set of sources it appears in
     members: dict[str, frozenset[str]] = (
-        df.groupby(  # type: ignore[assignment]
-            "item", sort=False
-        )["source"]
+        df.groupby("item", sort=False)["source"]  # type: ignore[assignment]
         .agg(frozenset)
         .to_dict()
     )

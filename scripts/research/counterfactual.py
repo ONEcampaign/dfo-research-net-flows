@@ -195,9 +195,7 @@ def gap(
                 gap_share = (
                     (gap_val / actual_val * 100).round(1)
                     if hasattr(gap_val, "__iter__")
-                    else round(gap_val / actual_val * 100, 1)
-                    if actual_val != 0
-                    else 0
+                    else round(gap_val / actual_val * 100, 1) if actual_val != 0 else 0
                 )
 
                 if group_by and len(group_by) > 0:

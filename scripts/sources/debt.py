@@ -6,9 +6,7 @@ from scripts import config
 
 set_pydeflate_path(config.Paths.raw_data)
 
-TOTAL_DISBURSEMENTS: list[str] = [
-    "DT.DIS.DPPG.CD"  # Total Debt Disbursements
-]
+TOTAL_DISBURSEMENTS: list[str] = ["DT.DIS.DPPG.CD"]  # Total Debt Disbursements
 
 COMPONENT_DISBURSEMENTS: dict[str, str | list[str]] = {
     "bilateral": ["DT.DIS.BLAT.CD", "DT.DIS.BLTC.CD"],

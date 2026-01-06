@@ -448,6 +448,7 @@ def add_entity_metadata(
 
     return data
 
+
 def _correct_ethiopia_classification(data: pd.DataFrame) -> pd.DataFrame:
     mask = data.entity_name == "Ethiopia"
     data.loc[mask, "income_level"] = "LIC"

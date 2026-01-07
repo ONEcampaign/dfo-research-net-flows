@@ -370,7 +370,7 @@ def add_totals_with_shares(
     totals = totals[ordered_cols]
 
     return pd.concat([df, totals], ignore_index=True, sort=False).sort_values(
-        by=["income_level", "counterpart_type"]
+        by=group_cols
     )
 
 
@@ -382,13 +382,17 @@ if __name__ == "__main__":
         exclude_hic=True,
         exclude_outliers=True,
         include_percent_change=True,
+    ).pipe(
+        add_totals_with_shares,
+        group_cols=["counterpart_type", "period"],
+        total_column="counterpart_type",
     )
 
     china_flows_by_region = period_change_summary(
         periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",
         by_region=True,
-        annualize=True,
+        annualize=False,
         exclude_hic=True,
         exclude_outliers=True,
         include_percent_change=True,

@@ -288,7 +288,7 @@ if __name__ == "__main__":
         periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",
         by_region=True,
-        annualize=True,
+        annualize=False,
         exclude_hic=True,
         exclude_outliers=True,
     )

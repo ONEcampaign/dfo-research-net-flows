@@ -129,9 +129,12 @@ def period_growth_rate(
     by_concessionality: bool = False,
     annualize: bool = False,
     counterfactual_multilateral: bool = False,
+    include_percent_change: bool = False,
+    include_absolute_change: bool = False,
+
 ) -> pd.DataFrame:
     """
-    Calculate growth rates between period totals.
+    Calculate period totals and percent/absolute changes between them.
 
     Args:
         periods: List of (start_year, end_year) tuples defining periods.
@@ -150,9 +153,11 @@ def period_growth_rate(
         annualize: If True, show yearly averages instead of period totals.
         counterfactual_multilateral: If True, replace multilateral flows from 2015 onwards
             with the 2010-2014 yearly average (at the most granular level).
+        include_percent_change: Include percentage change rows between periods.
+        include_absolute_change: Include absolute change rows (in billions) between periods.
 
     Returns:
-        DataFrame with period totals and growth rates between periods.
+        DataFrame with period totals and requested change metrics between periods.
     """
     if periods is None:
         periods = [(2010, 2014), (2015, 2019), (2020, 2024)]
@@ -225,42 +230,64 @@ def period_growth_rate(
 
     all_periods = pd.concat(period_totals, ignore_index=True)
 
-    # Helper to calculate growth between two periods
-    def calc_growth(prev_base: str, curr_base: str) -> pd.DataFrame:
+    change_types: list[str] = []
+    if include_percent_change:
+        change_types.append("percent")
+    if include_absolute_change:
+        change_types.append("absolute")
+
+    # Helper to calculate change between two periods
+    def calc_change(prev_base: str, curr_base: str, change_type: str) -> pd.DataFrame:
         prev_rows = all_periods[all_periods["base_period"] == prev_base]
         curr_rows = all_periods[all_periods["base_period"] == curr_base]
 
         if group_cols:
             prev_data = prev_rows.set_index(group_cols)[value_cols]
             curr_data = curr_rows.set_index(group_cols)[value_cols]
-            return ((curr_data - prev_data) / prev_data * 100).round(1).reset_index()
+            diff = curr_data - prev_data
+            if change_type == "percent":
+                change = (diff / prev_data * 100).round(1)
+            else:
+                change = diff.round(2)
+            return change.reset_index()
         else:
             # No grouping - single row calculation
             prev_vals = prev_rows[value_cols].iloc[0]
             curr_vals = curr_rows[value_cols].iloc[0]
-            growth_vals = ((curr_vals - prev_vals) / prev_vals * 100).round(1)
-            return pd.DataFrame([growth_vals])
+            diff_vals = curr_vals - prev_vals
+            if change_type == "percent":
+                change_vals = (diff_vals / prev_vals * 100).round(1)
+            else:
+                change_vals = diff_vals.round(2)
+            return pd.DataFrame([change_vals])
 
-    # Calculate growth rates between consecutive periods
+    # Calculate requested changes between consecutive periods
     growth_rates = []
+    order_counter = len(periods)
     for i in range(1, len(periods)):
         prev_base = f"{periods[i - 1][0]}-{periods[i - 1][1]}"
         curr_base = f"{periods[i][0]}-{periods[i][1]}"
 
-        growth = calc_growth(prev_base, curr_base)
-        growth["period"] = f"{prev_base} → {curr_base} (%)"
-        growth["period_order"] = i + len(periods)
-        growth_rates.append(growth)
+        for change_type in change_types:
+            growth = calc_change(prev_base, curr_base, change_type)
+            suffix = "(%)" if change_type == "percent" else "(abs)"
+            growth["period"] = f"{prev_base} → {curr_base} {suffix}"
+            order_counter += 1
+            growth["period_order"] = order_counter
+            growth_rates.append(growth)
 
     # Add first-to-last period comparison if more than 2 periods
-    if len(periods) > 2:
+    if len(periods) > 2 and change_types:
         first_base = f"{periods[0][0]}-{periods[0][1]}"
         last_base = f"{periods[-1][0]}-{periods[-1][1]}"
 
-        full_growth = calc_growth(first_base, last_base)
-        full_growth["period"] = f"{first_base} → {last_base} (%)"
-        full_growth["period_order"] = len(periods) + len(periods) - 1 + 1
-        growth_rates.append(full_growth)
+        for change_type in change_types:
+            full_growth = calc_change(first_base, last_base, change_type)
+            suffix = "(%)" if change_type == "percent" else "(abs)"
+            full_growth["period"] = f"{first_base} → {last_base} {suffix}"
+            order_counter += 1
+            full_growth["period_order"] = order_counter
+            growth_rates.append(full_growth)
 
     # Combine totals and growth rates
     result = pd.concat([all_periods, *growth_rates], ignore_index=True)
@@ -282,6 +309,7 @@ if __name__ == "__main__":
         annualize=True,
         exclude_hic=True,
         exclude_outliers=True,
+        include_percent_change=True,
     )
 
     china_flows_by_region = period_growth_rate(
@@ -291,4 +319,14 @@ if __name__ == "__main__":
         annualize=True,
         exclude_hic=True,
         exclude_outliers=True,
+        include_percent_change=True,
+    )
+
+    non_dac_flows =  period_growth_rate(
+        periods=[(2015, 2019), (2020, 2024)],
+        counterpart=["Turkiye", "United Arab Emirates", "Saudi Arabia", "Russian Federation", "Kuwait", "Qatar"],
+        annualize=True,
+        exclude_hic=True,
+        exclude_outliers=True,
+        include_absolute_change=True
     )

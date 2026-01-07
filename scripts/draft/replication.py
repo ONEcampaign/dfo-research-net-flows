@@ -417,10 +417,8 @@ if __name__ == "__main__":
         annualize=False,
         exclude_hic=True,
         exclude_outliers=True,
-    )
-
-    flows_by_income_level_and_source = add_totals_with_shares(
-        flows_by_income_level_and_source,
-        group_cols=["income_level", "period", "counterpart_type"],
+    ).pipe(
+        add_totals_with_shares,
+        group_cols=["income_level", "counterpart_type"],
         total_column="counterpart_type",
     )

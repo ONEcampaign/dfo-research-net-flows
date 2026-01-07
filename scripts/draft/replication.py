@@ -131,7 +131,6 @@ def period_change_summary(
     counterfactual_multilateral: bool = False,
     include_percent_change: bool = False,
     include_absolute_change: bool = False,
-
 ) -> pd.DataFrame:
     """
     Calculate period totals and percent/absolute changes between them.
@@ -302,6 +301,79 @@ def period_change_summary(
     return result.sort_values(sort_cols).drop(columns=drop_cols)
 
 
+def add_totals_with_shares(
+    data: pd.DataFrame,
+    group_cols: list[str],
+    total_column: str,
+    value_cols: list[str] | None = None,
+    total_label: str = "Total",
+    share_column: str = "net_flows_share",
+) -> pd.DataFrame:
+    """Append total rows (and net flow shares) for the specified dimension.
+
+    Args:
+        data: Output DataFrame from ``period_change_summary`` or similar.
+        group_cols: Columns that should be preserved when calculating totals.
+            Must include ``total_column``.
+        total_column: Column whose values will be replaced by ``total_label`` for
+            the aggregated rows (e.g., "counterpart_type").
+        value_cols: Columns to sum when creating totals. Defaults to
+            value_inflows/value_outflows/net_flows.
+        total_label: Value to assign to ``total_column`` for total rows.
+        share_column: Name of the column that will store net_flow shares
+            (expressed as ratios, 0-1) within each group excluding ``total_column``.
+
+    Returns:
+        DataFrame containing original rows plus appended total rows with
+        ``share_column`` describing each row's share of the total net flows.
+    """
+
+    if total_column not in group_cols:
+        raise ValueError("total_column must be part of group_cols")
+
+    if value_cols is None:
+        value_cols = ["value_inflows", "value_outflows", "net_flows"]
+
+    missing = [col for col in [*group_cols, *value_cols] if col not in data.columns]
+    if missing:
+        missing_str = ", ".join(missing)
+        raise ValueError(f"Missing columns required for aggregation: {missing_str}")
+
+    base_cols = [col for col in group_cols if col != total_column]
+    df = data.copy()
+
+    # Calculate net flow totals for share computation (avoid divide-by-zero).
+    if base_cols:
+        net_totals = df.groupby(base_cols, dropna=False, observed=True)[
+            "net_flows"
+        ].transform("sum")
+    else:
+        net_totals = pd.Series(df["net_flows"].sum(), index=df.index)
+
+    df[share_column] = df["net_flows"].div(net_totals.replace(0, pd.NA)).fillna(0)
+
+    # Build total rows for the requested grouping (drop the total column before summing).
+    if base_cols:
+        totals = (
+            df.groupby(base_cols, dropna=False, observed=True)[value_cols]
+            .sum()
+            .reset_index()
+        )
+    else:
+        totals = pd.DataFrame([df[value_cols].sum()])
+
+    totals[total_column] = total_label
+    totals[share_column] = 1.0
+
+    # Ensure totals columns follow group/value column order for readability.
+    ordered_cols = [*group_cols, *value_cols, share_column]
+    totals = totals[ordered_cols]
+
+    return pd.concat([df, totals], ignore_index=True, sort=False).sort_values(
+        by=["income_level", "counterpart_type"]
+    )
+
+
 if __name__ == "__main__":
     flows_by_source = period_change_summary(
         periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
@@ -322,11 +394,33 @@ if __name__ == "__main__":
         include_percent_change=True,
     )
 
-    non_dac_flows =  period_change_summary(
+    non_dac_flows = period_change_summary(
         periods=[(2015, 2019), (2020, 2024)],
-        counterpart=["Turkiye", "United Arab Emirates", "Saudi Arabia", "Russian Federation", "Kuwait", "Qatar"],
+        counterpart=[
+            "Turkiye",
+            "United Arab Emirates",
+            "Saudi Arabia",
+            "Russian Federation",
+            "Kuwait",
+            "Qatar",
+        ],
         annualize=True,
         exclude_hic=True,
         exclude_outliers=True,
-        include_absolute_change=True
+        include_absolute_change=True,
+    )
+
+    flows_by_income_level_and_source = period_change_summary(
+        periods=[(2020, 2024)],
+        by_income_level=True,
+        by_counterpart_type=True,
+        annualize=False,
+        exclude_hic=True,
+        exclude_outliers=True,
+    )
+
+    flows_by_income_level_and_source = add_totals_with_shares(
+        flows_by_income_level_and_source,
+        group_cols=["income_level", "period", "counterpart_type"],
+        total_column="counterpart_type",
     )

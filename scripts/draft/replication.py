@@ -116,7 +116,7 @@ def _apply_multilateral_counterfactual(data: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
-def period_growth_rate(
+def period_change_summary(
     periods: list[tuple[int, int]] | None = None,
     counterpart: str | list[str] | None = None,
     exclude_hic: bool = True,
@@ -303,7 +303,7 @@ def period_growth_rate(
 
 
 if __name__ == "__main__":
-    flows_by_source = period_growth_rate(
+    flows_by_source = period_change_summary(
         periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
         by_counterpart_type=True,
         annualize=True,
@@ -312,7 +312,7 @@ if __name__ == "__main__":
         include_percent_change=True,
     )
 
-    china_flows_by_region = period_growth_rate(
+    china_flows_by_region = period_change_summary(
         periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",
         by_region=True,
@@ -322,7 +322,7 @@ if __name__ == "__main__":
         include_percent_change=True,
     )
 
-    non_dac_flows =  period_growth_rate(
+    non_dac_flows =  period_change_summary(
         periods=[(2015, 2019), (2020, 2024)],
         counterpart=["Turkiye", "United Arab Emirates", "Saudi Arabia", "Russian Federation", "Kuwait", "Qatar"],
         annualize=True,

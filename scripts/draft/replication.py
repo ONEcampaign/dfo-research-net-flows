@@ -187,7 +187,9 @@ def period_change_summary(
     def _normalize_period_spec(spec):
         if isinstance(spec, int):
             return spec, spec
-        if isinstance(spec, range) or (isinstance(spec, Sequence) and not isinstance(spec, (str, bytes))):
+        if isinstance(spec, range) or (
+            isinstance(spec, Sequence) and not isinstance(spec, (str, bytes))
+        ):
             years = list(spec)
         else:
             raise TypeError(

@@ -1,8 +1,10 @@
+from collections.abc import Sequence
+
 import pandas as pd
 
 from scripts.analysis.net import read_net_flows
 from scripts.analysis.tools import CONCESSIONAL_INDICATOR_MAP
-from scripts.config import OUTLIERS
+from scripts.config import OUTLIERS, NEW_DONORS, DAC_COUNTRIES
 from scripts.tools import (
     _correct_ethiopia_classification,
     _correct_multiple_classification,
@@ -10,11 +12,15 @@ from scripts.tools import (
 )
 
 
-def _prepare(data, exclude_hic, exclude_outliers, africa_only):
+def _prepare(data, exclude_hic, exclude_umic, exclude_outliers, africa_only):
     net_flows = data.loc[lambda d: d.region.notna()]
 
     if exclude_hic:
         net_flows = net_flows.loc[lambda d: d.income_level != "HIC"].loc[
+            lambda d: d.income_level != "NC"
+        ]
+    if exclude_umic:
+        net_flows = net_flows.loc[lambda d: d.income_level != "UMC"].loc[
             lambda d: d.income_level != "NC"
         ]
     if exclude_outliers:
@@ -117,9 +123,13 @@ def _apply_multilateral_counterfactual(data: pd.DataFrame) -> pd.DataFrame:
 
 
 def period_change_summary(
-    periods: list[tuple[int, int]] | None = None,
+    periods: Sequence[int | tuple[int, int]] | tuple[int, int] | int = [
+        (2010, 2014),
+        (2020, 2024),
+    ],
     counterpart: str | list[str] | None = None,
     exclude_hic: bool = True,
+    exclude_umic: bool = True,
     exclude_outliers: bool = True,
     africa_only: bool = False,
     income_levels: list[str] | None = None,
@@ -136,9 +146,13 @@ def period_change_summary(
     Calculate period totals and percent/absolute changes between them.
 
     Args:
-        periods: List of (start_year, end_year) tuples defining periods.
-                 Defaults to [(2010, 2014), (2015, 2019), (2020, 2024)].
+        periods: Period definitions. Accepts:
+            * sequence of tuples (start_year, end_year)
+            * sequence of single years (each treated as its own period)
+            * a single tuple or single year
+            Defaults to [(2010, 2014), (2015, 2019), (2020, 2024)].
         exclude_hic: Exclude high-income countries.
+        exclude_umic: Exclude upper-middle-income countries.
         exclude_outliers: Exclude outlier countries (Afghanistan, China, etc.).
         africa_only: Only include African countries.
         income_levels: Filter to specific income levels (e.g., ["LIC"], ["LIC", "LMC"]).
@@ -158,12 +172,57 @@ def period_change_summary(
     Returns:
         DataFrame with period totals and requested change metrics between periods.
     """
-    if periods is None:
-        periods = [(2010, 2014), (2015, 2019), (2020, 2024)]
+
+    def _coerce_periods(value):
+        if isinstance(value, int):
+            return [value]
+        if isinstance(value, tuple):
+            if len(value) == 2 and all(isinstance(v, int) for v in value):
+                return [value]
+            return list(value)
+        if isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+            return list(value)
+        return [value]
+
+    def _normalize_period_spec(spec):
+        if isinstance(spec, int):
+            return spec, spec
+        if isinstance(spec, range):
+            years = list(spec)
+        elif isinstance(spec, Sequence) and not isinstance(spec, (str, bytes)):
+            years = list(spec)
+        else:
+            raise TypeError(
+                "Each period must be an int, tuple[int, int], or sequence of years"
+            )
+
+        if len(years) == 0:
+            raise ValueError("Period sequences cannot be empty")
+
+        if len(years) == 1:
+            year = years[0]
+            if not isinstance(year, int):
+                raise TypeError("Year values must be integers")
+            return year, year
+
+        if not all(isinstance(year, int) for year in years):
+            raise TypeError("Year values must be integers")
+
+        start_year = min(years)
+        end_year = max(years)
+        return start_year, end_year
+
+    normalized_periods = [
+        _normalize_period_spec(spec) for spec in _coerce_periods(periods)
+    ]
+
+    if not normalized_periods:
+        raise ValueError("At least one period must be specified")
 
     net_flows = read_net_flows().pipe(
         _prepare,
         exclude_hic=exclude_hic,
+        exclude_umic=exclude_umic,
         exclude_outliers=exclude_outliers,
         africa_only=africa_only,
     )
@@ -202,7 +261,7 @@ def period_change_summary(
     # Calculate totals for each period
     period_totals = []
     value_cols = ["value_inflows", "value_outflows", "net_flows"]
-    for idx, (start_year, end_year) in enumerate(periods):
+    for idx, (start_year, end_year) in enumerate(normalized_periods):
         period_length = end_year - start_year + 1
         period_mask = net_flows.year.between(start_year, end_year)
         filtered = net_flows.loc[period_mask]
@@ -221,7 +280,10 @@ def period_change_summary(
             period_data = period_data.div(period_length)
         period_data = period_data.round(2).reset_index(drop=not group_cols)
         # Keep base period for matching, display period for output
-        base_period = f"{start_year}-{end_year}"
+        if start_year == end_year:
+            base_period = f"{start_year}"
+        else:
+            base_period = f"{start_year}-{end_year}"
         period_data["base_period"] = base_period
         period_data["period"] = f"{base_period} (avg/yr)" if annualize else base_period
         period_data["period_order"] = idx
@@ -262,10 +324,16 @@ def period_change_summary(
 
     # Calculate requested changes between consecutive periods
     growth_rates = []
-    order_counter = len(periods)
-    for i in range(1, len(periods)):
-        prev_base = f"{periods[i - 1][0]}-{periods[i - 1][1]}"
-        curr_base = f"{periods[i][0]}-{periods[i][1]}"
+    order_counter = len(normalized_periods)
+    for i in range(1, len(normalized_periods)):
+        prev_start, prev_end = normalized_periods[i - 1]
+        curr_start, curr_end = normalized_periods[i]
+        prev_base = (
+            f"{prev_start}" if prev_start == prev_end else f"{prev_start}-{prev_end}"
+        )
+        curr_base = (
+            f"{curr_start}" if curr_start == curr_end else f"{curr_start}-{curr_end}"
+        )
 
         for change_type in change_types:
             growth = calc_change(prev_base, curr_base, change_type)
@@ -276,9 +344,17 @@ def period_change_summary(
             growth_rates.append(growth)
 
     # Add first-to-last period comparison if more than 2 periods
-    if len(periods) > 2 and change_types:
-        first_base = f"{periods[0][0]}-{periods[0][1]}"
-        last_base = f"{periods[-1][0]}-{periods[-1][1]}"
+    if len(normalized_periods) > 2 and change_types:
+        first_start, first_end = normalized_periods[0]
+        last_start, last_end = normalized_periods[-1]
+        first_base = (
+            f"{first_start}"
+            if first_start == first_end
+            else f"{first_start}-{first_end}"
+        )
+        last_base = (
+            f"{last_start}" if last_start == last_end else f"{last_start}-{last_end}"
+        )
 
         for change_type in change_types:
             full_growth = calc_change(first_base, last_base, change_type)
@@ -369,18 +445,14 @@ def add_totals_with_shares(
     ordered_cols = [*group_cols, *value_cols, share_column]
     totals = totals[ordered_cols]
 
-    return pd.concat([df, totals], ignore_index=True, sort=False).sort_values(
-        by=group_cols
-    )
+    result = pd.concat([df, totals], ignore_index=True, sort=False)
+
+    return result
 
 
 if __name__ == "__main__":
     flows_by_source = period_change_summary(
-        periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
         by_counterpart_type=True,
-        annualize=True,
-        exclude_hic=True,
-        exclude_outliers=True,
         include_percent_change=True,
     ).pipe(
         add_totals_with_shares,
@@ -389,40 +461,42 @@ if __name__ == "__main__":
     )
 
     china_flows_by_region = period_change_summary(
-        periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",
         by_region=True,
-        annualize=False,
-        exclude_hic=True,
-        exclude_outliers=True,
-        include_percent_change=True,
+        include_absolute_change=True,
     )
 
     non_dac_flows = period_change_summary(
-        periods=[(2015, 2019), (2020, 2024)],
-        counterpart=[
-            "Turkiye",
-            "United Arab Emirates",
-            "Saudi Arabia",
-            "Russian Federation",
-            "Kuwait",
-            "Qatar",
-        ],
+        counterpart=NEW_DONORS,
         annualize=True,
-        exclude_hic=True,
-        exclude_outliers=True,
         include_absolute_change=True,
+    ).pipe(
+        add_totals_with_shares,
+        group_cols=["counterpart_name", "period"],
+        total_column="counterpart_name",
     )
 
     flows_by_income_level_and_source = period_change_summary(
         periods=[(2020, 2024)],
         by_income_level=True,
         by_counterpart_type=True,
-        annualize=False,
-        exclude_hic=True,
-        exclude_outliers=True,
     ).pipe(
         add_totals_with_shares,
         group_cols=["income_level", "counterpart_type"],
         total_column="counterpart_type",
+    )
+
+    china_net_flows = (
+        read_net_flows()
+        .pipe(
+            _prepare,
+            exclude_hic=True,
+            exclude_umic=True,
+            exclude_outliers=True,
+            africa_only=False,
+        )
+        .query("counterpart_name == 'China' and year >= 2020 and year <= 2024")
+        .groupby("entity_name")["net_flows"]
+        .sum()
+        .reset_index()
     )

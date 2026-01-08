@@ -116,7 +116,7 @@ def _apply_multilateral_counterfactual(data: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
-def period_growth_rate(
+def period_change_summary(
     periods: list[tuple[int, int]] | None = None,
     counterpart: str | list[str] | None = None,
     exclude_hic: bool = True,
@@ -129,9 +129,11 @@ def period_growth_rate(
     by_concessionality: bool = False,
     annualize: bool = False,
     counterfactual_multilateral: bool = False,
+    include_percent_change: bool = False,
+    include_absolute_change: bool = False,
 ) -> pd.DataFrame:
     """
-    Calculate growth rates between period totals.
+    Calculate period totals and percent/absolute changes between them.
 
     Args:
         periods: List of (start_year, end_year) tuples defining periods.
@@ -150,9 +152,11 @@ def period_growth_rate(
         annualize: If True, show yearly averages instead of period totals.
         counterfactual_multilateral: If True, replace multilateral flows from 2015 onwards
             with the 2010-2014 yearly average (at the most granular level).
+        include_percent_change: Include percentage change rows between periods.
+        include_absolute_change: Include absolute change rows (in billions) between periods.
 
     Returns:
-        DataFrame with period totals and growth rates between periods.
+        DataFrame with period totals and requested change metrics between periods.
     """
     if periods is None:
         periods = [(2010, 2014), (2015, 2019), (2020, 2024)]
@@ -225,42 +229,64 @@ def period_growth_rate(
 
     all_periods = pd.concat(period_totals, ignore_index=True)
 
-    # Helper to calculate growth between two periods
-    def calc_growth(prev_base: str, curr_base: str) -> pd.DataFrame:
+    change_types: list[str] = []
+    if include_percent_change:
+        change_types.append("percent")
+    if include_absolute_change:
+        change_types.append("absolute")
+
+    # Helper to calculate change between two periods
+    def calc_change(prev_base: str, curr_base: str, change_type: str) -> pd.DataFrame:
         prev_rows = all_periods[all_periods["base_period"] == prev_base]
         curr_rows = all_periods[all_periods["base_period"] == curr_base]
 
         if group_cols:
             prev_data = prev_rows.set_index(group_cols)[value_cols]
             curr_data = curr_rows.set_index(group_cols)[value_cols]
-            return ((curr_data - prev_data) / prev_data * 100).round(1).reset_index()
+            diff = curr_data - prev_data
+            if change_type == "percent":
+                change = (diff / prev_data * 100).round(1)
+            else:
+                change = diff.round(2)
+            return change.reset_index()
         else:
             # No grouping - single row calculation
             prev_vals = prev_rows[value_cols].iloc[0]
             curr_vals = curr_rows[value_cols].iloc[0]
-            growth_vals = ((curr_vals - prev_vals) / prev_vals * 100).round(1)
-            return pd.DataFrame([growth_vals])
+            diff_vals = curr_vals - prev_vals
+            if change_type == "percent":
+                change_vals = (diff_vals / prev_vals * 100).round(1)
+            else:
+                change_vals = diff_vals.round(2)
+            return pd.DataFrame([change_vals])
 
-    # Calculate growth rates between consecutive periods
+    # Calculate requested changes between consecutive periods
     growth_rates = []
+    order_counter = len(periods)
     for i in range(1, len(periods)):
         prev_base = f"{periods[i - 1][0]}-{periods[i - 1][1]}"
         curr_base = f"{periods[i][0]}-{periods[i][1]}"
 
-        growth = calc_growth(prev_base, curr_base)
-        growth["period"] = f"{prev_base} → {curr_base} (%)"
-        growth["period_order"] = i + len(periods)
-        growth_rates.append(growth)
+        for change_type in change_types:
+            growth = calc_change(prev_base, curr_base, change_type)
+            suffix = "(%)" if change_type == "percent" else "(abs)"
+            growth["period"] = f"{prev_base} → {curr_base} {suffix}"
+            order_counter += 1
+            growth["period_order"] = order_counter
+            growth_rates.append(growth)
 
     # Add first-to-last period comparison if more than 2 periods
-    if len(periods) > 2:
+    if len(periods) > 2 and change_types:
         first_base = f"{periods[0][0]}-{periods[0][1]}"
         last_base = f"{periods[-1][0]}-{periods[-1][1]}"
 
-        full_growth = calc_growth(first_base, last_base)
-        full_growth["period"] = f"{first_base} → {last_base} (%)"
-        full_growth["period_order"] = len(periods) + len(periods) - 1 + 1
-        growth_rates.append(full_growth)
+        for change_type in change_types:
+            full_growth = calc_change(first_base, last_base, change_type)
+            suffix = "(%)" if change_type == "percent" else "(abs)"
+            full_growth["period"] = f"{first_base} → {last_base} {suffix}"
+            order_counter += 1
+            full_growth["period_order"] = order_counter
+            growth_rates.append(full_growth)
 
     # Combine totals and growth rates
     result = pd.concat([all_periods, *growth_rates], ignore_index=True)
@@ -275,20 +301,128 @@ def period_growth_rate(
     return result.sort_values(sort_cols).drop(columns=drop_cols)
 
 
+def add_totals_with_shares(
+    data: pd.DataFrame,
+    group_cols: list[str],
+    total_column: str,
+    value_cols: list[str] | None = None,
+    total_label: str = "Total",
+    share_column: str = "net_flows_share",
+) -> pd.DataFrame:
+    """Append total rows (and net flow shares) for the specified dimension.
+
+    Args:
+        data: Output DataFrame from ``period_change_summary`` or similar.
+        group_cols: Columns that should be preserved when calculating totals.
+            Must include ``total_column``.
+        total_column: Column whose values will be replaced by ``total_label`` for
+            the aggregated rows (e.g., "counterpart_type").
+        value_cols: Columns to sum when creating totals. Defaults to
+            value_inflows/value_outflows/net_flows.
+        total_label: Value to assign to ``total_column`` for total rows.
+        share_column: Name of the column that will store net_flow shares
+            (expressed as ratios, 0-1) within each group excluding ``total_column``.
+
+    Returns:
+        DataFrame containing original rows plus appended total rows with
+        ``share_column`` describing each row's share of the total net flows.
+    """
+
+    if total_column not in group_cols:
+        raise ValueError("total_column must be part of group_cols")
+
+    if value_cols is None:
+        value_cols = ["value_inflows", "value_outflows", "net_flows"]
+
+    missing = [col for col in [*group_cols, *value_cols] if col not in data.columns]
+    if missing:
+        missing_str = ", ".join(missing)
+        raise ValueError(f"Missing columns required for aggregation: {missing_str}")
+
+    base_cols = [col for col in group_cols if col != total_column]
+    df = data.copy()
+
+    # Calculate net flow totals for share computation (avoid divide-by-zero).
+    if base_cols:
+        net_totals = df.groupby(base_cols, dropna=False, observed=True)[
+            "net_flows"
+        ].transform("sum")
+    else:
+        net_totals = pd.Series(df["net_flows"].sum(), index=df.index)
+
+    df[share_column] = df["net_flows"].div(net_totals.replace(0, pd.NA)).fillna(0)
+
+    # Build total rows for the requested grouping (drop the total column before summing).
+    if base_cols:
+        totals = (
+            df.groupby(base_cols, dropna=False, observed=True)[value_cols]
+            .sum()
+            .reset_index()
+        )
+    else:
+        totals = pd.DataFrame([df[value_cols].sum()])
+
+    totals[total_column] = total_label
+    totals[share_column] = 1.0
+
+    # Ensure totals columns follow group/value column order for readability.
+    ordered_cols = [*group_cols, *value_cols, share_column]
+    totals = totals[ordered_cols]
+
+    return pd.concat([df, totals], ignore_index=True, sort=False).sort_values(
+        by=group_cols
+    )
+
+
 if __name__ == "__main__":
-    flows_by_source = period_growth_rate(
+    flows_by_source = period_change_summary(
         periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
         by_counterpart_type=True,
         annualize=True,
         exclude_hic=True,
         exclude_outliers=True,
+        include_percent_change=True,
+    ).pipe(
+        add_totals_with_shares,
+        group_cols=["counterpart_type", "period"],
+        total_column="counterpart_type",
     )
 
-    china_flows_by_region = period_growth_rate(
+    china_flows_by_region = period_change_summary(
         periods=[(2015, 2019), (2020, 2024)],
         counterpart="China",
         by_region=True,
         annualize=False,
         exclude_hic=True,
         exclude_outliers=True,
+        include_percent_change=True,
+    )
+
+    non_dac_flows = period_change_summary(
+        periods=[(2015, 2019), (2020, 2024)],
+        counterpart=[
+            "Turkiye",
+            "United Arab Emirates",
+            "Saudi Arabia",
+            "Russian Federation",
+            "Kuwait",
+            "Qatar",
+        ],
+        annualize=True,
+        exclude_hic=True,
+        exclude_outliers=True,
+        include_absolute_change=True,
+    )
+
+    flows_by_income_level_and_source = period_change_summary(
+        periods=[(2020, 2024)],
+        by_income_level=True,
+        by_counterpart_type=True,
+        annualize=False,
+        exclude_hic=True,
+        exclude_outliers=True,
+    ).pipe(
+        add_totals_with_shares,
+        group_cols=["income_level", "counterpart_type"],
+        total_column="counterpart_type",
     )

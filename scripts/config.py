@@ -7,6 +7,49 @@ END_YEAR: int = 2024
 PROJECTION_YEARS: int = 3
 BASE_YEAR: int | None = None
 OUTLIERS = ["Afghanistan", "China", "Libya", "Ukraine", "Venezuela"]
+NEW_DONORS = [
+    "Turkiye",
+    "United Arab Emirates",
+    "Saudi Arabia",
+    "Russian Federation",
+    "Kuwait",
+    "Qatar",
+]
+DAC_COUNTRIES = [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Japan",
+    "Korea, Republic of",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "New Zealand",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovak Republic",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom",
+    "United States",
+]
 
 
 class Paths:

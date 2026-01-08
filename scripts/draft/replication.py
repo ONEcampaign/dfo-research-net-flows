@@ -4,7 +4,7 @@ import pandas as pd
 
 from scripts.analysis.net import read_net_flows
 from scripts.analysis.tools import CONCESSIONAL_INDICATOR_MAP
-from scripts.config import OUTLIERS, NEW_DONORS, DAC_COUNTRIES
+from scripts.config import NEW_DONORS, OUTLIERS
 from scripts.tools import (
     _correct_ethiopia_classification,
     _correct_multiple_classification,
@@ -187,9 +187,7 @@ def period_change_summary(
     def _normalize_period_spec(spec):
         if isinstance(spec, int):
             return spec, spec
-        if isinstance(spec, range):
-            years = list(spec)
-        elif isinstance(spec, Sequence) and not isinstance(spec, (str, bytes)):
+        if isinstance(spec, range) or (isinstance(spec, Sequence) and not isinstance(spec, (str, bytes))):
             years = list(spec)
         else:
             raise TypeError(

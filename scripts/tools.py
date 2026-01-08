@@ -447,3 +447,26 @@ def add_entity_metadata(
     )
 
     return data
+
+
+def _correct_ethiopia_classification(data: pd.DataFrame) -> pd.DataFrame:
+    mask = data.entity_name == "Ethiopia"
+    data.loc[mask, "income_level"] = "LIC"
+
+    return data
+
+
+def _correct_multiple_classification(data: pd.DataFrame) -> pd.DataFrame:
+    private_mask = (data.counterpart_type == "Multiple") & (
+        data.indicator.str.lower().str.contains("private")
+    )
+    multi_mask = (data.counterpart_type == "Multiple") & (
+        data.indicator.str.lower().str.contains("multilateral")
+    )
+    bi_mask = (data.counterpart_type == "Multiple") & (
+        data.indicator.str.lower().str.contains("bilateral")
+    )
+    data.loc[private_mask, "counterpart_type"] = "Private"
+    data.loc[multi_mask, "counterpart_type"] = "Multilateral"
+    data.loc[bi_mask, "counterpart_type"] = "Bilateral"
+    return data

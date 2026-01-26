@@ -6,12 +6,19 @@ START_YEAR: int = 2000
 END_YEAR: int = 2024
 PROJECTION_YEARS: int = 3
 BASE_YEAR: int | None = None
-OUTLIERS = ["Afghanistan", "China", "Libya", "Ukraine", "Venezuela"]
+OUTLIERS = [
+    # "Afghanistan",
+    "China",
+    "Libya",
+    "Ukraine",
+    "Venezuela",
+    # "India",
+]
 NEW_DONORS = [
     "Turkiye",
     "United Arab Emirates",
     "Saudi Arabia",
-    "Russian Federation",
+    # "Russian Federation",
     "Kuwait",
     "Qatar",
 ]

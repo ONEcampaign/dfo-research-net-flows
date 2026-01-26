@@ -8,10 +8,10 @@ import pandas as pd
 
 from scripts.analysis.net import read_net_flows
 from scripts.analysis.tools import CONCESSIONAL_INDICATOR_MAP
+from scripts.config import OUTLIERS
 from scripts.tools import add_counterpart_type
 
 # Constants
-DEFAULT_OUTLIERS = ["Afghanistan", "China", "Libya", "Ukraine", "Venezuela"]
 VALUE_COLS = ["value_inflows", "value_outflows", "net_flows"]
 
 
@@ -75,7 +75,7 @@ def get_flows(
         countries: List of country names to include (positive filter).
                    If provided, only these countries are included.
         exclude_countries: List of country names to exclude.
-        include_outliers: If False (default), excludes DEFAULT_OUTLIERS.
+        include_outliers: If False (default), excludes OUTLIERS.
         income_levels: Filter to specific income levels (e.g., ["LIC", "LMC"]).
         regions: Filter to specific regions (e.g., ["Africa"]).
         counterpart_types: Filter to specific types (e.g., ["Multilateral"]).
@@ -108,7 +108,7 @@ def get_flows(
 
     # Handle outliers - exclude default outliers unless overridden by countries filter
     if not include_outliers and countries is None:
-        data = data[~data["entity_name"].isin(DEFAULT_OUTLIERS)]
+        data = data[~data["entity_name"].isin(OUTLIERS)]
 
     # Apply country filters
     if countries is not None:

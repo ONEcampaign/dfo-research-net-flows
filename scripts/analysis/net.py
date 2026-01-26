@@ -3,16 +3,14 @@ import pandas as pd
 from scripts import config
 from scripts.analysis.inflows import read_inflows
 from scripts.analysis.outflows import read_outflows
-from scripts.analysis.tools import convert_to_constant, get_aggregate_dac_flows
+from scripts.analysis.tools import convert_to_constant
 from scripts.config import OUTLIERS
 from scripts.logger import logger
-from scripts.sources.oda import get_historical_inflows_dac
 from scripts.tools import (
     _correct_ethiopia_classification,
     _correct_multiple_classification,
     add_counterpart_type,
     add_entity_metadata,
-    align_entity_names,
 )
 
 IDX = [
@@ -111,39 +109,4 @@ def prep_for_analysis(
 
 
 if __name__ == "__main__":
-    net_flows = (
-        read_net_flows()
-        .pipe(
-            prep_for_analysis,
-            exclude_hic=True,
-            exclude_umic=True,
-            exclude_outliers=True,
-            africa_only=False,
-            base_year=2024,
-        )
-        .groupby(["year"])[["net_flows"]]
-        .sum()
-        .div(1e9)
-        .round()
-        .reset_index()
-    )
-
-    pdf = get_historical_inflows_dac(
-        start_year=2023, end_year=2024, oda_only=False, official_only=False
-    ).loc[lambda d: d.flow_name == "Private Development Finance"]
-
-    pdf = (
-        pdf.pipe(get_aggregate_dac_flows)
-        .pipe(align_entity_names, source="dac")
-        .pipe(add_entity_metadata)
-        .pipe(
-            prep_for_analysis,
-            exclude_hic=True,
-            exclude_umic=True,
-            exclude_outliers=True,
-            africa_only=False,
-            base_year=2024,
-        )
-    )
-
-    pdf = pdf.groupby(["year"])[["value"]].sum().div(1e9).round(1).reset_index()
+    rebuild_net_flows()

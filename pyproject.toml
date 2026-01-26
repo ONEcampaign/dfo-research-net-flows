@@ -16,6 +16,7 @@ dependencies = [
     "notebook>=7.5.1",
     "oda-data>=2.4.1",
     "oda-reader>=1.4.1",
+    "openpyxl>=3.1.5",
     "pandas>=2.3.3",
     "plotly>=6.5.0",
     "pydeflate>=2.3.3",

@@ -72,28 +72,3 @@ def get_tossd(
         df = df.loc[lambda d: d["source_name"] == "TOSSD"]
 
     return df
-
-
-if __name__ == "__main__":
-    data = get_tossd()
-    data_all = (
-        get_tossd(2023, 2023, tossd_only=False)
-        .groupby(
-            [
-                "year",
-                # "donor_code",
-                # "donor_name",
-                # "recipient_code",
-                # "recipient_name",
-                # "financial_instrument_name",
-                "source_name",
-                "prices",
-            ],
-            observed=True,
-            dropna=False,
-        )[["value", "reflows"]]
-        .sum()
-        .div(1e9)
-        .round(0)
-        .reset_index(drop=False)
-    )

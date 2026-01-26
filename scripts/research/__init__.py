@@ -16,55 +16,21 @@ Example usage:
     )
 
     # Country-level analysis
-    from scripts.research import by_country, negative_flows
+    from scripts.research import by_country
 
     countries = get_flows(years=(2020, 2024)).pipe(by_country)
-    losers = negative_flows(countries)
-
-    # Counterfactual analysis
-    from scripts.research import gap_summary
-
-    summary = gap_summary(get_flows())
 """
 
 # Core data layer
 # Aggregation functions
+from scripts.config import OUTLIERS
 from scripts.research.aggregate import (
     by_country,
     by_period,
     by_year,
     totals,
 )
-
-# Correlation analysis
-from scripts.research.correlations import (
-    contribution_to_change,
-    correlation_matrix,
-    trend_comparison,
-    yoy_correlation,
-)
-
-# Counterfactual analysis
-from scripts.research.counterfactual import (
-    gap,
-    gap_summary,
-    with_baseline,
-)
-
-# Country-level analysis
-from scripts.research.countries import (
-    bottom,
-    by_source_share,
-    count_negative,
-    count_positive,
-    dependency,
-    movers,
-    negative_flows,
-    positive_flows,
-    top,
-)
 from scripts.research.data import (
-    DEFAULT_OUTLIERS,
     VALUE_COLS,
     get_flows,
 )
@@ -81,7 +47,7 @@ from scripts.research.metrics import (
 __all__ = [
     # Data
     "get_flows",
-    "DEFAULT_OUTLIERS",
+    "OUTLIERS",
     "VALUE_COLS",
     # Aggregation
     "totals",
@@ -94,23 +60,4 @@ __all__ = [
     "growth_rates",
     "period_with_growth",
     "year_change",
-    # Counterfactual
-    "with_baseline",
-    "gap",
-    "gap_summary",
-    # Countries
-    "top",
-    "bottom",
-    "negative_flows",
-    "positive_flows",
-    "count_negative",
-    "count_positive",
-    "movers",
-    "by_source_share",
-    "dependency",
-    # Correlations
-    "correlation_matrix",
-    "yoy_correlation",
-    "trend_comparison",
-    "contribution_to_change",
 ]

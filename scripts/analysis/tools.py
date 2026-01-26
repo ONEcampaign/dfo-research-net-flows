@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 from bblocks.places import resolve_places
 from oda_data import provider_groupings
+from pydeflate import imf_gdp_deflate
 
 from scripts.sources.debt import get_debt_inflows, get_debt_outflows
 from scripts.sources.oda import get_historical_inflows_dac
@@ -293,3 +294,25 @@ def extend_latest_data_by_x_years(data: pd.DataFrame, years: int = 1) -> pd.Data
         extended_data = data
 
     return extended_data
+
+
+def convert_to_constant(
+    data: pd.DataFrame, value_columns: str | list[str], base_year: int = 2024
+) -> pd.DataFrame:
+    """Convert data to constant prices"""
+    data = data.copy()
+
+    for v in [value_columns] if isinstance(value_columns, str) else value_columns:
+        if v not in data.columns:
+            continue
+        data = imf_gdp_deflate(
+            data=data,
+            base_year=base_year,
+            value_column=v,
+            target_value_column=v,
+            id_column="entity_code",
+        )
+
+    data["prices"] = f"constant_{base_year}"
+
+    return data

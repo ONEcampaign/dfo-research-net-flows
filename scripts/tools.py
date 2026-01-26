@@ -457,16 +457,20 @@ def _correct_ethiopia_classification(data: pd.DataFrame) -> pd.DataFrame:
 
 
 def _correct_multiple_classification(data: pd.DataFrame) -> pd.DataFrame:
-    private_mask = (data.counterpart_type == "Multiple") & (
-        data.indicator.str.lower().str.contains("private")
-    )
+    # Private indicators should always be classified as Private,
+    # regardless of the counterpart_code mapping (fixes bug where
+    # WB IDS private flows from countries like France get mapped
+    # to "Bilateral" based on country code)
+    private_mask = data.indicator.str.lower().str.contains("private", na=False)
+    data.loc[private_mask, "counterpart_type"] = "Private"
+
+    # For "Multiple" counterparts, use indicator to disambiguate
     multi_mask = (data.counterpart_type == "Multiple") & (
-        data.indicator.str.lower().str.contains("multilateral")
+        data.indicator.str.lower().str.contains("multilateral", na=False)
     )
     bi_mask = (data.counterpart_type == "Multiple") & (
-        data.indicator.str.lower().str.contains("bilateral")
+        data.indicator.str.lower().str.contains("bilateral", na=False)
     )
-    data.loc[private_mask, "counterpart_type"] = "Private"
     data.loc[multi_mask, "counterpart_type"] = "Multilateral"
     data.loc[bi_mask, "counterpart_type"] = "Bilateral"
     return data

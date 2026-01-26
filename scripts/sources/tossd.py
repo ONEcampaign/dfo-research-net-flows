@@ -56,16 +56,44 @@ def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataF
 
 
 def get_tossd(
-    start_year: int = 2019, end_year: int = 2023, base_year: int | None = None
+    start_year: int = 2019,
+    end_year: int = 2023,
+    base_year: int | None = None,
+    tossd_only: bool = True,
 ) -> pd.DataFrame:
-    return (
+    df = (
         pd.read_parquet(config.Paths.source_data / "tossd.parquet")
         .loc[lambda d: d.year.between(start_year, end_year)]
-        .loc[lambda d: d["source_name"] == "TOSSD"]
         .rename(columns={"gross_disbursement": "value"})
         .pipe(_adjust_prices, base_year=base_year)
     )
 
+    if tossd_only:
+        df = df.loc[lambda d: d["source_name"] == "TOSSD"]
+
+    return df
+
 
 if __name__ == "__main__":
-    data = get_tossd(base_year=2022)
+    data = get_tossd()
+    data_all = (
+        get_tossd(2023, 2023, tossd_only=False)
+        .groupby(
+            [
+                "year",
+                # "donor_code",
+                # "donor_name",
+                # "recipient_code",
+                # "recipient_name",
+                # "financial_instrument_name",
+                "source_name",
+                "prices",
+            ],
+            observed=True,
+            dropna=False,
+        )[["value", "reflows"]]
+        .sum()
+        .div(1e9)
+        .round(0)
+        .reset_index(drop=False)
+    )

@@ -12,7 +12,6 @@ OUTLIERS = [
     "Libya",
     "Ukraine",
     "Venezuela",
-    # "India",
 ]
 NEW_DONORS = [
     "Turkiye",

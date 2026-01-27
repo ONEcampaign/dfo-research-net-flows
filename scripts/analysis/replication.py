@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.analysis.tools import CONCESSIONAL_INDICATOR_MAP, convert_to_constant
+from scripts.analysis.tools import convert_to_constant
 from scripts.config import NEW_DONORS, Paths
 from scripts.research.aggregate import by_period, by_year, totals
 from scripts.research.data import VALUE_COLS, get_flows
@@ -50,13 +50,6 @@ def _filter_counterparts(
     if counterparts is None:
         return data
     return data[data["counterpart_name"].isin(counterparts)]
-
-
-def _add_concessionality(data: pd.DataFrame) -> pd.DataFrame:
-    """Add concessionality column based on indicator."""
-    data = data.copy()
-    data["concessionality"] = data["indicator"].map(CONCESSIONAL_INDICATOR_MAP)
-    return data
 
 
 def _rank_by_metric(
@@ -129,8 +122,8 @@ def _period_summary(
 # =============================================================================
 
 
-def _compute_01_net_flows_10yr() -> pd.DataFrame:
-    """Net flows 10-year change calculation."""
+def _compute_headline_lic_lmc() -> pd.DataFrame:
+    """Net flows to LIC+LMC increased by 14%."""
     return _period_summary(
         periods=[(2010, 2014), (2020, 2024)],
         base_year=2024,
@@ -138,8 +131,20 @@ def _compute_01_net_flows_10yr() -> pd.DataFrame:
     )
 
 
-def _compute_02_multilateral_share() -> pd.DataFrame:
-    """Multilateral share of net flows."""
+def _compute_bilateral_decline() -> pd.DataFrame:
+    """Bilateral net flows fell by $19 billion."""
+    result = _period_summary(
+        periods=[(2010, 2014), (2020, 2024)],
+        group_by=["counterpart_type"],
+        base_year=2024,
+        annualize=False,
+        include_growth=True,
+    )
+    return result.loc[lambda d: (d["counterpart_type"] == "Bilateral")]
+
+
+def _compute_multilateral_share() -> pd.DataFrame:
+    """Multilateral share of net flows (56% up from 28%)."""
     result = _period_summary(
         periods=[(2010, 2014), (2020, 2024)],
         group_by=["counterpart_type"],
@@ -150,86 +155,59 @@ def _compute_02_multilateral_share() -> pd.DataFrame:
     return result
 
 
-def _compute_03_flows_by_source() -> pd.DataFrame:
-    """Net flows by counterpart type across periods."""
-    return _period_summary(
-        periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
-        group_by=["counterpart_type"],
-        base_year=2024,
-        annualize=True,
-    )
-
-
-def _compute_04_bilateral_decline() -> pd.DataFrame:
-    """Bilateral net flows decline."""
+def _compute_multilateral_growth() -> pd.DataFrame:
+    """Multilateral institutions increased financing by 124%."""
     result = _period_summary(
         periods=[(2010, 2014), (2020, 2024)],
         group_by=["counterpart_type"],
         base_year=2024,
-        annualize=True,
         include_growth=True,
     )
-    return result[result["counterpart_type"] == "Bilateral"]
+    return result[(result["counterpart_type"] == "Multilateral")]
 
 
-def _compute_05_covid_peak() -> pd.DataFrame:
-    """COVID-19 peak in net flows."""
+def _compute_covid_peak() -> pd.DataFrame:
+    """Net flows peaked at $164 billion in 2020, fell to $112 billion in 2024."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
     data = convert_to_constant(data, VALUE_COLS, 2024)
-    return by_year(data).sort_values("net_flows", ascending=False)
+    return by_year(data).sort_values("year")
 
 
-def _compute_06_private_collapse() -> pd.DataFrame:
-    """Private sector collapse in net flows."""
+def _compute_private_collapse() -> pd.DataFrame:
+    """Private finance collapsed from 19% to 1%, from $115B to $7.3B - PERIOD TOTALS."""
     result = _period_summary(
         periods=[(2010, 2014), (2020, 2024)],
         group_by=["counterpart_type"],
         base_year=2024,
-        annualize=True,
+        annualize=False,  # Period totals
         include_growth=True,
     )
-    # Add shares
-    period_result = result[~result["period"].str.contains("→")]
-    period_result = add_shares(period_result, value="net_flows", within=["period"])
-    return period_result[period_result["counterpart_type"] == "Private"]
+    # Add shares for period rows only
+    period_rows = result[~result["period"].str.contains("→")].copy()
+    period_rows = add_shares(period_rows, value="net_flows", within=["period"])
+
+    growth_rows = result[result["period"].str.contains("→")]
+
+    combined = pd.concat([period_rows, growth_rows], ignore_index=True)
+    return combined[(combined["counterpart_type"] == "Private")]
 
 
-def _compute_07_china_reversal() -> pd.DataFrame:
-    """China great reversal from provider to extractor."""
+def _compute_china_reversal() -> pd.DataFrame:
+    """China from $48B provider to -$24B extractor - PERIOD TOTALS."""
     # China appears as counterpart (provider), not entity (recipient)
-    # Outlier exclusion only applies to entities, so default exclusions are fine
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
     data = _filter_counterparts(data, ["China"])
     data = convert_to_constant(data, VALUE_COLS, 2024)
-    return by_period(
-        data, periods=[(2010, 2014), (2015, 2019), (2020, 2024)], annualize=True
+    result = by_period(
+        data,
+        periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
+        annualize=False,  # Period totals
     )
+    return period_with_growth(result)
 
 
-def _compute_08_africa_china() -> pd.DataFrame:
-    """Africa-China swing calculation."""
-    data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, regions=["Africa"])
-    data = _filter_counterparts(data, ["China"])
-    data = convert_to_constant(data, VALUE_COLS, 2024)
-    result = by_period(data, periods=[(2010, 2014), (2020, 2024)], annualize=True)
-    # Add swing calculation
-    if len(result) >= 2:
-        swing = result.iloc[1]["net_flows"] - result.iloc[0]["net_flows"]
-        result["swing"] = [None, swing]
-    return result
-
-
-def _compute_09_non_dac() -> pd.DataFrame:
-    """Non-DAC providers net flows."""
-    data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
-    data = _filter_counterparts(data, NEW_DONORS)
-    data = convert_to_constant(data, VALUE_COLS, 2024)
-    result = by_period(data, periods=[(2010, 2014), (2020, 2024)], annualize=True)
-    return result
-
-
-def _compute_10_china_rank() -> pd.DataFrame:
-    """China rank change from provider to extractor."""
+def _compute_china_rank() -> pd.DataFrame:
+    """China from 4th largest net provider to largest net extractor."""
     # Period 2010-2014
     data_early = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2010, 2014))
     data_early = convert_to_constant(data_early, VALUE_COLS, 2024)
@@ -244,54 +222,64 @@ def _compute_10_china_rank() -> pd.DataFrame:
         data_late, group_by=["counterpart_name"], billions=True
     )
 
-    # Calculate ranks
-    china_inflows_rank_early = _rank_by_metric(
-        by_counterpart_early, "China", "value_inflows", ascending=False
-    )
+    # Calculate ranks - for net_flows, higher positive = better provider
     china_netflows_rank_early = _rank_by_metric(
         by_counterpart_early, "China", "net_flows", ascending=False
     )
-    china_inflows_rank_late = _rank_by_metric(
-        by_counterpart_late, "China", "value_inflows", ascending=False
-    )
+    # For extractor, lower (more negative) = biggest extractor
     china_netflows_rank_late = _rank_by_metric(
         by_counterpart_late, "China", "net_flows", ascending=True
-    )  # ascending for extractor
+    )
+
+    # Get China's values
+    china_early = by_counterpart_early[
+        by_counterpart_early["counterpart_name"] == "China"
+    ]["net_flows"].iloc[0]
+    china_late = by_counterpart_late[
+        by_counterpart_late["counterpart_name"] == "China"
+    ]["net_flows"].iloc[0]
 
     return pd.DataFrame(
         {
             "period": ["2010-2014", "2020-2024"],
-            "inflows_rank": [china_inflows_rank_early, china_inflows_rank_late],
             "net_flows_rank": [china_netflows_rank_early, china_netflows_rank_late],
-            "rank_type": ["highest provider", "largest extractor"],
+            "net_flows_value": [china_early, china_late],
+            "rank_description": [
+                f"{china_netflows_rank_early}th largest net provider",
+                f"{china_netflows_rank_late}st largest net extractor",
+            ],
         }
     )
 
 
-def _compute_11_china_2024() -> pd.DataFrame:
-    """China 2024 extraction vs DAC countries."""
+def _compute_china_2024() -> pd.DataFrame:
+    """In 2024, China extracted $12.3 billion."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2024, 2024))
     data = convert_to_constant(data, VALUE_COLS, 2024)
-    return totals(data, group_by=["counterpart_name"]).sort_values(
+    result = totals(data, group_by=["counterpart_name"]).sort_values(
         "net_flows", ascending=True
     )
+    # Add rank column
+    result = result.reset_index(drop=True)
+    result["rank_extractor"] = range(1, len(result) + 1)
+    return result
 
 
-def _compute_12_china_trend() -> pd.DataFrame:
-    """China inflow/outflow trend over time."""
+def _compute_china_trend() -> pd.DataFrame:
+    """Chinese inflows collapsed from $26.5B (2018) to $5.1B (2024); debt service rose."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2010, 2024))
     data = _filter_counterparts(data, ["China"])
     data = convert_to_constant(data, VALUE_COLS, 2024)
     return by_year(data).sort_values("year")
 
 
-def _compute_13_china_countries() -> pd.DataFrame:
-    """Countries with net outflows to China (2020-2024)."""
+def _compute_china_countries() -> pd.DataFrame:
+    """20 countries with net outflows to China (2020-2024), $33.8B total extraction."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2020, 2024))
     data = _filter_counterparts(data, ["China"])
     data = convert_to_constant(data, VALUE_COLS, 2024)
 
-    # Group by entity
+    # Group by entity - use period total
     by_entity = totals(data, group_by=["entity_name"])
     negative_flows = by_entity[by_entity["net_flows"] < 0].sort_values("net_flows")
 
@@ -306,18 +294,110 @@ def _compute_13_china_countries() -> pd.DataFrame:
         }
     )
 
+    negative_flows["count"] = None
     return pd.concat([negative_flows, summary], ignore_index=True)
 
 
-def _compute_14_africa_china_regional() -> pd.DataFrame:
-    """Africa-China regional breakdown."""
+def _compute_africa_china() -> pd.DataFrame:
+    """Africa from $30.4B to -$22.1B, $52.5B swing - PERIOD TOTALS."""
+    data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, regions=["Africa"])
+    data = _filter_counterparts(data, ["China"])
+    data = convert_to_constant(data, VALUE_COLS, 2024)
+    result = by_period(
+        data,
+        periods=[(2010, 2014), (2020, 2024)],
+        annualize=False,  # Period totals
+    )
+    # Add swing calculation
+    if len(result) >= 2:
+        swing = result.iloc[1]["net_flows"] - result.iloc[0]["net_flows"]
+        result["swing"] = [None, swing]
+    return result
+
+
+def _compute_china_regional() -> pd.DataFrame:
+    """Regional impact of China's Great Reversal - PERIOD TOTALS."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
     data = _filter_counterparts(data, ["China"])
     data = convert_to_constant(data, VALUE_COLS, 2024)
     result = by_period(
-        data, periods=[(2010, 2014), (2020, 2024)], group_by=["region"], annualize=True
+        data,
+        periods=[(2010, 2014), (2020, 2024)],
+        group_by=["region"],
+        annualize=False,  # Period totals
+    )
+
+    # Calculate swing for each region
+    pivot = result.pivot(index="region", columns="period", values="net_flows")
+    pivot["swing"] = pivot["2020-2024"] - pivot["2010-2014"]
+    pivot = pivot.reset_index()
+    pivot.columns = ["region", "2010-2014 Net", "2020-2024 Net", "Change"]
+
+    return pivot
+
+
+def _compute_non_dac() -> pd.DataFrame:
+    """Non-DAC providers $17.1B → $30.2B - PERIOD TOTALS."""
+    data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
+    data = _filter_counterparts(data, NEW_DONORS)
+    data = convert_to_constant(data, VALUE_COLS, 2024)
+    result = by_period(
+        data,
+        periods=[(2010, 2014), (2020, 2024)],
+        annualize=False,  # Period totals
+    )
+    return period_with_growth(result)
+
+
+def _compute_flows_by_source() -> pd.DataFrame:
+    """Net flows by source table - PERIOD TOTALS.
+
+    Bilateral: $311.0B → $292.3B (-6%)
+    Multilateral: $168.7B → $378.7B (+124%)
+    Private: $114.7B → $7.3B (-94%)
+    Total: $594.4B → $678.3B (+14%)
+    """
+    result = _period_summary(
+        periods=[(2010, 2014), (2015, 2019), (2020, 2024)],
+        group_by=["counterpart_type"],
+        base_year=2024,
+        annualize=False,  # Period totals
+        include_growth=True,
     )
     return result
+
+
+def _compute_flows_by_income() -> pd.DataFrame:
+    """Net flows by income group (2020-2024 totals)."""
+    data = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2020, 2024))
+    data = convert_to_constant(data, VALUE_COLS, 2024)
+
+    # Aggregate by income level and counterpart type
+    result = totals(data, group_by=["income_level", "counterpart_type"])
+
+    # Pivot to get counterpart types as columns
+    pivot = result.pivot(
+        index="income_level", columns="counterpart_type", values="net_flows"
+    ).reset_index()
+
+    # Calculate totals and shares
+    pivot["Total"] = pivot[["Bilateral", "Multilateral", "Private"]].sum(axis=1)
+
+    for col in ["Bilateral", "Multilateral", "Private"]:
+        pivot[f"{col}_share"] = (pivot[col] / pivot["Total"] * 100).round(1)
+
+    # Reorder columns
+    cols = [
+        "income_level",
+        "Total",
+        "Bilateral",
+        "Bilateral_share",
+        "Multilateral",
+        "Multilateral_share",
+        "Private",
+        "Private_share",
+    ]
+    return pivot[cols]
 
 
 # =============================================================================
@@ -326,132 +406,156 @@ def _compute_14_africa_china_regional() -> pd.DataFrame:
 
 STATEMENTS = [
     Statement(
-        id="01_net_flows_10yr",
-        title="Net Flows 10-Year Change",
+        id="headline_lic_lmc",
+        title="Net Flows to LIC+LMC (14% increase)",
         narrative=(
-            "Net flows to low and lower middle income countries have increased "
-            "by 14%, in real terms, over the last 10 years."
+            "Net flows to low- and lower-middle-income countries increased by 14% "
+            "(low and lower middle income countries)."
         ),
-        compute=_compute_01_net_flows_10yr,
+        compute=_compute_headline_lic_lmc,
     ),
     Statement(
-        id="02_multilateral_share",
-        title="Multilateral Share of Net Flows",
-        narrative=(
-            "Multilateral institutions have become the bedrock of development "
-            "finance and now account for 56% of net flows up from 28% a decade earlier."
-        ),
-        compute=_compute_02_multilateral_share,
-    ),
-    Statement(
-        id="03_flows_by_source",
-        title="Net Flows by Source",
-        narrative="Net flows by source (annual averages, USD billions).",
-        compute=_compute_03_flows_by_source,
-    ),
-    Statement(
-        id="04_bilateral_decline",
+        id="bilateral_decline",
         title="Bilateral Net Flows Decline",
         narrative=(
-            "Average yearly bilateral net flows fell by $4 billion in real terms - "
-            "a drop which will get worse from 2025 given the aid cuts."
+            "Aggregate bilateral net flows for the last five years fell by $19 billion "
+            "compared to the 2010-2014 period"
         ),
-        compute=_compute_04_bilateral_decline,
+        compute=_compute_bilateral_decline,
     ),
     Statement(
-        id="05_covid_peak",
-        title="COVID-19 Peak in Net Flows",
+        id="covid_peak",
+        title="COVID-19 Peak and Decline",
         narrative=(
-            "The COVID-19 spike saw net flows peak at $164 billion in 2021 "
+            "Net flows peaked at $164 billion in 2020, "
             "but fell to $112 billion in 2024."
         ),
-        compute=_compute_05_covid_peak,
+        compute=_compute_covid_peak,
     ),
     Statement(
-        id="06_private_collapse",
-        title="Private Sector Collapse",
+        id="private_collapse",
+        title="Private Finance Collapse",
         narrative=(
-            "The private sector went from providing 22.9 billion per year in net "
-            "new resources to 1.4 billion per year."
+            "Private finance collapsed from 19% of net flows to 1%. "
+            "This type of debt collapsed from $115 billion in net new resources "
+            "over the 2010-2014 period to $7.3 billion in the last five years."
         ),
-        compute=_compute_06_private_collapse,
+        compute=_compute_private_collapse,
     ),
     Statement(
-        id="07_china_reversal",
+        id="multilateral_share",
+        title="Multilateral Share of Net Flows",
+        narrative=(
+            "Multilateral providers now account for 56% of net flows, "
+            "up from 28% a decade ago."
+        ),
+        compute=_compute_multilateral_share,
+    ),
+    Statement(
+        id="multilateral_growth",
+        title="Multilateral Financing Growth (+124%)",
+        narrative="Multilateral institutions increased financing by 124%.",
+        compute=_compute_multilateral_growth,
+    ),
+    Statement(
+        id="china_reversal",
         title="China Great Reversal",
         narrative=(
-            "China has undergone a 'great-reversal' from being a net provider of "
-            "finance transferring 48 billion to low and lower-middle income countries "
-            "over the 2010-2014 period, to becoming a net extractor of $24 billion "
-            "in the last 5 years."
+            "China went from being a net provider of finance—transferring $48 billion "
+            "to low- and lower-middle-income countries a decade ago—to a net extractor "
+            "of $24 billion."
         ),
-        compute=_compute_07_china_reversal,
+        compute=_compute_china_reversal,
     ),
     Statement(
-        id="08_africa_china",
-        title="Africa-China Swing",
-        narrative=(
-            "Africa has experienced the most dramatic reversal as it went from "
-            "receiving an average of $30 billion per year from China to paying out "
-            "$22 billion, a $52 billion swing."
-        ),
-        compute=_compute_08_africa_china,
-    ),
-    Statement(
-        id="09_non_dac",
-        title="Non-DAC Providers",
-        narrative=(
-            "Non-DAC providers (Turkey, UAE, Saudi Arabia, Kuwait and Qatar) "
-            "increased their net-financing levels, averaging $12bn a year between "
-            "2020 and 2024 (up from 7 billion)."
-        ),
-        compute=_compute_09_non_dac,
-    ),
-    Statement(
-        id="10_china_rank",
+        id="china_rank",
         title="China Rank Change",
         narrative=(
-            "China went from the 2nd largest bilateral net provider in 2010-2014, "
+            "China went from the 4th largest net provider in 2010-2014 "
             "to the largest net extractor in 2020-2024."
         ),
-        compute=_compute_10_china_rank,
+        compute=_compute_china_rank,
     ),
     Statement(
-        id="11_china_2024",
+        id="china_2024",
         title="China 2024 Extraction",
         narrative=(
-            "In 2024 alone, China extracted $7.5 billion - more than any single "
-            "DAC country other than the US contributed."
+            "In 2024 alone, China extracted $12.3 billion. That's more than any single "
+            "DAC country, other than the US, contributed."
         ),
-        compute=_compute_11_china_2024,
+        compute=_compute_china_2024,
     ),
     Statement(
-        id="12_china_trend",
+        id="china_trend",
         title="China Inflow/Outflow Trend",
         narrative=(
-            "Chinese bilateral inflows collapsed (from $21.6B in 2018 to $4.7B "
-            "in 2024) while debt service kept rising ($6.8B to $12.1B)."
+            "Chinese inflows to low- and lower-middle-income countries collapsed "
+            "(from $26.5 billion in 2018 to $5.1 billion in 2024) while debt service "
+            "outflows to China rose (from $10.6 billion to $17.4 billion)."
         ),
-        compute=_compute_12_china_trend,
+        compute=_compute_china_trend,
     ),
     Statement(
-        id="13_china_countries",
+        id="china_countries",
         title="Countries with China Outflows",
         narrative=(
-            "During 2020-2024, 31 countries experienced net outflows to China, "
-            "with total extraction of $19.5 billion."
+            "In 2020-2024, 20 of these countries experienced net outflows to China, "
+            "with total extraction of $33.8 billion."
         ),
-        compute=_compute_13_china_countries,
+        compute=_compute_china_countries,
     ),
     Statement(
-        id="14_africa_china_regional",
-        title="Africa-China Regional",
+        id="africa_china",
+        title="Africa-China Swing",
         narrative=(
-            "China's 'great reversal' has hit the African continent particularly hard. "
-            "It went from receiving $4.5 billion on average per year in 2010-14 to "
-            "paying out $2.2 billion in 2020-24, a $6.7 billion swing."
+            "Africa went from receiving $30.4 billion in net flows from China in 2010-14 "
+            "to paying out $22.1 billion in net flows to China over the last five years, "
+            "a $52.5 billion swing."
         ),
-        compute=_compute_14_africa_china_regional,
+        compute=_compute_africa_china,
+    ),
+    Statement(
+        id="china_regional",
+        title="China Regional Impact Table",
+        narrative=(
+            "The regional impact of China's 'Great Reversal' (period totals): "
+            "Africa ($30.4B → -$22.1B = -$52.5B swing), "
+            "Asia ($16.5B → -$1.7B = -$18.2B swing), "
+            "Americas ($0.5B → -$0.2B = -$0.7B swing)."
+        ),
+        compute=_compute_china_regional,
+    ),
+    Statement(
+        id="non_dac",
+        title="Non-DAC Providers",
+        narrative=(
+            "Non-DAC providers (including Kuwait, Qatar, Saudi Arabia, Turkey, and UAE) "
+            "increased their net financing levels, totalling $30.2 billion over the last "
+            "five years, up from $17.1 billion in 2010-2014."
+        ),
+        compute=_compute_non_dac,
+    ),
+    Statement(
+        id="flows_by_source",
+        title="Net Flows by Source Table",
+        narrative=(
+            "Net flows by source (period totals, USD billions): "
+            "Bilateral ($311.0B → $292.3B, -6%), "
+            "Multilateral ($168.7B → $378.7B, +124%), "
+            "Private ($114.7B → $7.3B, -94%), "
+            "Total ($594.4B → $678.3B, +14%)."
+        ),
+        compute=_compute_flows_by_source,
+    ),
+    Statement(
+        id="flows_by_income",
+        title="Net Flows by Income Group (2020-2024)",
+        narrative=(
+            "Net flows by source and country income grouping (2020-2024 totals): "
+            "LIC: $269B (44% bilateral, 57% multilateral, -$3B private); "
+            "LMC: $409B (42.2% bilateral, 55.3% multilateral, 2.5% private)."
+        ),
+        compute=_compute_flows_by_income,
     ),
 ]
 

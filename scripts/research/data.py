@@ -24,14 +24,25 @@ def _correct_ethiopia(data: pd.DataFrame) -> pd.DataFrame:
 
 
 def _correct_multiple_counterpart(data: pd.DataFrame) -> pd.DataFrame:
-    """Parse counterpart_type from indicator name for 'Multiple' entries."""
+    """Correct counterpart_type based on indicator names.
+
+    Two corrections are applied:
+    1. Private indicators should always be classified as Private, regardless
+       of the counterpart_code mapping. This fixes a bug where WB IDS private
+       flows from countries like France/China get mapped to "Bilateral" based
+       on country code.
+    2. For "Multiple" counterparts, use indicator to disambiguate between
+       Multilateral and Bilateral.
+    """
     data = data.copy()
 
     indicator_lower = data["indicator"].str.lower()
 
-    private_mask = (data["counterpart_type"] == "Multiple") & (
-        indicator_lower.str.contains("private", na=False)
-    )
+    # All private indicators → Private (regardless of counterpart_code mapping)
+    private_indicator_mask = indicator_lower.str.contains("private", na=False)
+    data.loc[private_indicator_mask, "counterpart_type"] = "Private"
+
+    # For "Multiple" counterparts, disambiguate using indicator
     multi_mask = (data["counterpart_type"] == "Multiple") & (
         indicator_lower.str.contains("multilateral", na=False)
     )
@@ -39,7 +50,6 @@ def _correct_multiple_counterpart(data: pd.DataFrame) -> pd.DataFrame:
         indicator_lower.str.contains("bilateral", na=False)
     )
 
-    data.loc[private_mask, "counterpart_type"] = "Private"
     data.loc[multi_mask, "counterpart_type"] = "Multilateral"
     data.loc[bi_mask, "counterpart_type"] = "Bilateral"
 

@@ -167,7 +167,7 @@ def _compute_multilateral_growth() -> pd.DataFrame:
 
 
 def _compute_covid_peak() -> pd.DataFrame:
-    """Net flows peaked at $164 billion in 2020, fell to $112 billion in 2024."""
+    """Net flows peaked at $164 billion in 2021, fell to $112 billion in 2024."""
     data = get_flows(income_levels=DEFAULT_INCOME_LEVELS)
     data = convert_to_constant(data, VALUE_COLS, 2024)
     return by_year(data).sort_values("year")
@@ -427,7 +427,7 @@ STATEMENTS = [
         id="covid_peak",
         title="COVID-19 Peak and Decline",
         narrative=(
-            "Net flows peaked at $164 billion in 2020, "
+            "Net flows peaked at $164 billion in 2021, "
             "but fell to $112 billion in 2024."
         ),
         compute=_compute_covid_peak,

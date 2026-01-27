@@ -206,11 +206,21 @@ def _compute_china_reversal() -> pd.DataFrame:
     return period_with_growth(result)
 
 
+def _combine_world_bank(data: pd.DataFrame) -> pd.DataFrame:
+    """Combine WB-IDA and WB-IBRD into single 'World Bank' entity."""
+    data = data.copy()
+    data["counterpart_name"] = data["counterpart_name"].replace(
+        {"World Bank-IDA": "World Bank", "World Bank-IBRD": "World Bank"}
+    )
+    return data
+
+
 def _compute_china_rank() -> pd.DataFrame:
     """China from 4th largest net provider to largest net extractor."""
     # Period 2010-2014
     data_early = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2010, 2014))
     data_early = convert_to_constant(data_early, VALUE_COLS, 2024)
+    data_early = _combine_world_bank(data_early)
     by_counterpart_early = totals(
         data_early, group_by=["counterpart_name"], billions=True
     )
@@ -218,6 +228,7 @@ def _compute_china_rank() -> pd.DataFrame:
     # Period 2020-2024
     data_late = get_flows(income_levels=DEFAULT_INCOME_LEVELS, years=(2020, 2024))
     data_late = convert_to_constant(data_late, VALUE_COLS, 2024)
+    data_late = _combine_world_bank(data_late)
     by_counterpart_late = totals(
         data_late, group_by=["counterpart_name"], billions=True
     )
@@ -281,7 +292,13 @@ def _compute_china_countries() -> pd.DataFrame:
 
     # Group by entity - use period total
     by_entity = totals(data, group_by=["entity_name"])
-    negative_flows = by_entity[by_entity["net_flows"] < 0].sort_values("net_flows")
+
+    # Round to 1 decimal place, then filter for negative values
+    by_entity["net_flows_rounded"] = by_entity["net_flows"].round(1)
+    negative_flows = by_entity[by_entity["net_flows_rounded"] < 0].sort_values(
+        "net_flows"
+    )
+    negative_flows = negative_flows.drop(columns=["net_flows_rounded"])
 
     # Summary row
     summary = pd.DataFrame(

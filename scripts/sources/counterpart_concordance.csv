@@ -1,303 +1,303 @@
-standard_name,wb_code,wb_name,dac_code,dac_name,tossd_code,tossd_name,notes,counterpart_type
-Adaptation Fund,,,1012,Adaptation Fund,1012,Adaptation Fund,Exact/near-exact match after normalization,Multilateral
-Africa Finance Corporation,896,Africa Finance Corporation,,,,,Only in WB,Multilateral
-African Dev. Bank,913,African Dev. Bank,913,African Development Bank,913,African Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group',Multilateral
-African Development Fund,913,African Dev. Bank,914,African Development Fund,914,African Development Bank Group,Only in DAC,Multilateral
-African Export-Import Bank,815,African Export-Import Bank,,,,,Only in WB,Multilateral
-Algeria,130,Algeria,,,,,Only in WB,Bilateral
-Angola,225,Angola,,,,,Only in WB,Bilateral
-Arab African International Bank,922,Arab African International Bank,,,,,Only in WB,Multilateral
-Arab Bank for Economic Dev. in Africa (BADEA),953,Arab Bank for Economic Dev. in Africa (BADEA),953,Arab Bank for Economic Development in Africa,,,Exact/near-exact match after normalization,Multilateral
-Arab Fund for Economic & Social Development,921,Arab Fund for Economic & Social Development,921,Arab Fund (AFESD),,,Only in DAC,Multilateral
-Arab Monetary Fund,973,Arab Monetary Fund,,,,,Only in WB,Multilateral
-Arcadia,,,1637,Arcadia,,,Only in DAC,Private
-Arcus Foundation,,,1625,Arcus Foundation,,,Only in DAC,Private
-Argentina,425,Argentina,,,425,Argentina,WB code added from outflows data,Bilateral
-Armenia,91,Armenia,,,,,Added from WB outflows data,Bilateral
-Asian Dev. Bank,915,Asian Dev. Bank,915,Asian Development Bank,915,Asian Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group',Multilateral
-Asian Forest Cooperation Organisation,,,,,1053,Asian Forest Cooperation Organisation,Only in TOSSD,Multilateral
-Asian Infrastructure Investment Bank,899,Asian Infrastructure Investment Bank,1024,Asian Infrastructure Investment Bank,1024,Asian Infrastructure Investment Bank,Exact/near-exact match after normalization,Multilateral
-Australia,801,Australia,801,Australia,801,Australia,Exact/near-exact match after normalization,Bilateral
-Austria,1,Austria,1,Austria,1,Austria,Exact/near-exact match after normalization,Bilateral
-Azerbaijan,520,Azerbaijan,611,Azerbaijan,611,Azerbaijan,Exact/near-exact match after normalization,Bilateral
-Bahamas,328,Bahamas,,,,,Only in WB,Bilateral
-Bahrain,530,Bahrain,,,,,Only in WB,Bilateral
-Barbados,329,Barbados,,,,,Only in WB,Bilateral
-Belarus,86,Belarus,,,,,Only in WB,Bilateral
-Belgium,2,Belgium,2,Belgium,,,Exact/near-exact match after normalization,Bilateral
-Belize,352,Belize,,,,,Added from WB outflows data,Bilateral
-Bermuda,331,Bermuda,,,,,Only in WB,Bilateral
-Bezos Earth Fund,,,1646,Bezos Earth Fund,,,Only in DAC,Private
-Black Sea Trade & Development Bank,,,981,Black Sea Trade & Development Bank,,,Only in DAC,Multilateral
-Bloomberg Family Foundation,,,1640,Bloomberg Family Foundation,,,Only in DAC,Private
-Bolivarian Alliance for the Americas (ALBA),890,Bolivarian Alliance for the Americas (ALBA),,,,,Only in WB,Multilateral
-Bolivia,428,Bolivia,,,,,Added from WB outflows data,Bilateral
-Bondholders,BND,Bondholders,,,,,Only in WB,Private
-Bosnia-Herzegovina,64,Bosnia-Herzegovina,,,,,Added from WB outflows data,Bilateral
-Brazil,431,Brazil,,,431,Brazil,Exact/near-exact match after normalization,Bilateral
-Brunei,725,Brunei,,,,,Added from WB outflows data,Bilateral
-Bulgaria,72,Bulgaria,72,Bulgaria,72,Bulgaria,Exact/near-exact match after normalization,Bilateral
-Burundi,228,Burundi,,,,,Only in WB,Bilateral
-Cameroon,229,Cameroon,,,,,Only in WB,Bilateral
-Canada,301,Canada,301,Canada,301,Canada,Exact/near-exact match after normalization,Bilateral
-Caribbean Community (CARICOM),816,Caribbean Community (CARICOM),,,,,Only in WB,Multilateral
-Caribbean Dev. Bank,906,Caribbean Dev. Bank,906,Caribbean Development Bank,906,Caribbean Development Bank,Exact/near-exact match after normalization,Multilateral
-Carnegie Corporation of New York,,,1620,Carnegie Corporation of New York,,,Only in DAC,Private
-Cayman Islands,386,Cayman Islands,,,,,Only in WB,Bilateral
-Center of Excellence in Finance,,,1025,Center of Excellence in Finance,,,Only in DAC,Multilateral
-Central American Bank for Econ. Integration (BCIE),910,Central American Bank for Econ. Integration (BCIE),910,Central American Bank for Economic Integration,910,Central American Bank for Economic Integration,Exact/near-exact match after normalization,Multilateral
-Central Bank of West African States (BCEAO),971,Central Bank of West African States (BCEAO),,,,,Only in WB,Multilateral
-Central Emergency Response Fund,,,1020,Central Emergency Response Fund,,,Only in DAC,Multilateral
-CGIAR,,,1055,CGIAR,,,Only in DAC,Multilateral
-Charity Projects Ltd (Comic Relief),,,1614,Charity Projects Ltd (Comic Relief),,,Only in DAC,Private
-Children's Investment Fund Foundation,,,1615,Children's Investment Fund Foundation,,,Only in DAC,Private
-Chile,434,Chile,,,434,Chile,Exact/near-exact match after normalization,Bilateral
-China,730,China,,,,,Only in WB,Bilateral
-Chinese Taipei,,,732,Chinese Taipei,,,Only in DAC,Bilateral
-Citi Foundation,,,1632,Citi Foundation,,,Only in DAC,Private
-Climate Investment Funds,,,1011,Climate Investment Funds,,,Only in DAC,Multilateral
-Colombia,437,Colombia,,,,,Only in WB,Bilateral
-"Congo, Rep.",234,"Congo, Rep.",,,,,Only in WB,Bilateral
-Conrad N. Hilton Foundation,,,1617,Conrad N. Hilton Foundation,,,Only in DAC,Private
-Corporacion Andina de Fomento,920,Corporacion Andina de Fomento,1015,Development Bank of Latin America,1015,Development Bank of Latin America,Name normalized/synonym-mapped | WB 'Corporacion Andina de Fomento' mapped to 'Development Bank of Latin America',Multilateral
-Costa Rica,336,Costa Rica,,,336,Costa Rica,WB code added,Bilateral
-"Cote D`Ivoire, Republic Of",247,"Cote D`Ivoire, Republic Of",,,,,Only in WB,Bilateral
-Council of Europe,926,Council of Europe,,,,,Only in WB,Multilateral
-Council of Europe Development Bank,,,1013,Council of Europe Development Bank,1013,Council of Europe Development Bank,Exact/near-exact match after normalization,Multilateral
-COVID-19 Response and Recovery Multi-Partner Trust Fund,,,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,Exact/near-exact match after normalization,Multilateral
-Croatia,62,Croatia,62,Croatia,62,Croatia,WB code added from outflows data,Bilateral
-Cyprus,30,Cyprus,30,Cyprus,,,WB code added from outflows data,Bilateral
-Czechia,68,Czechia,68,Czechia,68,Czechia,Exact/near-exact match after normalization,Bilateral
-David and Lucile Packard Foundation,,,1618,David and Lucile Packard Foundation,,,Only in DAC,Private
-Denmark,3,Denmark,3,Denmark,3,Denmark,Exact/near-exact match after normalization,Bilateral
-Dev. Bank of the Central African States (BDEAC),993,Dev. Bank of the Central African States (BDEAC),,,,,Only in WB,Multilateral
-Dominican Republic,,,,,340,Dominican Republic,Only in TOSSD,Bilateral
-Dutch Postcode Lottery,,,1602,Dutch Postcode Lottery,,,Only in DAC,Private
-Eastern & Southern African Trade & Dev. Bank (TDB),817,Eastern & Southern African Trade & Dev. Bank (TDB),,,,,Only in WB,Multilateral
-ECO Trade and Dev. Bank,893,ECO Trade and Dev. Bank,,,,,Only in WB,Multilateral
-Economic Community of West African States (ECOWAS),997,Economic Community of West African States (ECOWAS),,,,,Only in WB,Multilateral
-Ecuador,440,Ecuador,,,440,Ecuador,WB code added from outflows data,Bilateral
-Egypt,142,Egypt,,,,,Only in WB,Bilateral
-Entente Council,948,Entente Council,,,,,Added from WB outflows data,Multilateral
-Estonia,,,82,Estonia,82,Estonia,Exact/near-exact match after normalization,Bilateral
-Eurasian Development Bank,977,Eurasian Development Bank,,,,,Only in WB,Multilateral
-Eurasian Fund for Stabilization and Development,,,1041,Eurasian Fund for Stabilization and Development,1041,Eurasian Fund for Stabilization and Development,Exact/near-exact match after normalization,Multilateral
-EUROFIMA,927,EUROFIMA,,,,,Only in WB,Multilateral
-European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Development,,,Exact/near-exact match after normalization,Multilateral
-European Development Fund (EDF),918,European Development Fund (EDF),918,EU Institutions,918,EU Institutions,Only in WB,Multilateral
-European Economic Community (EEC),917,European Economic Community (EEC),,,,,Only in WB,Multilateral
-European Investment Bank,919,European Investment Bank,,,,,Only in WB,Multilateral
-European Relief Fund,958,European Relief Fund,,,,,Only in WB,Multilateral
-European Social Fund (ESF),961,European Social Fund (ESF),,,,,Only in WB,Multilateral
-European Union,975,European Union,,,,,Name normalized/synonym-mapped | WB 'European Union' mapped to 'EU Institutions',Multilateral
-Finland,18,Finland,18,Finland,18,Finland,Exact/near-exact match after normalization,Bilateral
-Fondation Botnar,,,1644,Fondation Botnar,,,Only in DAC,Private
-Fondo Latinoamericano de Reservas (FLAR),892,Fondo Latinoamericano de Reservas (FLAR),,,,,Only in WB,Multilateral
-Food and Agriculture Organisation,,,932,Food and Agriculture Organisation,932,Food and Agriculture Organisation,Exact/near-exact match after normalization,Multilateral
-Ford Foundation,,,1627,Ford Foundation,,,Only in DAC,Private
-France,4,France,4,France,4,France,Exact/near-exact match after normalization,Bilateral
-Gates Foundation,,,1601,Gates Foundation,,,Only in DAC,Private
-Gatsby Charitable Foundation,,,1616,Gatsby Charitable Foundation,,,Only in DAC,Private
-German Postcode Lottery,,,1647,German Postcode Lottery,,,Only in DAC,Private
-Germany,5,"Germany, Fed. Rep. of",5,Germany,5,Germany,Only in DAC,Bilateral
-Global Alliance for Vaccines and Immunization,,,1311,Global Alliance for Vaccines and Immunization,1311,Global Alliance for Vaccines and Immunization,Exact/near-exact match after normalization,Multilateral
-Global Environment Facility,,,811,Global Environment Facility,811,Global Environment Facility,Exact/near-exact match after normalization,Multilateral
-Global Fund,,,1312,Global Fund,,,Only in DAC,Multilateral
-Global Green Growth Institute,,,1313,Global Green Growth Institute,1313,Global Green Growth Institute,Exact/near-exact match after normalization,Multilateral
-Global Partnership for Education,,,,,997,Global Partnership for Education,Only in TOSSD,Multilateral
-Good Ventures Foundation,,,1650,Good Ventures Foundation,,,Only in DAC,Private
-Gordon and Betty Moore Foundation,,,1626,Gordon and Betty Moore Foundation,,,Only in DAC,Private
-Greece,40,Greece,40,Greece,40,Greece,Exact/near-exact match after normalization,Bilateral
-Green Climate Fund,,,1016,Green Climate Fund,1016,Green Climate Fund,Exact/near-exact match after normalization,Multilateral
-Grenada,381,Grenada,,,,,Added from WB outflows data,Bilateral
-Guatemala,347,Guatemala,,,347,Guatemala,WB code added from outflows data,Bilateral
-Guyana,446,Guyana,,,,,Only in WB,Bilateral
-H&M Foundation,,,1612,H&M Foundation,,,Only in DAC,Private
-Honduras,351,Honduras,,,,,Only in WB,Bilateral
-Hong Kong,735,Hong Kong,,,,,Only in WB,Bilateral
-Howard G. Buffett Foundation,,,1642,Howard G. Buffett Foundation,,,Only in DAC,Private
-Hungary,75,Hungary,75,Hungary,75,Hungary,Exact/near-exact match after normalization,Bilateral
-Iceland,20,Iceland,20,Iceland,20,Iceland,Exact/near-exact match after normalization,Bilateral
-IDB Invest,,,1019,IDB Invest,1019,IDB Invest,TOSSD code added,Multilateral
-IKEA Foundation,,,1608,IKEA Foundation,,,Only in DAC,Private
-IMF (Concessional Trust Funds),,,958,IMF (Concessional Trust Funds),,,Only in DAC,Multilateral
-IMF Resilience and Sustainability Trust,,,1058,IMF Resilience and Sustainability Trust,1058,IMF Resilience and Sustainability Trust,Exact/near-exact match after normalization,Multilateral
-India,646,India,,,,,Only in WB,Bilateral
-Indonesia,738,Indonesia,,,738,Indonesia,WB code added from outflows data,Bilateral
-Inter-American Dev. Bank,909,Inter-American Dev. Bank,909,Inter-American Development Bank,909,Inter-American Development Bank Group,Name normalized/synonym-mapped | Aligned IDB naming to TOSSD '...Group',Multilateral
-International Atomic Energy Agency,,,944,International Atomic Energy Agency,,,Only in DAC,Multilateral
-International Bank for Economic Cooperation (IBEC),877,International Bank for Economic Cooperation (IBEC),,,,,Only in WB,Multilateral
-International Centre for Genetic Engineering and Biotechnology,,,1052,International Centre for Genetic Engineering and Biotechnology,1052,International Centre for Genetic Engineering and Biotechnology,Exact/near-exact match after normalization,Multilateral
-International Coffee Organization (ICO),895,International Coffee Organization (ICO),,,,,Added from WB outflows data,Multilateral
-International Commission on Missing Persons,,,1049,International Commission on Missing Persons,1049,International Commission on Missing Persons,Exact/near-exact match after normalization,Multilateral
-International Finance Corporation,903,International Finance Corporation,,,,,Only in WB,Multilateral
-International Fund for Agricultural Dev.,988,International Fund for Agricultural Dev.,988,IFAD,988,IFAD,Name normalized/synonym-mapped,Multilateral
-International Investment Bank,,,1037,International Investment Bank,,,Only in DAC,Multilateral
-International Labour Organisation,,,940,International Labour Organisation,940,International Labour Organisation,Exact/near-exact match after normalization,Multilateral
-Interpol,,,,,1043,Interpol,Only in TOSSD,Multilateral
-"Iran, Islamic Republic Of",540,"Iran, Islamic Republic Of",,,,,Added from WB outflows data,Bilateral
-Iraq,543,Iraq,,,,,Only in WB,Bilateral
-Ireland,21,Ireland,21,Ireland,,,Exact/near-exact match after normalization,Bilateral
-Islamic Dev. Bank,976,Islamic Dev. Bank,976,Islamic Development Bank,976,Islamic Development Bank,Exact/near-exact match after normalization,Multilateral
-Islamic Solidarity Fund for Dev. (ISFD),979,Islamic Solidarity Fund for Dev. (ISFD),,,,,Only in WB,Multilateral
-Israel,546,Israel,546,Israel,,,Exact/near-exact match after normalization,Bilateral
-Italy,6,Italy,6,Italy,6,Italy,Exact/near-exact match after normalization,Bilateral
-Jacobs Foundation,,,1636,Jacobs Foundation,,,Only in DAC,Private
-Japan,701,Japan,701,Japan,701,Japan,Exact/near-exact match after normalization,Bilateral
-John D. and Catherine T. MacArthur Foundation,,,1619,John D. and Catherine T. MacArthur Foundation,,,Only in DAC,Private
-Joint Sustainable Development Goals Fund,,,1048,Joint Sustainable Development Goals Fund,1048,Joint Sustainable Development Goals Fund,Exact/near-exact match after normalization,Multilateral
-Kazakhstan,521,Kazakhstan,613,Kazakhstan,613,Kazakhstan,Exact/near-exact match after normalization,Bilateral
-"Korea, D.P.R. of",740,"Korea, D.P.R. of",,,,,Added from WB outflows data,Bilateral
-"Korea, Republic of",742,"Korea, Republic of",742,Korea,742,Korea,Exact/near-exact match after normalization,Bilateral
-Kuwait,552,Kuwait,552,Kuwait,552,Kuwait,Exact/near-exact match after normalization,Bilateral
-La Caixa Banking Foundation,,,1639,La Caixa Banking Foundation,,,Only in DAC,Private
-Latvia,,,83,Latvia,83,Latvia,Exact/near-exact match after normalization,Bilateral
-Laudes Foundation,,,1613,Laudes Foundation,,,Only in DAC,Private
-Lebanon,555,Lebanon,,,,,Added from WB outflows data,Bilateral
-LEGO Foundation,,,1633,LEGO Foundation,,,Only in DAC,Private
-Leona M. and Harry B. Helmsley Charitable Trust,,,1648,Leona M. and Harry B. Helmsley Charitable Trust,,,Only in DAC,Private
-Libya,133,Libya,,,,,Only in WB,Bilateral
-Liechtenstein,,,70,Liechtenstein,70,Liechtenstein,Exact/near-exact match after normalization,Bilateral
-Lithuania,,,84,Lithuania,84,Lithuania,Exact/near-exact match after normalization,Bilateral
-Luxembourg,22,Luxembourg,22,Luxembourg,22,Luxembourg,Exact/near-exact match after normalization,Bilateral
-Malaysia,751,Malaysia,,,,,Only in WB,Bilateral
-Malta,45,Malta,45,Malta,45,Malta,Exact/near-exact match after normalization,Bilateral
-Margaret A. Cargill Foundation,,,1638,Margaret A. Cargill Foundation,,,Only in DAC,Private
-Mastercard Foundation,,,1606,Mastercard Foundation,,,Only in DAC,Private
-Mauritius,257,Mauritius,,,,,Only in WB,Bilateral
-MAVA Foundation,,,1610,MAVA Foundation,,,Only in DAC,Private
-McKnight Foundation,,,1631,McKnight Foundation,,,Only in DAC,Private
-MetLife Foundation,,,1605,MetLife Foundation,,,Only in DAC,Private
-Mexico,358,Mexico,,,358,Mexico,Exact/near-exact match after normalization,Bilateral
-Michael & Susan Dell Foundation,,,1621,Michael & Susan Dell Foundation,,,Only in DAC,Private
-Monaco,26,Monaco,26,Monaco,,,WB code added,Bilateral
-Montenegro,65,Montenegro,,,,,Only in WB,Bilateral
-Montreal Protocol,,,812,Montreal Protocol,,,Only in DAC,Multilateral
-Morocco,136,Morocco,,,,,Only in WB,Bilateral
-Multiple Lenders,994,Multiple Lenders,,,,,Only in WB,Multiple
-Neth. Antilles,361,Neth. Antilles,,,,,Only in WB,Bilateral
-Netherlands,7,Netherlands,7,Netherlands,,,Exact/near-exact match after normalization,Bilateral
-New Development Bank (NDB),887,New Development Bank (NDB),1044,New Development Bank,1044,New Development Bank,Exact/near-exact match after normalization,Multilateral
-New Zealand,820,New Zealand,820,New Zealand,820,New Zealand,WB code added,Bilateral
-Nigeria,261,Nigeria,,,261,Nigeria,WB code added from outflows data,Bilateral
-Nordic Development Fund,950,Nordic Development Fund,104,Nordic Development Fund,104,Nordic Development Fund,Exact/near-exact match after normalization,Multilateral
-Nordic Environment Finance Corporation (NEFCO),978,Nordic Environment Finance Corporation (NEFCO),,,,,Only in WB,Multilateral
-Nordic Investment Bank,969,Nordic Investment Bank,,,,,Only in WB,Multilateral
-North American Development Bank,,,1045,North American Development Bank,1045,North American Development Bank,Exact/near-exact match after normalization,Multilateral
-Norway,8,Norway,8,Norway,8,Norway,Exact/near-exact match after normalization,Bilateral
-Norwegian Postcode Lottery,,,1634,Norwegian Postcode Lottery,,,Only in DAC,Private
-Oak Foundation,,,1611,Oak Foundation,,,Only in DAC,Private
-Oman,558,Oman,,,,,Added from WB outflows data,Bilateral
-"Omidyar Network Fund, Inc.",,,1622,"Omidyar Network Fund, Inc.",,,Only in DAC,Private
-OPEC Fund for International Dev.,951,OPEC Fund for International Dev.,951,OPEC Fund for International Development,951,OPEC Fund for International Development,Exact/near-exact match after normalization,Multilateral
-Open Society Foundations,,,1643,Open Society Foundations,,,Only in DAC,Private
-Org. of Arab Petroleum Exporting Countries (OAPEC),952,Org. of Arab Petroleum Exporting Countries (OAPEC),,,,,Only in WB,Multilateral
-Organisation of American States,,,,,1056,Organisation of American States,Only in TOSSD,Multilateral
-OSCE,,,978,OSCE,,,Only in DAC,Multilateral
-Pakistan,665,Pakistan,,,,,Only in WB,Bilateral
-Palestinian Authority,,,,,551,Palestinian Authority,Only in TOSSD,Bilateral
-Panama,366,Panama,,,,,Only in WB,Bilateral
-Paraguay,451,Paraguay,,,,,Added from WB outflows data,Bilateral
-People's Postcode Lottery,,,1604,People's Postcode Lottery,,,Only in DAC,Private
-Peru,454,Peru,,,454,Peru,Exact/near-exact match after normalization,Bilateral
-Plata Basin Financial Dev. Fund,898,Plata Basin Financial Dev. Fund,,,,,Only in WB,Multilateral
-Poland,76,Poland,76,Poland,76,Poland,Exact/near-exact match after normalization,Bilateral
-Portugal,9,Portugal,9,Portugal,9,Portugal,Exact/near-exact match after normalization,Bilateral
-Private Infrastructure Development Group,,,1014,Private Infrastructure Development Group,,,Only in DAC,Multilateral
-Qatar,561,Qatar,561,Qatar,561,Qatar,Exact/near-exact match after normalization,Bilateral
-Rockefeller Foundation,,,1623,Rockefeller Foundation,,,Only in DAC,Private
-Romania,77,Romania,77,Romania,77,Romania,Exact/near-exact match after normalization,Bilateral
-Russian Federation,87,Russian Federation,87,Russia,,,Exact/near-exact match after normalization,Bilateral
-Saudi Arabia,566,Saudi Arabia,566,Saudi Arabia,566,Saudi Arabia,Exact/near-exact match after normalization,Bilateral
-Serbia,60,Serbia,,,,,Only in WB,Bilateral
-SESRIC,,,,,1026,SESRIC,Only in TOSSD,Multilateral
-Singapore,761,Singapore,,,,,Only in WB,Bilateral
-Slovak Republic,69,Slovak Republic,69,Slovak Republic,,,Exact/near-exact match after normalization,Bilateral
-Slovenia,61,Slovenia,61,Slovenia,61,Slovenia,Exact/near-exact match after normalization,Bilateral
-South Africa,216,South Africa,,,,,Only in WB,Bilateral
-South Asian Development Fund (SADF),991,South Asian Development Fund (SADF),,,,,Only in WB,Multilateral
-Spain,50,Spain,50,Spain,50,Spain,Exact/near-exact match after normalization,Bilateral
-Sri Lanka,640,Sri Lanka,,,,,Only in WB,Bilateral
-St. Kitts And Nevis,382,St. Kitts And Nevis,,,,,Added from WB outflows data,Bilateral
-St. Lucia,383,St. Lucia,,,,,Added from WB outflows data,Bilateral
-St. Vincent & The Grenadines,384,St. Vincent & The Grenadines,,,,,Added from WB outflows data,Bilateral
-Susan T. Buffett Foundation,,,1641,Susan T. Buffett Foundation,,,Only in DAC,Private
-Sweden,10,Sweden,10,Sweden,10,Sweden,Exact/near-exact match after normalization,Bilateral
-Swedish Postcode Lottery,,,1603,Swedish Postcode Lottery,,,Only in DAC,Private
-Switzerland,11,Switzerland,11,Switzerland,11,Switzerland,Exact/near-exact match after normalization,Bilateral
-Thailand,764,Thailand,764,Thailand,764,Thailand,Exact/near-exact match after normalization,Bilateral
-Timor-Leste,,,765,Timor-Leste,,,Only in DAC,Bilateral
-Togo,283,Togo,,,,,Only in WB,Bilateral
-Trinidad & Tobago,375,Trinidad & Tobago,,,,,Only in WB,Bilateral
-Tunisia,139,Tunisia,,,139,Tunisia,WB code added,Bilateral
-Turkiye,55,Turkiye,55,Türkiye,55,Türkiye,Exact/near-exact match after normalization,Bilateral
-Turkmenistan,525,Turkmenistan,,,,,Added from WB outflows data,Bilateral
-UBS Optimus Foundation,,,1629,UBS Optimus Foundation,,,Only in DAC,Private
-Uganda,285,Uganda,,,,,Only in WB,Bilateral
-Ukraine,85,Ukraine,,,,,Added from WB outflows data,Bilateral
-UN Capital Development Fund,,,1039,UN Capital Development Fund,1039,UN Capital Development Fund,Exact/near-exact match after normalization,Multilateral
-UN Development Coordination Office,,,1057,UN Development Coordination Office,,,Only in DAC,Multilateral
-UN Economic and Social Commission for Western Asia,,,1403,UN Economic and Social Commission for Western Asia,1403,UN Economic and Social Commission for Western Asia,Exact/near-exact match after normalization,Multilateral
-UN Institute for Disarmament Research,,,1038,UN Institute for Disarmament Research,1038,UN Institute for Disarmament Research,Exact/near-exact match after normalization,Multilateral
-UN inter-agency pooled funds,,,,,1022,UN inter-agency pooled funds,Only in TOSSD,Multilateral
-UN Office of Counter-Terrorism,,,,,1042,UN Office of Counter-Terrorism,Only in TOSSD,Multilateral
-UN Office on Drugs and Crime,,,,,1040,UN Office on Drugs and Crime,Only in TOSSD,Multilateral
-UN Peacebuilding Fund,,,923,UN Peacebuilding Fund,,,Only in DAC,Multilateral
-UN Women,,,1046,UN Women,1046,UN Women,Exact/near-exact match after normalization,Multilateral
-UN-General Assembly (UNGA),808,UN-General Assembly (UNGA),,,,,Only in WB,Multilateral
-UNAIDS,,,971,UNAIDS,971,UNAIDS,Exact/near-exact match after normalization,Multilateral
-UNDP,959,UNDP,959,UNDP,959,UNDP,WB code added,Multilateral
-UNECE,,,948,UNECE,,,Only in DAC,Multilateral
-UNEP,,,807,UNEP,807,UNEP,Exact/near-exact match after normalization,Multilateral
-UNFPA,974,UN-Population Fund (UNFPA),974,UNFPA,974,UNFPA,Merged WB and DAC/TOSSD entries,Multilateral
-UNHCR,,,967,UNHCR,967,UNHCR,Exact/near-exact match after normalization,Multilateral
-UNICEF,,,963,UNICEF,963,UNICEF,Exact/near-exact match after normalization,Multilateral
-United Arab Emirates,576,United Arab Emirates,576,United Arab Emirates,576,United Arab Emirates,Exact/near-exact match after normalization,Bilateral
-United Kingdom,12,United Kingdom,12,United Kingdom,12,United Kingdom,Exact/near-exact match after normalization,Bilateral
-United Nations Conference on Trade and Development,,,962,United Nations Conference on Trade and Development,962,United Nations Conference on Trade and Development,Exact/near-exact match after normalization,Multilateral
-United Nations Industrial Development Organization,,,1406,United Nations Industrial Development Organization,1406,United Nations Industrial Development Organization,Exact/near-exact match after normalization,Multilateral
-United Nations Office for Disarmament Affairs,,,,,1051,United Nations Office for Disarmament Affairs,Only in TOSSD,Multilateral
-United States,302,United States,302,United States,302,United States,Exact/near-exact match after normalization,Bilateral
-UNRWA,,,964,UNRWA,,,Only in DAC,Multilateral
-Uruguay,460,Uruguay,,,460,Uruguay,WB code added from outflows data,Bilateral
-Uzbekistan,523,Uzbekistan,,,,,Added from WB outflows data,Bilateral
-Van Leer Foundation,,,1609,Van Leer Foundation,,,Only in DAC,Private
-"Venezuela, Republic Bolivarian",463,"Venezuela, Republic Bolivarian",,,,,Only in WB,Bilateral
-Viet Name,769,Viet Name,,,,,Only in WB,Bilateral
-Wellcome Trust,,,1628,Wellcome Trust,,,Only in DAC,Private
-West African Development Bank - BOAD,957,West African Development Bank - BOAD,,,,,Only in WB,Multilateral
-West African Monetary Union (UMOA),970,West African Monetary Union (UMOA),,,,,Added from WB outflows data,Multilateral
-WFP,,,966,WFP,966,WFP,Exact/near-exact match after normalization,Multilateral
-WHO-Strategic Preparedness and Response Plan,,,1050,WHO-Strategic Preparedness and Response Plan,1050,WHO-Strategic Preparedness and Response Plan,Exact/near-exact match after normalization,Multilateral
-William and Flora Hewlett Foundation,,,1624,William and Flora Hewlett Foundation,,,Only in DAC,Private
-World Bank-IBRD,901,World Bank-IBRD,901,International Bank for Reconstruction and Development,,,Exact/near-exact match after normalization,Multilateral
-World Bank-IDA,905,World Bank-IDA,905,International Development Association,,,Exact/near-exact match after normalization,Multilateral
-World Bank-MIGA,902,World Bank-MIGA,,,,,Only in WB,Multilateral
-World Diabetes Foundation,,,1630,World Diabetes Foundation,,,Only in DAC,Private
-World Health Organisation,,,928,World Health Organisation,928,World Health Organisation,Exact/near-exact match after normalization,Multilateral
-World Organisation for Animal Health,,,1054,World Organisation for Animal Health,1054,World Organisation for Animal Health,Exact/near-exact match after normalization,Multilateral
-World Tourism Organisation,,,1023,World Tourism Organisation,1023,World Tourism Organisation,Exact/near-exact match after normalization,Multilateral
-World Trade Organization,19,World Trade Organization,1404,World Trade Organisation,1404,World Trade Organisation,Exact/near-exact match after normalization,Multilateral
-WTO - International Trade Centre,,,1401,WTO - International Trade Centre,1401,WTO - International Trade Centre,Exact/near-exact match after normalization,Multilateral
-Arab Fund for Tech. Assist. to African Countries,980,Arab Fund for Tech. Assist. to African Countries,,,,,Added from WB IDS,Multilateral
-Arab League,947,Arab League,,,,,Added from WB IDS,Multilateral
-Arab Towns Organization (ATO),983,Arab Towns Organization (ATO),,,,,Added from WB IDS,Multilateral
-Bangladesh,666,Bangladesh,,,,,Added from WB IDS,Bilateral
-Bank for International Settlements (BIS),911,Bank for International Settlements (BIS),,,,,Added from WB IDS,Multilateral
-Cabo Verde,230,Cabo Verde,,,,,Added from WB IDS,Bilateral
-"Congo, Dem. Rep.",235,"Congo, Dem. Rep.",,,,,Added from WB IDS,Bilateral
-Cuba,338,Cuba,,,,,Added from WB IDS,Bilateral
-East African Community,237,East African Community,,,,,Added from WB IDS,Multilateral
-Equatorial Guinea,245,Equatorial Guinea,,,,,Added from WB IDS,Bilateral
-Eswatini,280,Eswatini,,,,,Added from WB IDS,Bilateral
-"Gambia, The",240,"Gambia, The",,,,,Added from WB IDS,Bilateral
-Gibraltar,35,Gibraltar,,,,,Added from WB IDS,Bilateral
-Jamaica,354,Jamaica,,,,,Added from WB IDS,Bilateral
-Kenya,248,Kenya,,,,,Added from WB IDS,Bilateral
-Kyrgyz Republic,522,Kyrgyz Republic,,,,,Added from WB IDS,Bilateral
-Liberia,251,Liberia,,,,,Added from WB IDS,Bilateral
-North Macedonia,66,North Macedonia,,,,,Added from WB IDS,Bilateral
-Puerto Rico,368,Puerto Rico,,,,,Added from WB IDS,Bilateral
-Syrian Arab Republic,573,Syrian Arab Republic,,,,,Added from WB IDS,Bilateral
-Zambia,288,Zambia,,,,,Added from WB IDS,Bilateral
-Zimbabwe,265,Zimbabwe,,,,,Added from WB IDS,Bilateral
+standard_name,wb_code,wb_name,dfo_code,dac_code,dac_name,tossd_code,tossd_name,notes,counterpart_type
+Adaptation Fund,,,,1012,Adaptation Fund,1012,Adaptation Fund,Exact/near-exact match after normalization,Multilateral
+Africa Finance Corporation,896,Africa Finance Corporation,AfricaFinanceCorporation,,,,,Only in WB,Multilateral
+African Dev. Bank,913,African Dev. Bank,AfricanDevelopmentBank,913,African Development Bank,913,African Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group',Multilateral
+African Development Fund,913,African Dev. Bank,AfricanDevelopmentBank,914,African Development Fund,914,African Development Bank Group,Only in DAC,Multilateral
+African Export-Import Bank,815,African Export-Import Bank,AfricanExportImportBank,,,,,Only in WB,Multilateral
+Algeria,130,Algeria,country/DZA,,,,,Only in WB,Bilateral
+Angola,225,Angola,country/AGO,,,,,Only in WB,Bilateral
+Arab African International Bank,922,Arab African International Bank,ArabAfricanInternationalBank,,,,,Only in WB,Multilateral
+Arab Bank for Economic Dev. in Africa (BADEA),953,Arab Bank for Economic Dev. in Africa (BADEA),ArabBankForEconomicDevelopmentInAfrica,953,Arab Bank for Economic Development in Africa,,,Exact/near-exact match after normalization,Multilateral
+Arab Fund for Economic & Social Development,921,Arab Fund for Economic & Social Development,ArabFundForEconomicAndSocialDevelopment,921,Arab Fund (AFESD),,,Only in DAC,Multilateral
+Arab Monetary Fund,973,Arab Monetary Fund,ArabMonetaryFund,,,1059,Arab Monetary Fund,Only in WB | TOSSD code added (first reported 2024),Multilateral
+Arcadia,,,,1637,Arcadia,,,Only in DAC,Private
+Arcus Foundation,,,,1625,Arcus Foundation,,,Only in DAC,Private
+Argentina,425,Argentina,country/ARG,,,425,Argentina,WB code added from outflows data,Bilateral
+Armenia,91,Armenia,country/ARM,,,,,Added from WB outflows data,Bilateral
+Asian Dev. Bank,915,Asian Dev. Bank,AsianDevelopmentBank,915,Asian Development Bank,915,Asian Development Bank Group,Name normalized/synonym-mapped | Aligned MDB naming to TOSSD '...Group',Multilateral
+Asian Forest Cooperation Organisation,,,,,,1053,Asian Forest Cooperation Organisation,Only in TOSSD,Multilateral
+Asian Infrastructure Investment Bank,899,Asian Infrastructure Investment Bank,AsianInfrastructureInvestmentBank,1024,Asian Infrastructure Investment Bank,1024,Asian Infrastructure Investment Bank,Exact/near-exact match after normalization,Multilateral
+Australia,801,Australia,country/AUS,801,Australia,801,Australia,Exact/near-exact match after normalization,Bilateral
+Austria,1,Austria,country/AUT,1,Austria,1,Austria,Exact/near-exact match after normalization,Bilateral
+Azerbaijan,520,Azerbaijan,country/AZE,611,Azerbaijan,611,Azerbaijan,Exact/near-exact match after normalization,Bilateral
+Bahamas,328,Bahamas,country/BHS,,,,,Only in WB,Bilateral
+Bahrain,530,Bahrain,country/BHR,,,,,Only in WB,Bilateral
+Barbados,329,Barbados,country/BRB,,,,,Only in WB,Bilateral
+Belarus,86,Belarus,country/BLR,,,,,Only in WB,Bilateral
+Belgium,2,Belgium,country/BEL,2,Belgium,,,Exact/near-exact match after normalization,Bilateral
+Belize,352,Belize,country/BLZ,,,,,Added from WB outflows data,Bilateral
+Bermuda,331,Bermuda,country/BMU,,,,,Only in WB,Bilateral
+Bezos Earth Fund,,,,1646,Bezos Earth Fund,,,Only in DAC,Private
+Black Sea Trade & Development Bank,,,,981,Black Sea Trade & Development Bank,,,Only in DAC,Multilateral
+Bloomberg Family Foundation,,,,1640,Bloomberg Family Foundation,,,Only in DAC,Private
+Bolivarian Alliance for the Americas (ALBA),890,Bolivarian Alliance for the Americas (ALBA),BolivarianAllianceForThePeoplesOfOurAmerica,,,,,Only in WB,Multilateral
+Bolivia,428,Bolivia,country/BOL,,,,,Added from WB outflows data,Bilateral
+Bondholders,BND,Bondholders,IDSBondholders,,,,,Only in WB,Private
+Bosnia-Herzegovina,64,Bosnia-Herzegovina,country/BIH,,,,,Added from WB outflows data,Bilateral
+Brazil,431,Brazil,country/BRA,,,431,Brazil,Exact/near-exact match after normalization,Bilateral
+Brunei,725,Brunei,country/BRN,,,,,Added from WB outflows data,Bilateral
+Bulgaria,72,Bulgaria,country/BGR,72,Bulgaria,72,Bulgaria,Exact/near-exact match after normalization,Bilateral
+Burundi,228,Burundi,country/BDI,,,,,Only in WB,Bilateral
+Cameroon,229,Cameroon,country/CMR,,,,,Only in WB,Bilateral
+Canada,301,Canada,country/CAN,301,Canada,301,Canada,Exact/near-exact match after normalization,Bilateral
+Caribbean Community (CARICOM),816,Caribbean Community (CARICOM),CaribbeanCommunity,,,,,Only in WB,Multilateral
+Caribbean Dev. Bank,906,Caribbean Dev. Bank,CaribbeanDevelopmentBank,906,Caribbean Development Bank,906,Caribbean Development Bank,Exact/near-exact match after normalization,Multilateral
+Carnegie Corporation of New York,,,,1620,Carnegie Corporation of New York,,,Only in DAC,Private
+Cayman Islands,386,Cayman Islands,country/CYM,,,,,Only in WB,Bilateral
+Center of Excellence in Finance,,,,1025,Center of Excellence in Finance,,,Only in DAC,Multilateral
+Central American Bank for Econ. Integration (BCIE),910,Central American Bank for Econ. Integration (BCIE),CentralAmericanBankForEconomicIntegration,910,Central American Bank for Economic Integration,910,Central American Bank for Economic Integration,Exact/near-exact match after normalization,Multilateral
+Central Bank of West African States (BCEAO),971,Central Bank of West African States (BCEAO),CentralBankOfWestAfricanStates,,,,,Only in WB,Multilateral
+Central Emergency Response Fund,,,,1020,Central Emergency Response Fund,,,Only in DAC,Multilateral
+CGIAR,,,,1055,CGIAR,,,Only in DAC,Multilateral
+Charity Projects Ltd (Comic Relief),,,,1614,Charity Projects Ltd (Comic Relief),,,Only in DAC,Private
+Children's Investment Fund Foundation,,,,1615,Children's Investment Fund Foundation,,,Only in DAC,Private
+Chile,434,Chile,country/CHL,,,434,Chile,Exact/near-exact match after normalization,Bilateral
+China,730,China,country/CHN,,,,,Only in WB,Bilateral
+Chinese Taipei,,,,732,Chinese Taipei,732,Chinese Taipei,Only in DAC | TOSSD code added (first reported 2024),Bilateral
+Citi Foundation,,,,1632,Citi Foundation,,,Only in DAC,Private
+Climate Investment Funds,,,,1011,Climate Investment Funds,,,Only in DAC,Multilateral
+Colombia,437,Colombia,country/COL,,,,,Only in WB,Bilateral
+"Congo, Rep.",234,"Congo, Rep.",country/COG,,,,,Only in WB,Bilateral
+Conrad N. Hilton Foundation,,,,1617,Conrad N. Hilton Foundation,,,Only in DAC,Private
+Corporacion Andina de Fomento,920,Corporacion Andina de Fomento,DevelopmentBankOfLatinAmericaAndTheCaribbean,1015,Development Bank of Latin America,1015,Development Bank of Latin America,Name normalized/synonym-mapped | WB 'Corporacion Andina de Fomento' mapped to 'Development Bank of Latin America',Multilateral
+Costa Rica,336,Costa Rica,country/CRI,,,336,Costa Rica,WB code added,Bilateral
+"Cote D`Ivoire, Republic Of",247,"Cote D`Ivoire, Republic Of",country/CIV,,,,,Only in WB,Bilateral
+Council of Europe,926,Council of Europe,CouncilOfEurope,,,,,Only in WB,Multilateral
+Council of Europe Development Bank,,,,1013,Council of Europe Development Bank,1013,Council of Europe Development Bank,Exact/near-exact match after normalization,Multilateral
+COVID-19 Response and Recovery Multi-Partner Trust Fund,,,,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,1047,COVID-19 Response and Recovery Multi-Partner Trust Fund,Exact/near-exact match after normalization,Multilateral
+Croatia,62,Croatia,country/HRV,62,Croatia,62,Croatia,WB code added from outflows data,Bilateral
+Cyprus,30,Cyprus,country/CYP,30,Cyprus,30,Cyprus,WB code added from outflows data | TOSSD code added (first reported 2024),Bilateral
+Czechia,68,Czechia,country/CZE,68,Czechia,68,Czechia,Exact/near-exact match after normalization,Bilateral
+David and Lucile Packard Foundation,,,,1618,David and Lucile Packard Foundation,,,Only in DAC,Private
+Denmark,3,Denmark,country/DNK,3,Denmark,3,Denmark,Exact/near-exact match after normalization,Bilateral
+Dev. Bank of the Central African States (BDEAC),993,Dev. Bank of the Central African States (BDEAC),DevelopmentBankOfTheCentralAfricanStates,,,,,Only in WB,Multilateral
+Dominican Republic,,,,,,340,Dominican Republic,Only in TOSSD,Bilateral
+Dutch Postcode Lottery,,,,1602,Dutch Postcode Lottery,,,Only in DAC,Private
+Eastern & Southern African Trade & Dev. Bank (TDB),817,Eastern & Southern African Trade & Dev. Bank (TDB),EasternAndSouthernAfricanTradeAndDevelopmentBank,,,,,Only in WB,Multilateral
+ECO Trade and Dev. Bank,893,ECO Trade and Dev. Bank,ECOTradeAndDevelopmentBank,,,,,Only in WB,Multilateral
+Economic Community of West African States (ECOWAS),997,Economic Community of West African States (ECOWAS),EconomicCommunityOfWestAfricanStates,,,,,Only in WB,Multilateral
+Ecuador,440,Ecuador,country/ECU,,,440,Ecuador,WB code added from outflows data,Bilateral
+Egypt,142,Egypt,country/EGY,,,,,Only in WB,Bilateral
+Entente Council,948,Entente Council,CouncilOfTheEntente,,,,,Added from WB outflows data,Multilateral
+Estonia,,,,82,Estonia,82,Estonia,Exact/near-exact match after normalization,Bilateral
+Eurasian Development Bank,977,Eurasian Development Bank,EurasianDevelopmentBank,,,,,Only in WB,Multilateral
+Eurasian Fund for Stabilization and Development,,,,1041,Eurasian Fund for Stabilization and Development,1041,Eurasian Fund for Stabilization and Development,Exact/near-exact match after normalization,Multilateral
+EUROFIMA,927,EUROFIMA,EUROFIMA,,,,,Only in WB,Multilateral
+European Bank for Reconstruction and Dev. (EBRD),990,European Bank for Reconstruction and Dev. (EBRD),EuropeanBankForReconstructionAndDevelopment,990,European Bank for Reconstruction and Development,,,Exact/near-exact match after normalization,Multilateral
+European Development Fund (EDF),918,European Development Fund (EDF),EuropeanDevelopmentFund,918,EU Institutions,918,EU Institutions,Only in WB,Multilateral
+European Economic Community (EEC),917,European Economic Community (EEC),EuropeanEconomicCommunity,,,,,Only in WB,Multilateral
+European Investment Bank,919,European Investment Bank,EuropeanInvestmentBank,,,,,Only in WB,Multilateral
+European Relief Fund,958,European Relief Fund,EuropeanReliefFund,,,,,Only in WB,Multilateral
+European Social Fund (ESF),961,European Social Fund (ESF),EuropeanSocialFund,,,,,Only in WB,Multilateral
+European Union,975,European Union,EuropeanUnionInstitutions,,,,,Name normalized/synonym-mapped | WB 'European Union' mapped to 'EU Institutions',Multilateral
+Finland,18,Finland,country/FIN,18,Finland,18,Finland,Exact/near-exact match after normalization,Bilateral
+Fondation Botnar,,,,1644,Fondation Botnar,,,Only in DAC,Private
+Fondo Latinoamericano de Reservas (FLAR),892,Fondo Latinoamericano de Reservas (FLAR),LatinAmericanReserveFund,,,,,Only in WB,Multilateral
+Food and Agriculture Organisation,,,,932,Food and Agriculture Organisation,932,Food and Agriculture Organisation,Exact/near-exact match after normalization,Multilateral
+Ford Foundation,,,,1627,Ford Foundation,,,Only in DAC,Private
+France,4,France,country/FRA,4,France,4,France,Exact/near-exact match after normalization,Bilateral
+Gates Foundation,,,,1601,Gates Foundation,,,Only in DAC,Private
+Gatsby Charitable Foundation,,,,1616,Gatsby Charitable Foundation,,,Only in DAC,Private
+German Postcode Lottery,,,,1647,German Postcode Lottery,,,Only in DAC,Private
+Germany,5,"Germany, Fed. Rep. of",country/DEU,5,Germany,5,Germany,Only in DAC,Bilateral
+Global Alliance for Vaccines and Immunization,,,,1311,Global Alliance for Vaccines and Immunization,1311,Global Alliance for Vaccines and Immunization,Exact/near-exact match after normalization,Multilateral
+Global Environment Facility,,,,811,Global Environment Facility,811,Global Environment Facility,Exact/near-exact match after normalization,Multilateral
+Global Fund,,,,1312,Global Fund,,,Only in DAC,Multilateral
+Global Green Growth Institute,,,,1313,Global Green Growth Institute,1313,Global Green Growth Institute,Exact/near-exact match after normalization,Multilateral
+Global Partnership for Education,,,,,,997,Global Partnership for Education,Only in TOSSD,Multilateral
+Good Ventures Foundation,,,,1650,Good Ventures Foundation,,,Only in DAC,Private
+Gordon and Betty Moore Foundation,,,,1626,Gordon and Betty Moore Foundation,,,Only in DAC,Private
+Greece,40,Greece,country/GRC,40,Greece,40,Greece,Exact/near-exact match after normalization,Bilateral
+Green Climate Fund,,,,1016,Green Climate Fund,1016,Green Climate Fund,Exact/near-exact match after normalization,Multilateral
+Grenada,381,Grenada,country/GRD,,,,,Added from WB outflows data,Bilateral
+Guatemala,347,Guatemala,country/GTM,,,347,Guatemala,WB code added from outflows data,Bilateral
+Guyana,446,Guyana,country/GUY,,,,,Only in WB,Bilateral
+H&M Foundation,,,,1612,H&M Foundation,,,Only in DAC,Private
+Honduras,351,Honduras,country/HND,,,,,Only in WB,Bilateral
+Hong Kong,735,Hong Kong,country/HKG,,,,,Only in WB,Bilateral
+Howard G. Buffett Foundation,,,,1642,Howard G. Buffett Foundation,,,Only in DAC,Private
+Hungary,75,Hungary,country/HUN,75,Hungary,75,Hungary,Exact/near-exact match after normalization,Bilateral
+Iceland,20,Iceland,country/ISL,20,Iceland,20,Iceland,Exact/near-exact match after normalization,Bilateral
+IDB Invest,,,,1019,IDB Invest,1019,IDB Invest,TOSSD code added,Multilateral
+IKEA Foundation,,,,1608,IKEA Foundation,,,Only in DAC,Private
+IMF (Concessional Trust Funds),,,,958,IMF (Concessional Trust Funds),,,Only in DAC,Multilateral
+IMF Resilience and Sustainability Trust,,,,1058,IMF Resilience and Sustainability Trust,1058,IMF Resilience and Sustainability Trust,Exact/near-exact match after normalization,Multilateral
+India,646,India,country/IND,,,,,Only in WB,Bilateral
+Indonesia,738,Indonesia,country/IDN,,,738,Indonesia,WB code added from outflows data,Bilateral
+Inter-American Dev. Bank,909,Inter-American Dev. Bank,InterAmericanDevelopmentBank,909,Inter-American Development Bank,909,Inter-American Development Bank Group,Name normalized/synonym-mapped | Aligned IDB naming to TOSSD '...Group',Multilateral
+International Atomic Energy Agency,,,,944,International Atomic Energy Agency,,,Only in DAC,Multilateral
+International Bank for Economic Cooperation (IBEC),877,International Bank for Economic Cooperation (IBEC),InternationalBankForEconomicCooperation,,,,,Only in WB,Multilateral
+International Centre for Genetic Engineering and Biotechnology,,,,1052,International Centre for Genetic Engineering and Biotechnology,1052,International Centre for Genetic Engineering and Biotechnology,Exact/near-exact match after normalization,Multilateral
+International Coffee Organization (ICO),895,International Coffee Organization (ICO),InternationalCoffeeOrganization,,,,,Added from WB outflows data,Multilateral
+International Commission on Missing Persons,,,,1049,International Commission on Missing Persons,1049,International Commission on Missing Persons,Exact/near-exact match after normalization,Multilateral
+International Finance Corporation,903,International Finance Corporation,InternationalFinanceCorporation,,,,,Only in WB,Multilateral
+International Fund for Agricultural Dev.,988,International Fund for Agricultural Dev.,InternationalFundForAgriculturalDevelopment,988,IFAD,988,IFAD,Name normalized/synonym-mapped,Multilateral
+International Investment Bank,,,,1037,International Investment Bank,,,Only in DAC,Multilateral
+International Labour Organisation,,,,940,International Labour Organisation,940,International Labour Organisation,Exact/near-exact match after normalization,Multilateral
+Interpol,,,,,,1043,Interpol,Only in TOSSD,Multilateral
+"Iran, Islamic Republic Of",540,"Iran, Islamic Republic Of",country/IRN,,,,,Added from WB outflows data,Bilateral
+Iraq,543,Iraq,country/IRQ,,,,,Only in WB,Bilateral
+Ireland,21,Ireland,country/IRL,21,Ireland,,,Exact/near-exact match after normalization,Bilateral
+Islamic Dev. Bank,976,Islamic Dev. Bank,IslamicDevelopmentBank,976,Islamic Development Bank,976,Islamic Development Bank,Exact/near-exact match after normalization,Multilateral
+Islamic Solidarity Fund for Dev. (ISFD),979,Islamic Solidarity Fund for Dev. (ISFD),IslamicSolidarityFundForDevelopment,,,,,Only in WB,Multilateral
+Israel,546,Israel,country/ISR,546,Israel,,,Exact/near-exact match after normalization,Bilateral
+Italy,6,Italy,country/ITA,6,Italy,6,Italy,Exact/near-exact match after normalization,Bilateral
+Jacobs Foundation,,,,1636,Jacobs Foundation,,,Only in DAC,Private
+Japan,701,Japan,country/JPN,701,Japan,701,Japan,Exact/near-exact match after normalization,Bilateral
+John D. and Catherine T. MacArthur Foundation,,,,1619,John D. and Catherine T. MacArthur Foundation,,,Only in DAC,Private
+Joint Sustainable Development Goals Fund,,,,1048,Joint Sustainable Development Goals Fund,1048,Joint Sustainable Development Goals Fund,Exact/near-exact match after normalization,Multilateral
+Kazakhstan,521,Kazakhstan,country/KAZ,613,Kazakhstan,613,Kazakhstan,Exact/near-exact match after normalization,Bilateral
+"Korea, D.P.R. of",740,"Korea, D.P.R. of",country/PRK,,,,,Added from WB outflows data,Bilateral
+"Korea, Republic of",742,"Korea, Republic of",country/KOR,742,Korea,742,Korea,Exact/near-exact match after normalization,Bilateral
+Kuwait,552,Kuwait,country/KWT,552,Kuwait,552,Kuwait,Exact/near-exact match after normalization,Bilateral
+La Caixa Banking Foundation,,,,1639,La Caixa Banking Foundation,,,Only in DAC,Private
+Latvia,,,,83,Latvia,83,Latvia,Exact/near-exact match after normalization,Bilateral
+Laudes Foundation,,,,1613,Laudes Foundation,,,Only in DAC,Private
+Lebanon,555,Lebanon,country/LBN,,,,,Added from WB outflows data,Bilateral
+LEGO Foundation,,,,1633,LEGO Foundation,,,Only in DAC,Private
+Leona M. and Harry B. Helmsley Charitable Trust,,,,1648,Leona M. and Harry B. Helmsley Charitable Trust,,,Only in DAC,Private
+Libya,133,Libya,country/LBY,,,,,Only in WB,Bilateral
+Liechtenstein,,,,70,Liechtenstein,70,Liechtenstein,Exact/near-exact match after normalization,Bilateral
+Lithuania,,,,84,Lithuania,84,Lithuania,Exact/near-exact match after normalization,Bilateral
+Luxembourg,22,Luxembourg,country/LUX,22,Luxembourg,22,Luxembourg,Exact/near-exact match after normalization,Bilateral
+Malaysia,751,Malaysia,country/MYS,,,,,Only in WB,Bilateral
+Malta,45,Malta,country/MLT,45,Malta,45,Malta,Exact/near-exact match after normalization,Bilateral
+Margaret A. Cargill Foundation,,,,1638,Margaret A. Cargill Foundation,,,Only in DAC,Private
+Mastercard Foundation,,,,1606,Mastercard Foundation,,,Only in DAC,Private
+Mauritius,257,Mauritius,country/MUS,,,,,Only in WB,Bilateral
+MAVA Foundation,,,,1610,MAVA Foundation,,,Only in DAC,Private
+McKnight Foundation,,,,1631,McKnight Foundation,,,Only in DAC,Private
+MetLife Foundation,,,,1605,MetLife Foundation,,,Only in DAC,Private
+Mexico,358,Mexico,country/MEX,,,358,Mexico,Exact/near-exact match after normalization,Bilateral
+Michael & Susan Dell Foundation,,,,1621,Michael & Susan Dell Foundation,,,Only in DAC,Private
+Monaco,26,Monaco,country/MCO,26,Monaco,,,WB code added,Bilateral
+Montenegro,65,Montenegro,country/MNE,,,,,Only in WB,Bilateral
+Montreal Protocol,,,,812,Montreal Protocol,,,Only in DAC,Multilateral
+Morocco,136,Morocco,country/MAR,,,,,Only in WB,Bilateral
+Multiple Lenders,994,Multiple Lenders,IDSMultipleLenders,,,,,Only in WB,Multiple
+Neth. Antilles,361,Neth. Antilles,country/ANT,,,,,Only in WB,Bilateral
+Netherlands,7,Netherlands,country/NLD,7,Netherlands,,,Exact/near-exact match after normalization,Bilateral
+New Development Bank (NDB),887,New Development Bank (NDB),NewDevelopmentBank,1044,New Development Bank,1044,New Development Bank,Exact/near-exact match after normalization,Multilateral
+New Zealand,820,New Zealand,country/NZL,820,New Zealand,820,New Zealand,WB code added,Bilateral
+Nigeria,261,Nigeria,country/NGA,,,261,Nigeria,WB code added from outflows data,Bilateral
+Nordic Development Fund,950,Nordic Development Fund,NordicDevelopmentFund,104,Nordic Development Fund,104,Nordic Development Fund,Exact/near-exact match after normalization,Multilateral
+Nordic Environment Finance Corporation (NEFCO),978,Nordic Environment Finance Corporation (NEFCO),NordicEnvironmentFinanceCorporation,,,,,Only in WB,Multilateral
+Nordic Investment Bank,969,Nordic Investment Bank,NordicInvestmentBank,,,,,Only in WB,Multilateral
+North American Development Bank,,,,1045,North American Development Bank,1045,North American Development Bank,Exact/near-exact match after normalization,Multilateral
+Norway,8,Norway,country/NOR,8,Norway,8,Norway,Exact/near-exact match after normalization,Bilateral
+Norwegian Postcode Lottery,,,,1634,Norwegian Postcode Lottery,,,Only in DAC,Private
+Oak Foundation,,,,1611,Oak Foundation,,,Only in DAC,Private
+Oman,558,Oman,country/OMN,,,,,Added from WB outflows data,Bilateral
+"Omidyar Network Fund, Inc.",,,,1622,"Omidyar Network Fund, Inc.",,,Only in DAC,Private
+OPEC Fund for International Dev.,951,OPEC Fund for International Dev.,OPECFundForInternationalDevelopment,951,OPEC Fund for International Development,951,OPEC Fund for International Development,Exact/near-exact match after normalization,Multilateral
+Open Society Foundations,,,,1643,Open Society Foundations,,,Only in DAC,Private
+Org. of Arab Petroleum Exporting Countries (OAPEC),952,Org. of Arab Petroleum Exporting Countries (OAPEC),OrganizationOfArabPetroleumExportingCountries,,,,,Only in WB,Multilateral
+Organisation of American States,,,,,,1056,Organisation of American States,Only in TOSSD,Multilateral
+OSCE,,,,978,OSCE,,,Only in DAC,Multilateral
+Pakistan,665,Pakistan,country/PAK,,,,,Only in WB,Bilateral
+Palestinian Authority,,,,,,551,Palestinian Authority,Only in TOSSD,Bilateral
+Panama,366,Panama,country/PAN,,,,,Only in WB,Bilateral
+Paraguay,451,Paraguay,country/PRY,,,,,Added from WB outflows data,Bilateral
+People's Postcode Lottery,,,,1604,People's Postcode Lottery,,,Only in DAC,Private
+Peru,454,Peru,country/PER,,,454,Peru,Exact/near-exact match after normalization,Bilateral
+Plata Basin Financial Dev. Fund,898,Plata Basin Financial Dev. Fund,PlataBasinFinancialDevelopmentFund,,,,,Only in WB,Multilateral
+Poland,76,Poland,country/POL,76,Poland,76,Poland,Exact/near-exact match after normalization,Bilateral
+Portugal,9,Portugal,country/PRT,9,Portugal,9,Portugal,Exact/near-exact match after normalization,Bilateral
+Private Infrastructure Development Group,,,,1014,Private Infrastructure Development Group,,,Only in DAC,Multilateral
+Qatar,561,Qatar,country/QAT,561,Qatar,561,Qatar,Exact/near-exact match after normalization,Bilateral
+Rockefeller Foundation,,,,1623,Rockefeller Foundation,,,Only in DAC,Private
+Romania,77,Romania,country/ROU,77,Romania,77,Romania,Exact/near-exact match after normalization,Bilateral
+Russian Federation,87,Russian Federation,country/RUS,87,Russia,,,Exact/near-exact match after normalization,Bilateral
+Saudi Arabia,566,Saudi Arabia,country/SAU,566,Saudi Arabia,566,Saudi Arabia,Exact/near-exact match after normalization,Bilateral
+Serbia,60,Serbia,country/SRB,,,,,Only in WB,Bilateral
+SESRIC,,,,,,1026,SESRIC,Only in TOSSD,Multilateral
+Singapore,761,Singapore,country/SGP,,,,,Only in WB,Bilateral
+Slovak Republic,69,Slovak Republic,country/SVK,69,Slovak Republic,,,Exact/near-exact match after normalization,Bilateral
+Slovenia,61,Slovenia,country/SVN,61,Slovenia,61,Slovenia,Exact/near-exact match after normalization,Bilateral
+South Africa,216,South Africa,country/ZAF,,,,,Only in WB,Bilateral
+South Asian Development Fund (SADF),991,South Asian Development Fund (SADF),SouthAsianDevelopmentFund,,,,,Only in WB,Multilateral
+Spain,50,Spain,country/ESP,50,Spain,50,Spain,Exact/near-exact match after normalization,Bilateral
+Sri Lanka,640,Sri Lanka,country/LKA,,,,,Only in WB,Bilateral
+St. Kitts And Nevis,382,St. Kitts And Nevis,country/KNA,,,,,Added from WB outflows data,Bilateral
+St. Lucia,383,St. Lucia,country/LCA,,,,,Added from WB outflows data,Bilateral
+St. Vincent & The Grenadines,384,St. Vincent & The Grenadines,country/VCT,,,,,Added from WB outflows data,Bilateral
+Susan T. Buffett Foundation,,,,1641,Susan T. Buffett Foundation,,,Only in DAC,Private
+Sweden,10,Sweden,country/SWE,10,Sweden,10,Sweden,Exact/near-exact match after normalization,Bilateral
+Swedish Postcode Lottery,,,,1603,Swedish Postcode Lottery,,,Only in DAC,Private
+Switzerland,11,Switzerland,country/CHE,11,Switzerland,11,Switzerland,Exact/near-exact match after normalization,Bilateral
+Thailand,764,Thailand,country/THA,764,Thailand,764,Thailand,Exact/near-exact match after normalization,Bilateral
+Timor-Leste,,,,765,Timor-Leste,,,Only in DAC,Bilateral
+Togo,283,Togo,country/TGO,,,,,Only in WB,Bilateral
+Trinidad & Tobago,375,Trinidad & Tobago,country/TTO,,,,,Only in WB,Bilateral
+Tunisia,139,Tunisia,country/TUN,,,139,Tunisia,WB code added,Bilateral
+Turkiye,55,Turkiye,country/TUR,55,Türkiye,55,Türkiye,Exact/near-exact match after normalization,Bilateral
+Turkmenistan,525,Turkmenistan,country/TKM,,,,,Added from WB outflows data,Bilateral
+UBS Optimus Foundation,,,,1629,UBS Optimus Foundation,,,Only in DAC,Private
+Uganda,285,Uganda,country/UGA,,,,,Only in WB,Bilateral
+Ukraine,85,Ukraine,country/UKR,,,,,Added from WB outflows data,Bilateral
+UN Capital Development Fund,,,,1039,UN Capital Development Fund,1039,UN Capital Development Fund,Exact/near-exact match after normalization,Multilateral
+UN Development Coordination Office,,,,1057,UN Development Coordination Office,,,Only in DAC,Multilateral
+UN Economic and Social Commission for Western Asia,,,,1403,UN Economic and Social Commission for Western Asia,1403,UN Economic and Social Commission for Western Asia,Exact/near-exact match after normalization,Multilateral
+UN Institute for Disarmament Research,,,,1038,UN Institute for Disarmament Research,1038,UN Institute for Disarmament Research,Exact/near-exact match after normalization,Multilateral
+UN inter-agency pooled funds,,,,,,1022,UN inter-agency pooled funds,Only in TOSSD,Multilateral
+UN Office of Counter-Terrorism,,,,,,1042,UN Office of Counter-Terrorism,Only in TOSSD,Multilateral
+UN Office on Drugs and Crime,,,,,,1040,UN Office on Drugs and Crime,Only in TOSSD,Multilateral
+UN Peacebuilding Fund,,,,923,UN Peacebuilding Fund,,,Only in DAC,Multilateral
+UN Women,,,,1046,UN Women,1046,UN Women,Exact/near-exact match after normalization,Multilateral
+UN-General Assembly (UNGA),808,UN-General Assembly (UNGA),UnitedNationsGeneralAssembly,,,,,Only in WB,Multilateral
+UNAIDS,,,,971,UNAIDS,971,UNAIDS,Exact/near-exact match after normalization,Multilateral
+UNDP,959,UNDP,UnitedNationsDevelopmentProgramme,959,UNDP,959,UNDP,WB code added,Multilateral
+UNECE,,,,948,UNECE,948,UNECE,Only in DAC | TOSSD code added (first reported 2024),Multilateral
+UNEP,,,,807,UNEP,807,UNEP,Exact/near-exact match after normalization,Multilateral
+UNFPA,974,UN-Population Fund (UNFPA),UnitedNationsPopulationFund,974,UNFPA,974,UNFPA,Merged WB and DAC/TOSSD entries,Multilateral
+UNHCR,,,,967,UNHCR,967,UNHCR,Exact/near-exact match after normalization,Multilateral
+UNICEF,,,,963,UNICEF,963,UNICEF,Exact/near-exact match after normalization,Multilateral
+United Arab Emirates,576,United Arab Emirates,country/ARE,576,United Arab Emirates,576,United Arab Emirates,Exact/near-exact match after normalization,Bilateral
+United Kingdom,12,United Kingdom,country/GBR,12,United Kingdom,12,United Kingdom,Exact/near-exact match after normalization,Bilateral
+United Nations Conference on Trade and Development,,,,962,United Nations Conference on Trade and Development,962,United Nations Conference on Trade and Development,Exact/near-exact match after normalization,Multilateral
+United Nations Industrial Development Organization,,,,1406,United Nations Industrial Development Organization,1406,United Nations Industrial Development Organization,Exact/near-exact match after normalization,Multilateral
+United Nations Office for Disarmament Affairs,,,,,,1051,United Nations Office for Disarmament Affairs,Only in TOSSD,Multilateral
+United States,302,United States,country/USA,302,United States,302,United States,Exact/near-exact match after normalization,Bilateral
+UNRWA,,,,964,UNRWA,,,Only in DAC,Multilateral
+Uruguay,460,Uruguay,country/URY,,,460,Uruguay,WB code added from outflows data,Bilateral
+Uzbekistan,523,Uzbekistan,country/UZB,,,,,Added from WB outflows data,Bilateral
+Van Leer Foundation,,,,1609,Van Leer Foundation,,,Only in DAC,Private
+"Venezuela, Republic Bolivarian",463,"Venezuela, Republic Bolivarian",country/VEN,,,,,Only in WB,Bilateral
+Viet Name,769,Viet Name,country/VNM,,,,,Only in WB,Bilateral
+Wellcome Trust,,,,1628,Wellcome Trust,,,Only in DAC,Private
+West African Development Bank - BOAD,957,West African Development Bank - BOAD,WestAfricanDevelopmentBank,,,,,Only in WB,Multilateral
+West African Monetary Union (UMOA),970,West African Monetary Union (UMOA),WestAfricanMonetaryUnion,,,,,Added from WB outflows data,Multilateral
+WFP,,,,966,WFP,966,WFP,Exact/near-exact match after normalization,Multilateral
+WHO-Strategic Preparedness and Response Plan,,,,1050,WHO-Strategic Preparedness and Response Plan,1050,WHO-Strategic Preparedness and Response Plan,Exact/near-exact match after normalization,Multilateral
+William and Flora Hewlett Foundation,,,,1624,William and Flora Hewlett Foundation,,,Only in DAC,Private
+World Bank-IBRD,901,World Bank-IBRD,InternationalBankForReconstructionAndDevelopment,901,International Bank for Reconstruction and Development,,,Exact/near-exact match after normalization,Multilateral
+World Bank-IDA,905,World Bank-IDA,InternationalDevelopmentAssociation,905,International Development Association,,,Exact/near-exact match after normalization,Multilateral
+World Bank-MIGA,902,World Bank-MIGA,MultilateralInvestmentGuaranteeAgency,,,,,Only in WB,Multilateral
+World Diabetes Foundation,,,,1630,World Diabetes Foundation,,,Only in DAC,Private
+World Health Organisation,,,,928,World Health Organisation,928,World Health Organisation,Exact/near-exact match after normalization,Multilateral
+World Organisation for Animal Health,,,,1054,World Organisation for Animal Health,1054,World Organisation for Animal Health,Exact/near-exact match after normalization,Multilateral
+World Tourism Organisation,,,,1023,World Tourism Organisation,1023,World Tourism Organisation,Exact/near-exact match after normalization,Multilateral
+World Trade Organization,19,World Trade Organization,WorldTradeOrganization,1404,World Trade Organisation,1404,World Trade Organisation,Exact/near-exact match after normalization,Multilateral
+WTO - International Trade Centre,,,,1401,WTO - International Trade Centre,1401,WTO - International Trade Centre,Exact/near-exact match after normalization,Multilateral
+Arab Fund for Tech. Assist. to African Countries,980,Arab Fund for Tech. Assist. to African Countries,ArabFundForTechnicalAssistanceToAfricanCountries,,,,,Added from WB IDS,Multilateral
+Arab League,947,Arab League,LeagueOfArabStates,,,,,Added from WB IDS,Multilateral
+Arab Towns Organization (ATO),983,Arab Towns Organization (ATO),ArabTownsOrganization,,,,,Added from WB IDS,Multilateral
+Bangladesh,666,Bangladesh,country/BGD,,,,,Added from WB IDS,Bilateral
+Bank for International Settlements (BIS),911,Bank for International Settlements (BIS),BankForInternationalSettlements,,,,,Added from WB IDS,Multilateral
+Cabo Verde,230,Cabo Verde,country/CPV,,,,,Added from WB IDS,Bilateral
+"Congo, Dem. Rep.",235,"Congo, Dem. Rep.",country/COD,,,,,Added from WB IDS,Bilateral
+Cuba,338,Cuba,country/CUB,,,,,Added from WB IDS,Bilateral
+East African Community,237,East African Community,EastAfricanCommunity,,,,,Added from WB IDS,Multilateral
+Equatorial Guinea,245,Equatorial Guinea,country/GNQ,,,,,Added from WB IDS,Bilateral
+Eswatini,280,Eswatini,country/SWZ,,,,,Added from WB IDS,Bilateral
+"Gambia, The",240,"Gambia, The",country/GMB,,,,,Added from WB IDS,Bilateral
+Gibraltar,35,Gibraltar,country/GIB,,,,,Added from WB IDS,Bilateral
+Jamaica,354,Jamaica,country/JAM,,,,,Added from WB IDS,Bilateral
+Kenya,248,Kenya,country/KEN,,,,,Added from WB IDS,Bilateral
+Kyrgyz Republic,522,Kyrgyz Republic,country/KGZ,,,,,Added from WB IDS,Bilateral
+Liberia,251,Liberia,country/LBR,,,,,Added from WB IDS,Bilateral
+North Macedonia,66,North Macedonia,country/MKD,,,,,Added from WB IDS,Bilateral
+Puerto Rico,368,Puerto Rico,country/PRI,,,,,Added from WB IDS,Bilateral
+Syrian Arab Republic,573,Syrian Arab Republic,country/SYR,,,,,Added from WB IDS,Bilateral
+Zambia,288,Zambia,country/ZMB,,,,,Added from WB IDS,Bilateral
+Zimbabwe,265,Zimbabwe,country/ZWE,,,,,Added from WB IDS,Bilateral

@@ -6,6 +6,8 @@ from bblocks.data_importers import WorldBank
 from scripts.config import Paths
 from scripts.logger import logger
 
+HCI_DB = 63  # World Bank "Human Capital Index" database
+
 
 def download_owid_poverty() -> None:
     url = (
@@ -86,10 +88,11 @@ def get_population() -> dict:
 
 @lru_cache
 def get_human_capital_index() -> dict:
+    """HD.HCI.OVRL from the World Bank's Human Capital Index database.
+
+    The index left WDI (database 2); querying it there returns "data not found".
     """
-    HD.HCI.OVRL
-    """
-    wb = WorldBank()
+    wb = WorldBank(db=HCI_DB)
     return (
         wb.get_data(indicator_code="HD.HCI.OVRL", mrnev=1)
         .set_index("entity_code")["value"]

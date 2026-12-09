@@ -1,13 +1,12 @@
 import numpy as np
 import pandas as pd
-from bblocks.places import resolve_places
 from oda_data import provider_groupings
 from pydeflate import imf_gdp_deflate
 
 from scripts.sources.debt import get_debt_inflows, get_debt_outflows
 from scripts.sources.oda import get_historical_inflows_dac
 from scripts.sources.tossd import get_tossd
-from scripts.tools import add_iso3_code, align_counterpart_names
+from scripts.tools import add_iso3_code, add_region, align_counterpart_names
 
 DEBT_TO_INDICATOR: dict = {
     "bilateral_concessional": "Bilateral Concessional",
@@ -172,7 +171,7 @@ def get_aggregate_debt_flows(
 
     wb_flows = (
         data.pipe(assign_indicator_type_debt)
-        .pipe(align_counterpart_names, source="wb", use_codes=True)
+        .pipe(align_counterpart_names, source="dfo", use_codes=True)
         .groupby(IDX, dropna=False, observed=True)[["value"]]
         .sum()
         .reset_index()
@@ -211,7 +210,8 @@ def get_aggregate_tossd_inflows(data: pd.DataFrame | None = None) -> pd.DataFram
 
     tossd_inflows = (
         data.pipe(assign_indicator_type_tossd)
-        .pipe(add_iso3_code, id_column="recipient_name", id_type=None)
+        # OECD recipient codes resolve unambiguously; names do not ("Congo").
+        .pipe(add_iso3_code, id_column="recipient_code", id_type="oecd:recipient")
         .assign(entity_code=lambda d: d["iso3_code"].fillna("REGIONAL"))
         .rename(
             columns={
@@ -234,14 +234,8 @@ def filter_africa(
     data: pd.DataFrame, id_column: str = "iso3_code", id_type: str = "iso3_code"
 ) -> pd.DataFrame:
     """Filter a DataFrame to include only African countries based on ISO3 codes."""
-    data["region"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="region", not_found="ignore"
-    )
-
-    # noinspection PyTypeChecker
-    return data.loc[lambda d: d.region.str.lower().str.contains("africa")].drop(
-        columns=["region"]
-    )
+    data = add_region(data.copy(), id_column=id_column, id_type=id_type)
+    return data.loc[lambda d: d.region == "Africa"].drop(columns=["region"])
 
 
 def convert_to_period(

@@ -1,12 +1,15 @@
+"""World Bank International Debt Statistics via the DFO Python SDK."""
+
+from functools import lru_cache
+
+import dfo
 import pandas as pd
-from bblocks.data_importers import InternationalDebtStatistics
 from pydeflate import set_pydeflate_path, wb_gdp_deflate
 
 from scripts import config
+from scripts.logger import logger
 
 set_pydeflate_path(config.Paths.raw_data)
-
-TOTAL_DISBURSEMENTS: list[str] = ["DT.DIS.DPPG.CD"]  # Total Debt Disbursements
 
 COMPONENT_DISBURSEMENTS: dict[str, str | list[str]] = {
     "bilateral": ["DT.DIS.BLAT.CD", "DT.DIS.BLTC.CD"],
@@ -14,11 +17,6 @@ COMPONENT_DISBURSEMENTS: dict[str, str | list[str]] = {
     "bonds": "DT.DIS.PBND.CD",
     "banks": "DT.DIS.PCBK.CD",
     "other_private": "DT.DIS.PROP.CD",
-}
-
-TOTAL_OUTFLOWS: dict[str, str] = {
-    "total_amt": "DT.AMT.DPPG.CD",
-    "total_int": "DT.INT.DPPG.CD",
 }
 
 COMPONENT_OUTFLOWS: dict = {
@@ -44,7 +42,43 @@ INDICATOR_TYPES: dict = {
     "multilateral_non_concessional": "non-concessional",
 }
 
-ids = InternationalDebtStatistics()
+# IDS indicator -> the DFO StatVar it resolves to (by creditor, current USD).
+# All are PPG long-term external debt: IDS splits creditor types only for PPG.
+_FLOWS: dict[str, str] = {
+    "DIS": "Disbursement",
+    "AMT": "PrincipalRepayment",
+    "INT": "InterestPayment",
+}
+_CREDITORS: dict[str, str] = {
+    "BLAT": "IDSCreditorTypeBLAT",
+    "BLTC": "IDSConcessional_IDSCreditorTypeBLAT",
+    "MLAT": "IDSCreditorTypeMLAT",
+    "MLTC": "IDSConcessional_IDSCreditorTypeMLAT",
+    "PBND": "IDSCreditorTypePBND",
+    "PCBK": "IDSCreditorTypePCBK",
+    "PROP": "IDSCreditorTypePROP",
+}
+IDS_STAT_VARS: dict[str, str] = {
+    f"DT.{flow}.{creditor}.CD": f"Amount_FinancialFlow_{flow_sv}_{creditor_sv}_ByCreditor_Nominal"
+    for flow, flow_sv in _FLOWS.items()
+    for creditor, creditor_sv in _CREDITORS.items()
+}
+IDS_SOURCE: str = "IDS"
+BY_CREDITOR: list[str] = ["origin"]  # One row per creditor
+# The SDK fetch otherwise waits indefinitely on a stalled server-side build.
+DFO_TIMEOUT_S: float = 600.0
+
+COUNTRY_PREFIX: str = "country/"
+# DFO country codes that differ from the World Bank's.
+DFO_TO_WB_ISO3: dict[str, str] = {"XKS": "XKX"}  # Kosovo
+DFO_COLUMNS: dict[str, str] = {
+    "time_period": "year",
+    "financingRecipient": "entity_code",
+    "financingRecipient_label": "entity_name",
+    "financingProvider": "counterpart_code",
+    "financingProvider_label": "counterpart_name",
+    "value": "value",
+}
 
 
 def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataFrame:
@@ -58,6 +92,63 @@ def _adjust_prices(data: pd.DataFrame, base_year: int | None = None) -> pd.DataF
     return data.assign(prices="current")
 
 
+@lru_cache
+def _ids_specs() -> dict[str, dfo.Spec]:
+    """Resolve every IDS series code to its DFO spec, for all debtors, in one Search.
+
+    Raises:
+        ValueError: Search did not return one spec per code.
+    """
+    codes = list(IDS_STAT_VARS)
+    answer = dfo.search(
+        codes=codes, open_roles=BY_CREDITOR, source=IDS_SOURCE, timeout=DFO_TIMEOUT_S
+    )
+    if len(answer.specs) != len(codes):
+        raise ValueError(
+            f"DFO resolved {len(answer.specs)} of {len(codes)} IDS codes: {answer}"
+        )
+    return dict(zip(codes, answer.specs, strict=True))
+
+
+@lru_cache
+def _fetch_indicator(code: str, start_year: int, end_year: int) -> pd.DataFrame:
+    """Fetch one IDS indicator for every debtor and creditor from DFO (current USD).
+
+    Raises:
+        ValueError: DFO served a different StatVar.
+    """
+    stat_var = IDS_STAT_VARS[code]
+    dataset = dfo.fetch(
+        _ids_specs()[code], window=(start_year, end_year), timeout=DFO_TIMEOUT_S
+    )
+    data = dataset.to_pandas()
+
+    served = set(data["stat_var"].str.removeprefix("dcid:"))
+    if served != {stat_var}:
+        raise ValueError(f"{code}: expected {stat_var}, DFO served {sorted(served)}")
+
+    # Debtor aggregates (regions, income groups) are not countries; drop them.
+    is_country = data["financingRecipient"].str.startswith(COUNTRY_PREFIX)
+    if not is_country.all():
+        dropped = sorted(data.loc[~is_country, "financingRecipient"].unique())
+        logger.info(f"{code}: dropping {len(dropped)} debtor aggregates: {dropped}")
+    data = data.loc[is_country]
+
+    logger.info(f"DFO {code}: {len(data):,} rows, ref {dataset.ref.to_json()}")
+    return (
+        data.filter(list(DFO_COLUMNS))
+        .rename(columns=DFO_COLUMNS)
+        .assign(
+            entity_code=lambda d: (
+                d["entity_code"]
+                .str.removeprefix(COUNTRY_PREFIX)
+                .replace(DFO_TO_WB_ISO3)
+            ),
+            year=lambda d: d["year"].astype("int64"),
+        )
+    )
+
+
 def get_ids_indicator(
     indicator: str | list[str],
     start_year: int = config.START_YEAR,
@@ -65,36 +156,39 @@ def get_ids_indicator(
     base_year: int | None = None,
     value_column: str = "value",
 ) -> pd.DataFrame:
-    """Retrieve indicator data from the International Debt Statistics database.
+    """Retrieve IDS indicators by debtor and creditor from DFO, in USD.
 
     Args:
-        indicator (str | list[str]): The IDS indicator code to retrieve.
-        start_year (int): The starting year for data retrieval.
-        end_year (int): The ending year for data retrieval.
-        base_year (int | None): The base year for deflation. If None, data
-            will be in current prices.
+        indicator: One or more IDS indicator codes (keys of IDS_STAT_VARS).
+        start_year: The starting year for data retrieval.
+        end_year: The ending year for data retrieval.
+        base_year: The base year for deflation. If None, data are in current prices.
+        value_column: Name for the value column.
+
     Returns:
-        pd.DataFrame: DataFrame containing debt disbursements data.
-
+        DataFrame with year, entity, counterpart and indicator columns. Zero and
+        missing values are dropped.
     """
+    codes = [indicator] if isinstance(indicator, str) else list(indicator)
+    unknown = [c for c in codes if c not in IDS_STAT_VARS]
+    if unknown:
+        raise KeyError(f"No DFO StatVar mapped for IDS indicators {unknown}")
 
-    data = (
-        ids.get_data(
-            indicator_code=indicator,
-            start_year=start_year,
-            end_year=end_year,
-            skip_aggs=True,
-            include_labels=True,
+    frames = [
+        _fetch_indicator(code, start_year, end_year).assign(
+            indicator_code=code, indicator_name=IDS_STAT_VARS[code]
         )
+        for code in codes
+    ]
+    data = (
+        pd.concat(frames, ignore_index=True)
+        .dropna(subset=["value"])
         .loc[lambda d: d.value != 0]
-        .loc[lambda d: d.value.notna()]
-        .loc[lambda d: d.counterpart_code != "WLD"]
-        .drop(columns=["is_aggregate"])
     )
 
-    data = _adjust_prices(data, base_year=base_year)
-
-    return data.rename(columns={"value": value_column})
+    return _adjust_prices(data, base_year=base_year).rename(
+        columns={"value": value_column}
+    )
 
 
 def get_concessional_non_concessional(
@@ -214,8 +308,8 @@ def get_debt_inflows(
 
     # get multilateral data, split by concessional and non-concessional
     multilateral = get_concessional_non_concessional(
-        start_year=config.START_YEAR,
-        end_year=config.END_YEAR,
+        start_year=start_year,
+        end_year=end_year,
         total_indicator=COMPONENT_DISBURSEMENTS["multilateral"][0],
         concessional_indicator=COMPONENT_DISBURSEMENTS["multilateral"][1],
         indicator_prefix="multilateral",
@@ -225,7 +319,10 @@ def get_debt_inflows(
     # Get bonds data
     bonds = (
         get_ids_indicator(
-            indicator=COMPONENT_DISBURSEMENTS["bonds"], base_year=base_year
+            indicator=COMPONENT_DISBURSEMENTS["bonds"],
+            start_year=start_year,
+            end_year=end_year,
+            base_year=base_year,
         )
         .assign(indicator="bonds")
         .drop(columns=["indicator_name", "indicator_code"])
@@ -234,7 +331,10 @@ def get_debt_inflows(
     # Get banks data
     banks = (
         get_ids_indicator(
-            indicator=COMPONENT_DISBURSEMENTS["banks"], base_year=base_year
+            indicator=COMPONENT_DISBURSEMENTS["banks"],
+            start_year=start_year,
+            end_year=end_year,
+            base_year=base_year,
         )
         .assign(indicator="banks")
         .drop(columns=["indicator_name", "indicator_code"])
@@ -243,7 +343,10 @@ def get_debt_inflows(
     # Get other private data
     other_private = (
         get_ids_indicator(
-            indicator=COMPONENT_DISBURSEMENTS["other_private"], base_year=base_year
+            indicator=COMPONENT_DISBURSEMENTS["other_private"],
+            start_year=start_year,
+            end_year=end_year,
+            base_year=base_year,
         )
         .assign(indicator="other_private")
         .drop(columns=["indicator_name", "indicator_code"])
@@ -259,11 +362,12 @@ def get_debt_inflows(
 
 def get_debt_outflows(
     start_year: int = config.START_YEAR,
-    end_year: int = config.END_YEAR + config.PROJECTION_YEARS,
+    end_year: int = config.END_YEAR,
     base_year: int | None = None,
 ) -> pd.DataFrame:
-    """
-    Get outflow projections data
+    """Retrieve debt service (principal and interest) by creditor type, in USD.
+
+    DFO serves IDS actuals only, so years past the latest release have no data.
     """
     # get bilateral amt data, split by concessional and non-concessional
     bilateral_amt = get_concessional_non_concessional(
@@ -307,6 +411,8 @@ def get_debt_outflows(
     bonds = (
         get_ids_indicator(
             [COMPONENT_OUTFLOWS["bonds_amt"], COMPONENT_OUTFLOWS["bonds_int"]],
+            start_year=start_year,
+            end_year=end_year,
             base_year=base_year,
         )
         .assign(indicator="bonds")
@@ -317,6 +423,8 @@ def get_debt_outflows(
     banks = (
         get_ids_indicator(
             [COMPONENT_OUTFLOWS["banks_amt"], COMPONENT_OUTFLOWS["banks_int"]],
+            start_year=start_year,
+            end_year=end_year,
             base_year=base_year,
         )
         .assign(indicator="banks")
@@ -330,6 +438,8 @@ def get_debt_outflows(
                 COMPONENT_OUTFLOWS["other_private_amt"],
                 COMPONENT_OUTFLOWS["other_private_int"],
             ],
+            start_year=start_year,
+            end_year=end_year,
             base_year=base_year,
         )
         .assign(indicator="other_private")

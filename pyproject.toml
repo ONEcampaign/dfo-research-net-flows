@@ -11,19 +11,29 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "bblocks-data-importers @ git+https://github.com/ONEcampaign/bblocks_data_importers",
-    "bblocks-places>=0.0.4",
+    "development-finance[pandas]>=0.10.0",
     "kaleido>=1.2.0",
     "notebook>=7.5.1",
     "oda-data>=2.4.1",
-    "oda-reader>=1.4.1",
+    "oda-reader>=1.15.0",
     "openpyxl>=3.1.5",
     "pandas>=2.3.3",
     "plotly>=6.5.0",
     "pydeflate>=2.3.3",
+    "requests>=2.32",
+    "resolvekit>=0.1.13",
+    "tossd-reader",
 ]
 
 
 
+
+[tool.uv]
+# bblocks-data-importers pins pyarrow<21; tossd-reader needs >=24.
+override-dependencies = ["pyarrow>=24"]
+
+[tool.uv.sources]
+tossd-reader = { git = "https://github.com/ONEcampaign/tossd-reader.git" }
 
 [dependency-groups]
 dev = [

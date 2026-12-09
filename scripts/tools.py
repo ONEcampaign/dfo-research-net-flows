@@ -4,11 +4,14 @@ from typing import Literal
 
 import numpy as np
 import pandas as pd
-from bblocks.data_importers import get_dsa
-from bblocks.places import resolve_places
+import resolvekit
+
+# Private helpers: the public get_dsa() downloads from a URL the IMF retired.
+from bblocks.data_importers.imf.dsa import _clean_df, _pdf_to_df
 
 from scripts import config
 from scripts.config import Paths
+from scripts.logger import logger
 from scripts.sources.metadata import (
     get_access_to_electricity,
     get_gov_health_pc,
@@ -94,7 +97,9 @@ def align_entity_names(
 
 
 def align_counterpart_names(
-    data: pd.DataFrame, source: Literal["wb", "dac", "tossd"], use_codes: bool = True
+    data: pd.DataFrame,
+    source: Literal["dfo", "dac", "tossd"],
+    use_codes: bool = True,
 ) -> pd.DataFrame:
     col = f"{source}_{'code' if use_codes else 'name'}"
 
@@ -131,6 +136,10 @@ def _load_counterpart_concordance() -> pd.DataFrame:
         config.Paths.scripts / "sources" / "counterpart_concordance.csv",
         dtype="string",
     )
+
+
+# The "*_only" / "not_ids" helpers below use wb_code to mark IDS creditors;
+# dfo_code is populated on exactly the same rows.
 
 
 def get_dac_only_codes() -> list[int]:
@@ -181,7 +190,7 @@ def get_tossd_not_ids_codes() -> list[int]:
 def _get_counterpart_type_mapping() -> dict[int | str, str]:
     """Get a mapping from counterpart code to counterpart type.
 
-    Builds a comprehensive mapping from all source codes (wb, dac, tossd)
+    Builds a comprehensive mapping from all source codes (dfo, dac, tossd)
     to their counterpart type.
 
     Returns:
@@ -191,7 +200,8 @@ def _get_counterpart_type_mapping() -> dict[int | str, str]:
     concord = _load_counterpart_concordance()
     mapping: dict[int | str, str] = {}
 
-    for col in ["wb_code", "dac_code", "tossd_code"]:
+    # IDS rows carry DFO creditor ids (dfo_code), not World Bank codes.
+    for col in ["dfo_code", "dac_code", "tossd_code"]:
         subset = (
             concord.filter([col, "counterpart_type"])
             .dropna(subset=[col, "counterpart_type"])
@@ -246,22 +256,91 @@ def get_entities(source: Literal["wb", "dac", "tossd"]) -> list[str]:
     return recipients[source].unique().tolist()
 
 
+ISO3: str = "iso3"
+DAC_PROVIDER: str = "oecd:provider"
+FUZZY_TIER: str = "fuzzy"  # resolvekit MatchTier value for spelling-similarity matches
+# UN M49 region and sub-region by ISO3, extracted from the bblocks-places 0.0.4
+# concordance so labels match earlier outputs exactly.
+M49_FILE = Paths.scripts / "sources" / "m49_regions.csv"
+
+
+def _resolve(
+    values: pd.Series,
+    to: str,
+    from_system: str | None,
+    custom_mapping: dict | None,
+) -> pd.Series:
+    """Resolve place names or codes with resolvekit; unmatched or ambiguous give NA.
+
+    Args:
+        values: Names (from_system=None) or codes in `from_system`.
+        to: resolvekit output code system, e.g. "iso3".
+        from_system: resolvekit code system of `values`, or None for names.
+        custom_mapping: Overrides applied before resolvekit, keyed by input value.
+
+    Returns:
+        Series aligned to `values`.
+    """
+    text = values.astype("string")
+    custom = {str(k): v for k, v in (custom_mapping or {}).items()}
+    unique = [v for v in text.dropna().unique().tolist() if v not in custom]
+    resolved = dict(
+        zip(
+            unique,
+            resolvekit.bulk(
+                values=unique,
+                to=to,
+                from_system=from_system,
+                on_missing="null",
+                on_ambiguous="null",
+            ),
+            strict=True,
+        )
+    )
+    if from_system is None:
+        resolved = _drop_fuzzy(resolved)
+    unmatched = sorted(k for k, v in resolved.items() if v is None)
+    if unmatched:
+        logger.info(f"resolvekit: no {to} for {len(unmatched)} values: {unmatched}")
+    return text.map(resolved | custom)
+
+
+def _drop_fuzzy(resolved: dict[str, str | None]) -> dict[str, str | None]:
+    """Null out name matches resolvekit only made by fuzzy spelling.
+
+    Fuzzy matching maps unknown names to a real country ("Narnia" -> DNK), which
+    would silently attach another country's data. Add such names to the caller's
+    custom mapping instead.
+    """
+    fuzzy = sorted(
+        name
+        for name, code in resolved.items()
+        if code is not None
+        and resolvekit.resolve(name, to=None, include_entity=False).match_tier
+        == FUZZY_TIER
+    )
+    if fuzzy:
+        logger.warning(f"resolvekit: rejected fuzzy name matches: {fuzzy}")
+    return {k: (None if k in fuzzy else v) for k, v in resolved.items()}
+
+
 def add_iso3_code(
     data: pd.DataFrame,
     id_column: str = "entity_name",
     id_type: str | None = None,
     additional_mapping: dict | None = None,
 ) -> pd.DataFrame:
-    """Add ISO3 code column to a DataFrame based on place identifiers."""
-    data = data.copy()
-    data["iso3_code"] = resolve_places(
-        data[id_column],
-        from_type=id_type,
-        to_type="iso3_code",
-        not_found="ignore",
-        custom_mapping=additional_mapping,
-    )
+    """Add an iso3_code column resolved from names or codes.
 
+    Args:
+        data: Input data.
+        id_column: Column holding the place identifiers.
+        id_type: resolvekit code system of `id_column` (e.g. "oecd:recipient"),
+            or None for free-text names.
+        additional_mapping: Overrides keyed by identifier.
+    """
+    data = data.copy()
+    data["iso3_code"] = _resolve(data[id_column], ISO3, id_type, additional_mapping)
     return data
 
 
@@ -271,15 +350,11 @@ def add_dac_code(
     id_type: str | None = None,
     custom_mapping: dict | None = None,
 ) -> pd.DataFrame:
-    """Add ISO3 code column to a DataFrame based on place identifiers."""
-    data["donor_code"] = resolve_places(
-        data[id_column],
-        from_type=id_type,
-        to_type="dac_code",
-        not_found="ignore",
-        custom_mapping=custom_mapping,
-    ).astype("Int32")
-
+    """Add a DAC provider code column (donor_code) resolved from names or codes."""
+    data = data.copy()
+    # resolvekit returns strings; custom overrides may be ints.
+    codes = _resolve(data[id_column], DAC_PROVIDER, id_type, custom_mapping)
+    data["donor_code"] = pd.to_numeric(codes).astype("Int32")
     return data
 
 
@@ -368,11 +443,43 @@ def add_net_trade_goods_services(
     return data
 
 
+# IMF "List of LIC DSAs for PRGT-Eligible Countries", saved from a browser because
+# imf.org no longer serves it to scripts. Refresh from
+# https://www.imf.org/external/pubs/ft/dsa/dsalist.pdf when the IMF updates it.
+DSA_PDF = Paths.source_data / "imf_dsa_list.pdf"
+PDF_MAGIC = b"%PDF"
+NO_DSA = "…"  # the IMF list's placeholder for countries without a published DSA
+
+
+def get_dsa() -> pd.DataFrame:
+    """Parse the committed IMF DSA list PDF with the bblocks-data-importers parser.
+
+    Raises:
+        FileNotFoundError: If the PDF has not been saved to DSA_PDF.
+        ValueError: If the file is not a PDF (e.g. an HTML error page).
+    """
+    if not DSA_PDF.exists():
+        raise FileNotFoundError(
+            f"Save the IMF DSA list PDF from a browser to {DSA_PDF} (see DSA_PDF)"
+        )
+    content = DSA_PDF.read_bytes()
+    if not content.startswith(PDF_MAGIC):
+        raise ValueError(f"{DSA_PDF} is not a PDF; re-download it from a browser")
+    return _clean_df(_pdf_to_df(content))
+
+
 @lru_cache
 def get_dsa_mapping() -> dict:
+    """Map ISO3 codes to the IMF risk of debt distress."""
     dsa = (
         get_dsa()
-        .pipe(add_iso3_code, id_column="country_name", id_type=None)
+        .pipe(
+            add_iso3_code,
+            id_column="country_name",
+            additional_mapping={"Lao P.D.R.": "LAO"},  # IMF spelling resolvekit misses
+        )
+        .replace({"risk_of_debt_distress": {NO_DSA: pd.NA}})
+        .dropna(subset=["iso3_code", "risk_of_debt_distress"])
         .set_index("iso3_code")["risk_of_debt_distress"]
         .to_dict()
     )
@@ -406,25 +513,33 @@ def add_poverty_headcount(
     return data
 
 
+@lru_cache
+def _m49_regions() -> pd.DataFrame:
+    """Load the ISO3 -> M49 region and sub-region table."""
+    return pd.read_csv(M49_FILE, dtype="string").set_index("iso3_code")
+
+
+def _m49_lookup(
+    data: pd.DataFrame, id_column: str, id_type: str, column: str
+) -> pd.Series:
+    if id_type != "iso3_code":
+        raise ValueError(f"M49 lookup needs ISO3 codes, got id_type={id_type!r}")
+    return data[id_column].map(_m49_regions()[column])
+
+
 def add_region(
     data: pd.DataFrame, id_column: str = "entity_code", id_type: str = "iso3_code"
 ) -> pd.DataFrame:
-    """Filter a DataFrame to include only African countries based on ISO3 codes."""
-    data["region"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="region", not_found="ignore"
-    )
-
+    """Add the UN M49 region (e.g. "Africa") for ISO3 codes."""
+    data["region"] = _m49_lookup(data, id_column, id_type, "region")
     return data
 
 
 def add_sub_region(
     data: pd.DataFrame, id_column: str = "entity_code", id_type: str = "iso3_code"
 ) -> pd.DataFrame:
-    """Filter a DataFrame to include only African countries based on ISO3 codes."""
-    data["sub_region"] = resolve_places(
-        data[id_column], from_type=id_type, to_type="subregion", not_found="ignore"
-    )
-
+    """Add the UN M49 sub-region (e.g. "Sub-Saharan Africa") for ISO3 codes."""
+    data["sub_region"] = _m49_lookup(data, id_column, id_type, "sub_region")
     return data
 
 

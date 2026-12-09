@@ -29,7 +29,7 @@ Cambodia,KHM,KHM,KHM
 Cameroon,CMR,CMR,CMR
 "Caribbean & Central America, regional",A5_X,REGIONAL,
 "Caribbean, regional",A4_X,REGIONAL,
-Central African Republic,CALF,CALF,CALF
+Central African Republic,CAF,CAF,CAF
 "Central America, regional",A3_X,REGIONAL,
 "Central Asia, regional",S4_X,REGIONAL,
 Chad,TCD,TCD,TCD
@@ -99,7 +99,7 @@ Mauritius,MUS,MUS,MUS
 Mexico,MEX,MEX,MEX
 Micronesia,FSM,FSM,
 "Micronesia, regional",O8_X,,
-"Middle Africa, regional",F5_X,CALF,
+"Middle Africa, regional",F5_X,REGIONAL,
 "Middle East, regional",F97_X,REGIONAL,
 Moldova,MDA,MDA,MDA
 Mongolia,MNG,MNG,MNG
@@ -138,7 +138,7 @@ Serbia,SRB,SRB,SRB
 Seychelles,SYC,SYC,
 Sierra Leone,SLE,SLE,SLE
 Solomon Islands,SLB,SLB,SLB
-Somalia,SOME,SOME,SOME
+Somalia,SOM,SOM,SOM
 "South & Central Asia, regional",S4_S7_X,REGIONAL,
 South Africa,ZAF,ZAF,ZAF
 "South America, regional",A7_X,REGIONAL,

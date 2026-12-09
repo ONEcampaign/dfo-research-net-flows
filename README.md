@@ -16,11 +16,11 @@ This project analyzes net financial flows to low and lower-middle income countri
 
 ## Data Sources
 
-| Source                            | Provider                     | What It Contains                                            |
-| --------------------------------- | ---------------------------- | ----------------------------------------------------------- |
-| **OECD DAC/CRS**                  | OECD                         | ODA grants, loans, equity investments, other official flows |
-| **TOSSD**                         | International Forum on TOSSD | TOSSD                                                       |
-| **International Debt Statistics** | World Bank                   | PPG long-term external debt disbursements and debt service  |
+| Source                            | Provider                     | Read with                                        | What It Contains                                            |
+| --------------------------------- | ---------------------------- | ------------------------------------------------ | ----------------------------------------------------------- |
+| **OECD DAC/CRS**                  | OECD                         | [`oda-reader`](https://developmentfinance.org/docs/tools/oda-reader) (bulk CRS file) | ODA grants, loans, equity investments, other official flows |
+| **TOSSD**                         | International Forum on TOSSD | [`tossd-reader`](https://developmentfinance.org/docs/tools/tossd-reader) (Pillar I) | TOSSD                                                       |
+| **International Debt Statistics** | World Bank                   | [DFO Python SDK](https://developmentfinance.org/docs/start/quickstart) (`dfo`) | PPG long-term external debt disbursements and debt service  |
 
 ## Key Concepts
 
@@ -42,11 +42,33 @@ cd DFO-Net-Flows
 uv sync
 
 # Generate the analysis
+uv run python scripts/analysis/inflows.py
+uv run python scripts/analysis/outflows.py
 uv run python scripts/analysis/net.py
 uv run python scripts/analysis/replication.py
 
 # Output: output/replication_analysis.xlsx
 ```
+
+### Data access notes
+
+- **CRS bulk file.** OECD serves `CRS.parquet` behind a Cloudflare challenge, so scripts
+  cannot download it. The pipeline uses the browser-downloaded copy that
+  [oda-dashboard](https://github.com/ONEcampaign/oda-dashboard) keeps on its public
+  `oecd-bulk-data` release (`scripts/sources/crs_bulk.py`). The first run downloads it
+  (about 1.2 GB), checks its sha256 digest and registers it with `oda-reader`. Later runs read
+  the cached copy, and a new upload to the release is downloaded automatically. To refresh
+  the CRS data, upload a new browser copy to that release.
+
+- **IMF debt sustainability list.** imf.org no longer serves the DSA list PDF to scripts
+  ([bblocks_data_importers#102](https://github.com/ONEcampaign/bblocks_data_importers/issues/102)),
+  so a browser-saved copy is committed at `raw_data/imf_dsa_list.pdf` (list as of 30 September
+  2026). To refresh it, save <https://www.imf.org/external/pubs/ft/dsa/dsalist.pdf> from a
+  browser over that file.
+
+- **DFO API key.** IDS needs 22 DFO requests per run. Anonymous access allows 20 a minute,
+  so a keyless run pauses at the limit (about 30 seconds in testing). Run `uv run dfo auth login` to store a free key
+  with a higher limit.
 
 ## Data Pipeline
 
@@ -165,16 +187,51 @@ Key libraries:
 
 | Library                  | Purpose                           |
 | ------------------------ | --------------------------------- |
-| `oda-data`               | OECD DAC/CRS data access          |
-| `bblocks-data-importers` | World Bank IDS data               |
+| `oda-reader`             | OECD CRS bulk data                |
+| `development-finance`    | DFO SDK: World Bank IDS data      |
+| `tossd-reader`           | TOSSD activity data               |
+| `oda-data`               | DAC provider groupings            |
+| `bblocks-data-importers` | World Bank metadata, IMF DSA      |
+| `resolvekit`             | Place names and codes to ISO3     |
 | `pydeflate`              | GDP deflation for constant prices |
 | `pandas`                 | Data manipulation                 |
 
 Install with: `uv sync`
 
+## Differences from the published report
+
+Rebuilding the data today will not reproduce *The Great Reversal* figures exactly. The report
+was built from earlier releases of each source, and this version of the pipeline fixes some
+errors in the old one.
+
+- **IDS revisions.** The World Bank revises past years with each International Debt
+  Statistics release, and DFO serves the latest one. Totals for 2000-2020 match the report's
+  data within 1%. Recent years differ by up to 3% (2.4% for 2023 inflows, 2.6% for 2024 debt
+  service), with larger changes for single countries, such as Colombia's bond disbursements
+  in 2023 ($12.4bn now, $8.8bn before).
+- **TOSSD 2024 and revisions.** The report filled 2024 TOSSD with the 2020-2023 average,
+  because 2024 had not been published. The pipeline now uses the published 2024 data ($27.9bn
+  of TOSSD inflows, against $28.6bn imputed). The current TOSSD release also revises 2022
+  upward by about $6.2bn.
+- **Central African Republic and Somalia.** The recipient concordance gave them the codes
+  `CALF` and `SOME` instead of `CAF` and `SOM`, so their rows carried no country name. Their
+  values were counted in totals but appeared as `MISSING_NAME` in country tables. They now
+  carry their names.
+- **CRS release.** These figures use the CRS copy uploaded on 15 October 2026; the pipeline
+  always reads the latest upload, so they will shift with the next one. For
+  2000-2023, country-level DAC values match the report's data within $8m a year. For 2024
+  they are 1.8% higher ($132.9bn against $130.6bn), mostly Ukraine (+$0.6bn). The
+  "Bilateral, unspecified" line is larger from 2005 on, by $37-55bn a year since 2010. It has no
+  recipient country, so it does not enter country or regional results.
+
+- **Debt distress ratings.** Ratings come from the IMF list as of 30 September 2026. Five
+  countries differ from the report's data: Côte d'Ivoire (Moderate to Low), Ghana and the
+  Marshall Islands (High to Moderate), Yemen (Moderate to In debt distress), and the Bahamas,
+  newly in the data, shown as Not Assessed.
+
 ## Data Limitations
 
-- **TOSSD**: 2024 data interpolated from 2020-2023 average (publication lag)
+- **TOSSD**: Pillar I, 2020-2024, rows reported only to TOSSD (rows also in the CRS come from DAC data)
 - **Chinese development finance**: Based on debt service data; AidData commitment tracking captures different flows
 - **Not included**: Philanthropic flows, remittances, illicit financial flows
 - **Not covered**: Private capital flows (FDI, portfolio investment)

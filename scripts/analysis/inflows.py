@@ -181,31 +181,6 @@ def get_inflows_by_source_and_type(
         start_year=start_year, end_year=end_year, base_year=base_year
     )
 
-    # this data is missing 2024, so use the average of 2020-2023 for 2024, with the same breakdown as the rest of the data
-    tossd_2024 = (
-        tossd_inflows.loc[tossd_inflows.year.isin([2020, 2021, 2022, 2023])]
-        .assign(year=2024)
-        .groupby(
-            [
-                "year",
-                "donor_code",
-                "donor_name",
-                "recipient_code",
-                "recipient_name",
-                "financial_instrument_name",
-                "source_name",
-                "prices",
-            ],
-            observed=True,
-            dropna=False,
-        )[["value", "reflows"]]
-        .sum()
-        .div(4)  # average over 4 years
-        .reset_index()
-    )
-
-    tossd_inflows = pd.concat([tossd_inflows, tossd_2024], ignore_index=True)
-
     tossd_grants = (
         _filter_tossd_grants(tossd_inflows)
         .pipe(get_aggregate_tossd_inflows)
